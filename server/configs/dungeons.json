@@ -178,5 +178,41 @@
         "repeatReward":     { "exp": 900, "gold": 360, "items": [ { "id": "mat_niming_point", "n": 2 }, { "id": "potion_hp_large", "n": 2 } ] }
       }
     ]
+  },
+  {
+    "id": "dgn_ch6",
+    "name": "第六章·终焉裂隙",
+    "description": "星穹裂隙贯穿至世界尽头，渊底的混沌在此凝成最终的残响。",
+    "minLevel": 75,
+    "stages": [
+      {
+        "id": "dgn_6_1", "name": "昆吾裂隙", "description": "昆吾金精与熔岩鼠在昆吾裂隙里炼了千年。",
+        "enemies": ["mob_kunwujing", "mob_rongyanshu", "mob_kunwujing"],
+        "starTurnLimit": 12, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 2000, "gold": 1000, "items": [ { "id": "potion_hp_large", "n": 4 } ] },
+        "repeatReward":     { "exp": 800, "gold": 320, "items": [ { "id": "mat_feather", "n": 3 } ] }
+      },
+      {
+        "id": "dgn_6_2", "name": "蚀空裂隙", "description": "蚀空影与裂谷甲虫在蚀空裂隙里吞食着空间的碎片。",
+        "enemies": ["mob_shikongying", "mob_liegujia", "mob_shikongying"],
+        "starTurnLimit": 13, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 2400, "gold": 1200, "items": [ { "id": "scroll_recall", "n": 3 }, { "id": "potion_hp_large", "n": 3 } ] },
+        "repeatReward":     { "exp": 950, "gold": 380, "items": [ { "id": "mat_shadow_shard", "n": 3 } ] }
+      },
+      {
+        "id": "dgn_6_3", "name": "无妄裂隙", "description": "潮汐蟹与炎海鸥在无妄裂隙里水火不容。",
+        "enemies": ["mob_chaoxixie", "mob_yanhaiou", "mob_chaoxixie"],
+        "starTurnLimit": 14, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 2800, "gold": 1400, "items": [ { "id": "potion_hp_large", "n": 5 } ] },
+        "repeatReward":     { "exp": 1100, "gold": 440, "items": [ { "id": "potion_mp_medium", "n": 3 } ] }
+      },
+      {
+        "id": "dgn_6_4", "name": "星坠裂隙", "description": "星坠魂与渊渊古兽在裂隙尽头的混沌里守望，是终焉裂隙的终结。",
+        "enemies": ["mob_xingzhuihun", "mob_yuanyuanshou", "mob_xingzhuihun"],
+        "starTurnLimit": 16, "dailyLimit": 2, "isBoss": true,
+        "firstClearReward": { "exp": 4000, "gold": 2200, "items": [ { "id": "mat_butian_fragment", "n": 5 }, { "id": "soulbead", "n": 3 }, { "id": "morph_card_rockgolem", "n": 1 } ] },
+        "repeatReward":     { "exp": 1500, "gold": 600, "items": [ { "id": "mat_butian_fragment", "n": 1 }, { "id": "soulbead", "n": 1 }, { "id": "potion_hp_large", "n": 2 } ] }
+      }
+    ]
   }
 ]
