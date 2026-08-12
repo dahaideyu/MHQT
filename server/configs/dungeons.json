@@ -70,5 +70,41 @@
         "repeatReward":     { "exp": 220, "gold": 95,  "items": [ { "id": "mat_shadow_shard", "n": 2 } ] }
       }
     ]
+  },
+  {
+    "id": "dgn_ch3",
+    "name": "第三章·五行残响",
+    "description": "星穹裂隙深处回响着三百年前的旧案，五行之力在此残缺不全。",
+    "minLevel": 18,
+    "stages": [
+      {
+        "id": "dgn_3_1", "name": "雾泽残响", "description": "雾灵蛙与泽中藤妖在残响里扭曲生长。",
+        "enemies": ["mob_wulingwa", "mob_zetengyao", "mob_wulingwa"],
+        "starTurnLimit": 8, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 400, "gold": 220, "items": [ { "id": "potion_hp_medium", "n": 2 }, { "id": "potion_mp_small", "n": 2 } ] },
+        "repeatReward":     { "exp": 160, "gold": 70,  "items": [ { "id": "mat_feather", "n": 2 } ] }
+      },
+      {
+        "id": "dgn_3_2", "name": "砂铁残响", "description": "铁砂虫与岩铠蜥在砂铁残响里磨砺甲壳。",
+        "enemies": ["mob_tieshachong", "mob_yankaixi", "mob_tieshachong"],
+        "starTurnLimit": 9, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 480, "gold": 260, "items": [ { "id": "potion_hp_medium", "n": 3 } ] },
+        "repeatReward":     { "exp": 190, "gold": 82,  "items": [ { "id": "mat_dulliron", "n": 1 } ] }
+      },
+      {
+        "id": "dgn_3_3", "name": "焦火残响", "description": "焦木精与火磷雀在焦火残响里灼烧不熄。",
+        "enemies": ["mob_jiaomujing", "mob_huolinque", "mob_jiaomujing"],
+        "starTurnLimit": 10, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 560, "gold": 300, "items": [ { "id": "scroll_recall", "n": 2 }, { "id": "potion_mp_medium", "n": 2 } ] },
+        "repeatReward":     { "exp": 220, "gold": 95,  "items": [ { "id": "mat_feather", "n": 2 } ] }
+      },
+      {
+        "id": "dgn_3_4", "name": "寒渊残响", "description": "寒潭渗漏的寒气在裂隙深处凝成寒霜狐与冰甲龟，是第三章的最终残响。",
+        "enemies": ["mob_hanshuanghu", "mob_bingjiagui", "mob_hanshuanghu"],
+        "starTurnLimit": 12, "dailyLimit": 3, "isBoss": true,
+        "firstClearReward": { "exp": 900, "gold": 520, "items": [ { "id": "morph_card_rockgolem", "n": 1 }, { "id": "soulbead", "n": 1 }, { "id": "potion_hp_large", "n": 3 } ] },
+        "repeatReward":     { "exp": 330, "gold": 140, "items": [ { "id": "mat_shadow_shard", "n": 2 }, { "id": "potion_hp_large", "n": 1 } ] }
+      }
+    ]
   }
 ]
