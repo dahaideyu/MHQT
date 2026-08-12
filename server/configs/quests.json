@@ -447,6 +447,79 @@
   },
 
   {
+    "id": "q_tianji_23", "name": "渊声", "questType": "talk",
+    "description": "星盘上，北海那颗镇星，三年来第一次，松了一丝。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 2200, "gold": 900, "items": [ { "id": "potion_hp_large", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_22", "minLevel": 22,
+    "dialogue": {
+      "offer": ["你又来了。也好，我正愁没人替我跑这一趟。", "星盘上，北海那颗镇星——镇的就是底下不肯认命的东西——三年来，头一回，松了一丝。"],
+      "complete": ["松，不奇怪。奇的是，有人在帮它松。", "当年参与封印的，是玄水城墨鳞那一脉。你回玄水城找他，问一句：最近的大潮，寒潭谷那边，是不是多了点不该有的寒气。"]
+    }
+  },
+  {
+    "id": "q_tianji_24", "name": "潮信", "questType": "talk",
+    "description": "带衍先生的话回玄水城，找墨鳞问一问最近的大潮。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_xuanshui_guard",
+    "target": { "npcId": "npc_xuanshui_guard" },
+    "reward": { "exp": 2400, "gold": 1000, "items": [ { "id": "potion_mp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_23", "minLevel": 23,
+    "dialogue": {
+      "offer": ["北海封印……这事，天机门那位，到底算到了哪一步？", "替我把这话带给玄水城的墨鳞——他比谁都清楚那道封印。"],
+      "complete": ["天机门那位，算得是准。", "最近每次大潮退，寒潭谷那边都多出一股寒气——不是海的寒，是更底下渗上来的。", "这枚残玉，是我家先辈参与封印时留下的信物，你带着。寒潭那边的事，我来交代你。"]
+    }
+  },
+  {
+    "id": "q_tianji_25", "name": "寒潭异象", "questType": "kill",
+    "description": "寒潭谷的寒霜狐喝了渗漏的寒水，疯了。去清一清。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_xuanshui_guard", "turnInNpcId": "npc_xuanshui_guard",
+    "target": { "monsterId": "mob_hanshuanghu", "count": 5 },
+    "reward": { "exp": 2600, "gold": 1100, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_24", "minLevel": 25,
+    "dialogue": {
+      "offer": ["你说大潮的寒气……我正要说。", "每次大潮退，寒潭谷那边的寒霜狐就疯了——它们喝了渗上来的寒水。去清几只，带它们的皮回来，我要看那寒水里的东西。"],
+      "complete": ["这皮上的寒……不是海的寒，是更深、更旧的东西渗上来的。", "寒潭底下，怕是有人刻了字。去，把那些字拓下来给我。"]
+    }
+  },
+  {
+    "id": "q_tianji_26", "name": "冰下的字", "questType": "collect",
+    "description": "寒潭冰面下，有人用蚀影的料，刻了一道道裂封的咒纹。拓下来。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_xuanshui_guard", "turnInNpcId": "npc_xuanshui_guard",
+    "target": { "itemId": "mat_shadow_shard", "count": 5 },
+    "reward": { "exp": 2800, "gold": 1200, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_25", "minLevel": 27,
+    "dialogue": {
+      "offer": ["蚀影的料，刻在冰下面——这手法，不像是野兽学得会的。", "把那些咒纹拓下来。五块够了，多了我也不爱看。"],
+      "complete": ["这纹路……我认得。", "这是『裂封』用的，一笔一划，都是冲着北海底下那道印去的。但刻字的人，用的不是当下的手法——是三百年前的旧符。"]
+    }
+  },
+  {
+    "id": "q_tianji_27", "name": "墨鳞认出的字", "questType": "talk",
+    "description": "墨鳞认出了那道旧符的来路——三百年前，被五行门亲手赶出去的那一脉。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_xuanshui_guard", "turnInNpcId": "npc_xuanshui_guard",
+    "target": { "npcId": "npc_xuanshui_guard" },
+    "reward": { "exp": 3000, "gold": 1300, "items": [ { "id": "mat_chaos_token", "n": 1 } ] },
+    "prereqQuestId": "q_tianji_26", "minLevel": 28,
+    "dialogue": {
+      "offer": ["坐下。这话，我只说一遍。"],
+      "complete": ["三百年前，五行门里有一脉，信的是『五行之外还有第六条路』。", "他们管自己叫『补天余』——补天剩下的料，意思是不被这五行天地认。后来被五行门以『妄图逆天改命』的罪名，亲手赶了出去。", "你以为早散了？没散。他们在等。等五行哪一处先乱。现在，北海的印松了，他们就回来了。这枚印记，归你——日后见着同纹的，就是他们的人。"]
+    }
+  },
+  {
+    "id": "q_tianji_28", "name": "更深处的声音", "questType": "talk",
+    "description": "把『补天余』的事，带回天机门告诉衍先生。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_xuanshui_guard", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 3200, "gold": 1400, "items": [ { "id": "mat_niming_point", "n": 3 }, { "id": "soulbead", "n": 1 } ] },
+    "prereqQuestId": "q_tianji_27", "minLevel": 30,
+    "dialogue": {
+      "offer": ["『补天余』这名字，你带回天机门。", "衍先生算得比我远，他该早有准备——但有些话，得有人当面说。"],
+      "complete": ["补天余……果然是这一脉。", "寒潭只是渗口。真正的封印本体，不在北海底下——在云梦古泽更深的断剑岭下。那里，三百年前他们栽过一次跟头，现在，他们要回来，把那跟头翻过去。", "但现在去不得。不是你不够强——是他们设好了局，等人去送。先去别处历练，等星盘再变，我自会叫你。这一段，你做得漂亮。"]
+    }
+  },
+
+  {
     "id": "q_adv_sumingqian_1", "name": "宿命签·青竹涧", "questType": "kill", "trigger": "adventure",
     "description": "拾获一支宿命签，签文写着：『青竹涧，青竹蛇，五命偿一签。』完成后到玄水城逆命阁兑签。",
     "mapId": "map_qingzhu", "giverNpcId": "", "turnInNpcId": "npc_nimingge",

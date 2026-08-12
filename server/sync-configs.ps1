@@ -1,4 +1,4 @@
-# 同步配置表: server/configs → client/AetherwingGodot/configs
+﻿# 同步配置表: server/configs → client/AetherwingGodot/configs
 # 每次修改 server/configs/*.json 后必须执行，防止双份配置漂移（症状: 暗雷不触发/面板空白）。
 param()
 $src = Join-Path $PSScriptRoot "configs"

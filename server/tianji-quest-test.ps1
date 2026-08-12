@@ -1,4 +1,6 @@
-# 主线新章·天机（蚀影背后的混沌教派）任务链验证：q_tianji_01 ~ q_tianji_05 全流程走通
+﻿# 主线·天机 任务链验证：q_tianji_01 ~ q_tianji_28 全流程走通
+#   第一部（01~22）：蚀影→混沌教派→五大主城风声→收束章
+#   第二部·渊声（23~28）：北海封印渗漏→寒潭谷→揭「补天余」→埋断剑岭伏笔
 # 用法: 先启动后端 (dotnet run --project Aetherwing.Api)，再执行 .\tianji-quest-test.ps1
 param(
     [string]$BaseUrl = "http://localhost:5000",
@@ -6,6 +8,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$env:PYTHONWARNINGS = 'ignore'   # 抑制新版 Python datetime.utcnow DeprecationWarning 进 stderr 被 PS 当致命错误
 $passed = 0
 $failed = 0
 
@@ -270,6 +273,55 @@ $hasNimingPoint5 = $t22.data.items | Where-Object { $_.itemId -eq "mat_niming_po
 Assert-Step "完结收尾奖励含逆命点x5" ($null -ne $hasNimingPoint5 -and $hasNimingPoint5.quantity -eq 5)
 $hasSoulbead = $t22.data.items | Where-Object { $_.itemId -eq "soulbead" }
 Assert-Step "完结收尾奖励含灵魂珠" ($null -ne $hasSoulbead -and $hasSoulbead.quantity -eq 1)
+
+# ===== 问天机·第二部 第一章「渊声」q_tianji_23~28（北海封印渗漏·揭「补天余」）=====
+Set-CharLevel -CharId $charId -Level 22
+# 25. q_tianji_23 渊声 (talk, 衍先生发现北海镇星松了一丝)
+$a23 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_23" } -Token $token
+Assert-Step "接取 q_tianji_23(渊声)" ($a23.code -eq 0) "→ $($a23.message)"
+$t23 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_23" } -Token $token
+Assert-Step "提交 q_tianji_23(渊声)" ($t23.code -eq 0) "exp+$($t23.data.exp) → $($t23.message)"
+
+# 26. q_tianji_24 潮信 (talk 跨图, 衍先生→墨鳞)
+Set-CharLevel -CharId $charId -Level 23
+$a24 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_24" } -Token $token
+Assert-Step "接取 q_tianji_24(潮信)" ($a24.code -eq 0) "→ $($a24.message)"
+$t24 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_24" } -Token $token
+Assert-Step "提交 q_tianji_24(见墨鳞·确认异寒)" ($t24.code -eq 0) "exp+$($t24.data.exp) → $($t24.message)"
+
+# 27. q_tianji_25 寒潭异象 (kill x5 寒霜狐)
+Set-CharLevel -CharId $charId -Level 25
+$a25 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_25" } -Token $token
+Assert-Step "接取 q_tianji_25(寒潭异象)" ($a25.code -eq 0) "→ $($a25.message)"
+Set-QuestReady -CharId $charId -QuestId "q_tianji_25" -Progress 5
+$t25 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_25" } -Token $token
+Assert-Step "提交 q_tianji_25(清瘋化寒霜狐)" ($t25.code -eq 0) "→ $($t25.message)"
+
+# 28. q_tianji_26 冰下的字 (collect x5 蚀影残片)
+Set-CharLevel -CharId $charId -Level 27
+$a26 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_26" } -Token $token
+Assert-Step "接取 q_tianji_26(冰下的字)" ($a26.code -eq 0) "→ $($a26.message)"
+Add-InventoryItem -CharId $charId -ItemId "mat_shadow_shard" -Qty 5
+$t26 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_26" } -Token $token
+Assert-Step "提交 q_tianji_26(拓裂封咒纹)" ($t26.code -eq 0) "→ $($t26.message)"
+
+# 29. q_tianji_27 墨鳞认出的字 (talk, 揭「补天余」)
+Set-CharLevel -CharId $charId -Level 28
+$a27 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_27" } -Token $token
+Assert-Step "接取 q_tianji_27(墨鳞认出的字)" ($a27.code -eq 0) "→ $($a27.message)"
+$t27 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_27" } -Token $token
+Assert-Step "提交 q_tianji_27(揭补天余)" ($t27.code -eq 0) "→ $($t27.message)"
+$hasChaosToken = $t27.data.items | Where-Object { $_.itemId -eq "mat_chaos_token" }
+Assert-Step "q_tianji_27 奖励含混沌印记" ($null -ne $hasChaosToken -and $hasChaosToken.quantity -eq 1)
+
+# 30. q_tianji_28 更深处的声音 (talk, 埋断剑岭伏笔·第二部渊声完结)
+Set-CharLevel -CharId $charId -Level 30
+$a28 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_28" } -Token $token
+Assert-Step "接取 q_tianji_28(更深处的声音)" ($a28.code -eq 0) "→ $($a28.message)"
+$t28 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_28" } -Token $token
+Assert-Step "提交 q_tianji_28(渊声完结)" ($t28.code -eq 0) "exp+$($t28.data.exp) gold+$($t28.data.gold) → $($t28.message)"
+$hasNimingPoint3 = $t28.data.items | Where-Object { $_.itemId -eq "mat_niming_point" }
+Assert-Step "第二部完结奖励含逆命点x3" ($null -ne $hasNimingPoint3 -and $hasNimingPoint3.quantity -eq 3)
 
 Write-Host ""
 Write-Host "========== 主线·天机 测试结果: $passed 通过 / $failed 失败 ==========" -ForegroundColor $(if ($failed -eq 0) { "Green" } else { "Red" })

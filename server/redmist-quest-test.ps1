@@ -1,4 +1,4 @@
-# 支线《红雾清影》任务链验证：q_pet_redmist_01 ~ q_pet_redmist_03 全流程走通
+﻿# 支线《红雾清影》任务链验证：q_pet_redmist_01 ~ q_pet_redmist_03 全流程走通
 # 用法: 先启动后端 (dotnet run --project Aetherwing.Api)，再执行 .\redmist-quest-test.ps1
 param(
     [string]$BaseUrl = "http://localhost:5000",

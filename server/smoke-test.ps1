@@ -1,4 +1,4 @@
-# 《星羽幻穹》后端全流程冒烟测试
+﻿# 《星羽幻穹》后端全流程冒烟测试
 # 用法: 先启动后端 (dotnet run --project Aetherwing.Api)，再执行 .\smoke-test.ps1 [-BaseUrl http://localhost:5000]
 param(
     [string]$BaseUrl = "http://localhost:5000"

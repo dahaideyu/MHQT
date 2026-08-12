@@ -1,4 +1,4 @@
-# 《五行门》支线任务链验证：q_wx_01 ~ q_wx_08 全流程走通
+﻿# 《五行门》支线任务链验证：q_wx_01 ~ q_wx_08 全流程走通
 # 用法: 先启动后端 (dotnet run --project Aetherwing.Api)，再执行 .\wuxingmen-quest-test.ps1
 param(
     [string]$BaseUrl = "http://localhost:5000",
