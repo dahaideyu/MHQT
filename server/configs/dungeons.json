@@ -106,5 +106,41 @@
         "repeatReward":     { "exp": 330, "gold": 140, "items": [ { "id": "mat_shadow_shard", "n": 2 }, { "id": "potion_hp_large", "n": 1 } ] }
       }
     ]
+  },
+  {
+    "id": "dgn_ch4",
+    "name": "第四章·深裂回响",
+    "description": "星穹裂隙渗入更深的五行残响，断剑与幽篁的余音在此回荡。",
+    "minLevel": 35,
+    "stages": [
+      {
+        "id": "dgn_4_1", "name": "赤岩裂隙", "description": "赤岩蝎与裂金鹰在赤岩裂隙里磨砺钚甲。",
+        "enemies": ["mob_chiyanxie", "mob_liejinying", "mob_chiyanxie"],
+        "starTurnLimit": 9, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 700, "gold": 380, "items": [ { "id": "potion_hp_large", "n": 2 }, { "id": "potion_mp_medium", "n": 2 } ] },
+        "repeatReward":     { "exp": 280, "gold": 120, "items": [ { "id": "mat_feather", "n": 2 } ] }
+      },
+      {
+        "id": "dgn_4_2", "name": "云梦裂隙", "description": "梦泽花妖与古泽蟒在云梦裂隙里唱着很老很老的歌。",
+        "enemies": ["mob_mengzehua", "mob_guzemang", "mob_mengzehua"],
+        "starTurnLimit": 10, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 850, "gold": 450, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+        "repeatReward":     { "exp": 340, "gold": 145, "items": [ { "id": "potion_mp_medium", "n": 1 } ] }
+      },
+      {
+        "id": "dgn_4_3", "name": "断剑裂隙", "description": "剑魄灵与残甲卫在断剑裂隙里守着三百年前的旧案。",
+        "enemies": ["mob_jianpoling", "mob_canjiawei", "mob_jianpoling"],
+        "starTurnLimit": 11, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 1000, "gold": 530, "items": [ { "id": "scroll_recall", "n": 2 }, { "id": "potion_hp_large", "n": 2 } ] },
+        "repeatReward":     { "exp": 400, "gold": 170, "items": [ { "id": "mat_shadow_shard", "n": 2 } ] }
+      },
+      {
+        "id": "dgn_4_4", "name": "幽篁裂隙", "description": "幽篁竹灵与竹海狼在裂隙深处守护最后一道残响，是第四章的终结。",
+        "enemies": ["mob_youhuangzhu", "mob_zhuhailang", "mob_youhuangzhu"],
+        "starTurnLimit": 13, "dailyLimit": 3, "isBoss": true,
+        "firstClearReward": { "exp": 1500, "gold": 880, "items": [ { "id": "mat_butian_fragment", "n": 2 }, { "id": "soulbead", "n": 1 }, { "id": "potion_hp_large", "n": 3 } ] },
+        "repeatReward":     { "exp": 560, "gold": 230, "items": [ { "id": "mat_shadow_shard", "n": 3 }, { "id": "potion_hp_large", "n": 1 } ] }
+      }
+    ]
   }
 ]
