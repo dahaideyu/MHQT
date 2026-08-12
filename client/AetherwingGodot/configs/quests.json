@@ -593,6 +593,55 @@
   },
 
   {
+    "id": "q_tianji_35", "name": "竹海深处", "questType": "talk",
+    "description": "衍先生在星盘上，瞧见幽篁古道深处多了一阵不该有的风。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 6000, "gold": 2600, "items": [ { "id": "potion_hp_large", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_34", "minLevel": 50,
+    "dialogue": {
+      "offer": ["你来了。断剑岭的事，未完。", "星盘上瞧见，幽篁古道深处多了一阵不该有的风——补天余在那里设了个『听风阵』，拿五行的耳目当他们的耳目。不拔了它，你走到哪，他们都听得到。"],
+      "complete": ["那阵以竹灵为耳、竹海狼为爪。", "先清了它的耳，再破它的爪，最后拨了它的根。别心急，一步一步来。"]
+    }
+  },
+  {
+    "id": "q_tianji_36", "name": "听风的耳", "questType": "kill",
+    "description": "幽篁竹灵被听风阵驱作耳目，先清了它们。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_youhuangzhu", "count": 5 },
+    "reward": { "exp": 6500, "gold": 2800, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_35", "minLevel": 51,
+    "dialogue": {
+      "offer": ["那些竹灵，本是无辜。", "但阵驱着它们听，听了就报。清几只断它的耳，剩下的自会安静。"],
+      "complete": ["耳狈了，阵就慌。", "慌了，就会露出守阵的爪——竹海狼。它们护着阵的核心，不破狼群，阵根拨不出来。"]
+    }
+  },
+  {
+    "id": "q_tianji_37", "name": "狼舅下的阵", "questType": "kill",
+    "description": "竹海狼护着听风阵的核心，破了它们才能拨阵根。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_zhuhailang", "count": 3 },
+    "reward": { "exp": 7000, "gold": 3000, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_36", "minLevel": 52,
+    "dialogue": {
+      "offer": ["竹海狼护阵，阵护狼。两个一起，才摄人。", "拆散它们——破三只狼，阵根就裸出来了。"],
+      "complete": ["阵根，拨了。", "听风阵一毁，补天余这三年安在各处的耳目，一时全聏了。他们近期，听不见五行这边的动静了。"]
+    }
+  },
+  {
+    "id": "q_tianji_38", "name": "风止", "questType": "talk",
+    "description": "听风阵已毁，回天机门告诉衍先生这一段的收尾。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 8500, "gold": 3800, "items": [ { "id": "mat_niming_point", "n": 5 }, { "id": "soulbead", "n": 1 }, { "id": "morph_card_galehawk", "n": 1 } ] },
+    "prereqQuestId": "q_tianji_37", "minLevel": 53,
+    "dialogue": {
+      "offer": ["风，止了。", "你这一手，不止拨了一个阵——是掘了他们三年的暗棋。"],
+      "complete": ["听风阵毁，他们近期聏了，会蛰伏一阵。", "但补天余还在，星坠之渊的终周还在。这不是了结，是喘息——你与他们，都需这一口气。", "这枚风鬼的卡归你，算个纪念：风能听，也能止。去别处走走吧，星盘再有变，我叫你。"]
+    }
+  },
+
+  {
     "id": "q_adv_sumingqian_1", "name": "宿命签·青竹涧", "questType": "kill", "trigger": "adventure",
     "description": "拾获一支宿命签，签文写着：『青竹涧，青竹蛇，五命偿一签。』完成后到玄水城逆命阁兑签。",
     "mapId": "map_qingzhu", "giverNpcId": "", "turnInNpcId": "npc_nimingge",
