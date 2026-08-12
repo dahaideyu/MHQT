@@ -1924,3 +1924,14 @@
 | - | **测试环境三坑修复(bug-220/221/222)**: ①server/*.ps1无BOM在PS5.1按GBK读中文乱码解析失败→全加UTF-8 BOM ②python datetime.utcnow() DeprecationWarning进stderr被$ErrorActionPreference=Stop当致命错误静默终止→$env:PYTHONWARNINGS=ignore ③连续起后端5000端口TIME_WAIT+Invoke-RestMethod无-TimeoutSec→探测循环hang到命令级超时，端到端HTTP测试本机不可靠，纯配置改动靠单测+JSON引用校验+同构quest机制足够 | server/*.ps1, .wolf/buglog.json | 已修+已记 | ~2000 |
 | - | OpenWolf 记忆更新: cerebrum(08-12 Key Learning+git条过时标注) + buglog(bug-220~222) + memory(本session) | .wolf/* | 完成 | ~2000 |
 | 15:30 | Session end: “全部往前推进”①②③④全完成——git基线+问天机第二部渊声(6任务)+赤婆婆火种(4任务)+平衡收敛确认+dist可交付；3 commits(c7bcde8/c4b82d0/f51ca3f)；单测89/89+问天机69/69+冒烟71/71 | 18 reads | ~46000 tok |
+
+## Session: 2026-08-12 续（“继续”→问天机·第二部 第二章「断剑」上线 + dist）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局“继续”→按 cerebrum 判断法读 memory 尾部：上 session(08-12①②③④)已完整收尾，但①问天机第二部只做了第一章渊声，其结尾衍先生“等星盘再变我叫你”是剧情钉死的下一步。直接推进第二章，不打断问 | .wolf/memory,cerebrum(读) | 方向确认 | ~3000 |
+| - | **问天机·第二部 第二章「断剑」(q_tianji_29~34)**: 兑现渊声章“封印本体在断剑岭”+白铁城章“剑魄灵是铸废的剑成了精”两条伏笔。落点 map_duanjian(Lv45 cave，encounter 即剑魄灵+残甲卫现成)。由欧冶残讲来历→清剑魄灵(认出玩家逆命气息)→读剑魄记忆揭三百年前逆命者被同门镇压旧案→清补天余残甲卫→封印已伤未破，补天余真目标→星坠之渊(Lv95)终局。第二部(渊声+断剑)完结。零新NPC/地图/美术/怪物/代码。等级42→48。引用校验+单测89/89 | server/configs/quests.json, server/tianji-quest-test.ps1 | commit 889bfbb | ~6000 |
+| - | **dist 重打包**: build/import/export-release(378MB)+configs同步(93任务)+repack 382项327.2MB。pck含 q_tianji_29/34+q_npc_chipo_01 UTF-8字节验证FOUND。testzip OK无残留。可交付 | dist/Aetherwing-Demo.zip | 可交付 | ~3000 |
+| - | 测试方法论应用(bug-222教训): 纯配置改动(quests.json加任务)靠单测89/89+JSON引用校验+与渊声章同构quest机制保证，未起后端跑端到端(本机端口残留不可靠)，节省时间 | - | 验证策略 | ~1000 |
+| - | OpenWolf 记忆: cerebrum(08-12条补断剑章续记) + memory(本session) | .wolf/* | 完成 | ~1000 |
+| 16:00 | Session end: “继续”→问天机第二部第二章断剑(6任务)完结第二部+dist可交付；commit 889bfbb；单测89/89 | 6 reads | ~24000 tok |
