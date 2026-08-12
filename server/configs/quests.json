@@ -1225,5 +1225,42 @@
       "offer": ["坐。这里是万锋窟，剑插处是断的，人也是锻出来的。"],
       "complete": ["黑铁钥的锻法，只有一个字：炼。", "铁要百炼才成钢，人要百折才成才。你以为我考你是为难你？——是替你多炼几火。", "三钱那小子，是我看着长大的——他爷爷金无竟，年轻时也在这窟里被我砸过几回。你们这一辈，命是自己写的，但写之前，先得把自己炼成一块值得写的料。这点逆命点你拿去，算我这老头子，替你添的一火。"]
     }
+  },
+
+  {
+    "id": "q_npc_daoren_01", "name": "一卦", "questType": "talk",
+    "description": "玄水城的云游道人，要替你起一卦。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_daoren", "turnInNpcId": "npc_daoren",
+    "target": { "npcId": "npc_daoren" },
+    "reward": { "exp": 900, "gold": 400, "items": [ { "id": "potion_hp_large", "n": 2 } ] },
+    "prereqQuestId": null, "minLevel": 40,
+    "dialogue": {
+      "offer": ["后生，你身上缠着一股气——不是蚀，是更深的东西。", "起一卦吧。我不收钱，只收你听完。"],
+      "complete": ["卦出来了：『水劫』。", "云梦古泽底下，有一股沉了千年的水气，最近被搅动了——搅它的，可能就是你一直在追的那些人。去，应这一劫。应劫不是认命，是看清劫从何来。"]
+    }
+  },
+  {
+    "id": "q_npc_daoren_02", "name": "应劫", "questType": "kill",
+    "description": "云梦古泽的梦泽花妖被千年水气激化，清几只应这一劫。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_daoren", "turnInNpcId": "npc_daoren",
+    "target": { "monsterId": "mob_mengzehua", "count": 5 },
+    "reward": { "exp": 1200, "gold": 520, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_npc_daoren_01", "minLevel": 42,
+    "dialogue": {
+      "offer": ["花妖唱的歌，本来是好听的。", "被水气一激，就变成了哭。去，让它们不哭。"],
+      "complete": ["哭声止了。", "你听出来了吗？那不是哭，是它们在水底看见的东西——一狧三百年前的补天石，被人起出来了。回来，卦该解了。"]
+    }
+  },
+  {
+    "id": "q_npc_daoren_03", "name": "解卦", "questType": "talk",
+    "description": "云游道人要替你解这一卦，说清『劫』到底是什么。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_daoren", "turnInNpcId": "npc_daoren",
+    "target": { "npcId": "npc_daoren" },
+    "reward": { "exp": 1600, "gold": 700, "items": [ { "id": "mat_butian_fragment", "n": 2 }, { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_npc_daoren_02", "minLevel": 44,
+    "dialogue": {
+      "offer": ["坐。这次，我不起卦，我说实话。"],
+      "complete": ["『劫』这个字，不是『裥』。裥是外来的，劫是自己烟的。", "你追的那批人，他们不是要补天——他们觉得这片天盘错了，要推倒重来。他们烟出来的劫，叫『补天余』，是三百年前留下的一笔旧账。", "这片补天石碎片你拿去。它不是给你用的，是让你记住：天能补，也能碎。你是补的人，还是碎的人——卦里没写，得你自己走。"]
+    }
   }
 ]
