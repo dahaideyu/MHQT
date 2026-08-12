@@ -142,5 +142,41 @@
         "repeatReward":     { "exp": 560, "gold": 230, "items": [ { "id": "mat_shadow_shard", "n": 3 }, { "id": "potion_hp_large", "n": 1 } ] }
       }
     ]
+  },
+  {
+    "id": "dgn_ch5",
+    "name": "第五章·极境残响",
+    "description": "星穹裂隙深入极境，五行之力在此凝成最纯粹的残响。",
+    "minLevel": 55,
+    "stages": [
+      {
+        "id": "dgn_5_1", "name": "溶月裂隙", "description": "月影水灵与寒潭蛟在溶月裂隙里沉浮。",
+        "enemies": ["mob_yueyingshui", "mob_hantanjiao", "mob_yueyingshui"],
+        "starTurnLimit": 11, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 1200, "gold": 620, "items": [ { "id": "potion_hp_large", "n": 3 }, { "id": "potion_mp_medium", "n": 2 } ] },
+        "repeatReward":     { "exp": 470, "gold": 200, "items": [ { "id": "mat_feather", "n": 2 } ] }
+      },
+      {
+        "id": "dgn_5_2", "name": "烬火裂隙", "description": "烬火熔兽与焰弧蝶在烬火裂隙里灼热不熄。",
+        "enemies": ["mob_jinhuoyan", "mob_yanhudie", "mob_jinhuoyan"],
+        "starTurnLimit": 12, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 1450, "gold": 740, "items": [ { "id": "potion_hp_large", "n": 4 } ] },
+        "repeatReward":     { "exp": 570, "gold": 240, "items": [ { "id": "potion_mp_medium", "n": 2 } ] }
+      },
+      {
+        "id": "dgn_5_3", "name": "玄冰裂隙", "description": "玄冰晶灵与冰刃狼在玄冰裂隙里凝成静默。",
+        "enemies": ["mob_xuanbingjing", "mob_bingrenlang", "mob_xuanbingjing"],
+        "starTurnLimit": 12, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 1700, "gold": 860, "items": [ { "id": "scroll_recall", "n": 3 }, { "id": "potion_hp_large", "n": 3 } ] },
+        "repeatReward":     { "exp": 670, "gold": 280, "items": [ { "id": "mat_shadow_shard", "n": 3 } ] }
+      },
+      {
+        "id": "dgn_5_4", "name": "惊雷裂隙", "description": "雷泽蛙与惊雷灵在裂隙极深处凝出最纯粹的『无』，是第五章的终结。",
+        "enemies": ["mob_leizewa", "mob_jingleiling", "mob_leizewa"],
+        "starTurnLimit": 14, "dailyLimit": 3, "isBoss": true,
+        "firstClearReward": { "exp": 2400, "gold": 1380, "items": [ { "id": "mat_butian_fragment", "n": 3 }, { "id": "soulbead", "n": 2 }, { "id": "morph_card_galehawk", "n": 1 } ] },
+        "repeatReward":     { "exp": 900, "gold": 360, "items": [ { "id": "mat_niming_point", "n": 2 }, { "id": "potion_hp_large", "n": 2 } ] }
+      }
+    ]
   }
 ]
