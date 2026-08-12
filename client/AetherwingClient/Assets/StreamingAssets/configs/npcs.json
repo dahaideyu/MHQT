@@ -1,0 +1,45 @@
+[
+  {
+    "id": "npc_elder", "name": "村长·苏望", "mapId": "map_starter",
+    "position": { "x": 2, "y": 0, "z": 3 },
+    "appearanceId": "app_npc_elder",
+    "defaultDialogue": ["孩子，星羽契约既是天赋，也是责任。", "去吧，霄垠大陆需要新的守护者。"]
+  },
+  {
+    "id": "npc_petkeeper", "name": "驯灵人·阿芽", "mapId": "map_starter",
+    "position": { "x": -4, "y": 0, "z": 6 },
+    "appearanceId": "app_npc_petkeeper",
+    "defaultDialogue": ["每一只飞灵都是独一无二的伙伴。", "对它们好一点，它们会用生命回报你。"]
+  },
+  {
+    "id": "npc_guard", "name": "村口卫兵·铁岩", "mapId": "map_starter",
+    "position": { "x": 18, "y": 0, "z": 1 },
+    "appearanceId": "app_npc_guard",
+    "defaultDialogue": ["最近村外的翼滑螟多得反常……", "没点本事别往东边跑。"]
+  },
+  {
+    "id": "npc_ranger", "name": "游侠·风岚", "mapId": "map_wildfield",
+    "position": { "x": -14, "y": 0, "z": 2 },
+    "appearanceId": "app_npc_ranger",
+    "defaultDialogue": ["风告诉我，蚀影正在原野深处聚集。", "想活着穿过原野？跟紧我的标记。"]
+  },
+  {
+    "id": "npc_captain", "name": "卫队长·凌霜", "mapId": "map_maincity",
+    "position": { "x": 3, "y": 0, "z": -8 },
+    "appearanceId": "app_npc_captain",
+    "defaultDialogue": ["霄垠城的城墙后是十万平民，我们退无可退。", "有蚀影的线索就交给我。"]
+  },
+  {
+    "id": "npc_merchant", "name": "行商·钱小满", "mapId": "map_maincity",
+    "position": { "x": -6, "y": 0, "z": -5 },
+    "appearanceId": "app_npc_merchant",
+    "defaultDialogue": ["回元露、凝灵露、变身卡，应有尽有！", "童叟无欺，概不赊账！"],
+    "shopItems": ["potion_hp_small", "potion_hp_medium", "potion_mp_small", "potion_mp_medium", "pet_food_basic", "scroll_recall"]
+  },
+  {
+    "id": "npc_scholar", "name": "星羽学者·白珩", "mapId": "map_maincity",
+    "position": { "x": 8, "y": 0, "z": 2 },
+    "appearanceId": "app_npc_scholar",
+    "defaultDialogue": ["变身术的本质，是借用飞灵记忆中的形态。", "蚀影并非生物，而是被侵蚀的灵力本身……"]
+  }
+]

@@ -1,0 +1,490 @@
+[
+  {
+    "id": "map_starter", "name": "初羽村",
+    "description": "九州边缘的宁静村落，新晋逆命者的起点。",
+    "minLevel": 1,
+    "sceneName": "Map_StarterVillage",
+    "mapType": "field", "biome": "village",
+    "spawnPoint": { "x": 0, "y": 0, "z": 0 },
+    "npcs": ["npc_elder", "npc_petkeeper", "npc_guard"],
+    "monsterSpawns": [
+      { "groupId": "grp_starter_slime", "x": 12, "y": 0, "z": 8 },
+      { "groupId": "grp_starter_mixed", "x": 16, "y": 0, "z": -6 }
+    ],
+    "portals": [
+      { "toMapId": "map_wildfield", "x": 20, "y": 0, "z": 0, "name": "村东小径" }
+    ]
+  },
+  {
+    "id": "map_wildfield", "name": "风语原野",
+    "description": "风声如低语的辽阔原野，野生飞灵与蚀影在此出没。",
+    "minLevel": 4,
+    "sceneName": "Map_Wildfield",
+    "mapType": "field", "biome": "forest",
+    "encounter": {
+      "enabled": true,
+      "monsters": ["mob_thornrabbit", "mob_mosswolf", "mob_cloudserpent"],
+      "levelMin": 4, "levelMax": 9,
+      "chanceMult": 1.0
+    },
+    "spawnPoint": { "x": -18, "y": 0, "z": 0 },
+    "npcs": ["npc_ranger"],
+    "monsterSpawns": [
+      { "groupId": "grp_wild_rabbit",    "x": -8,  "y": 0, "z": 10 },
+      { "groupId": "grp_wild_treespirit", "x": -4, "y": 0, "z": -4 },
+      { "groupId": "grp_wild_wind",      "x": 0,   "y": 0, "z": -12 },
+      { "groupId": "grp_wild_beast",     "x": 10,  "y": 0, "z": 6 },
+      { "groupId": "grp_wild_serpent",   "x": 14,  "y": 0, "z": -8 },
+      { "groupId": "grp_shadow_scouts",  "x": 22,  "y": 0, "z": 0 },
+      { "groupId": "grp_shadow_raiders", "x": 28,  "y": 0, "z": 10 },
+      { "groupId": "grp_shadow_warden",  "x": 34,  "y": 0, "z": -4 }
+    ],
+    "portals": [
+      { "toMapId": "map_starter",  "x": -22, "y": 0, "z": 0, "name": "返回初羽村" },
+      { "toMapId": "map_maincity", "x": 30,  "y": 0, "z": -14, "name": "承天城大门" }
+    ]
+  },
+  {
+    "id": "map_maincity", "name": "承天城",
+    "description": "九州中央的土德之城，主线枢纽——司命殿的星盘管不到这里的人心。",
+    "minLevel": 1,
+    "sceneName": "Map_MainCity",
+    "mapType": "city", "biome": "city",
+    "spawnPoint": { "x": 0, "y": 0, "z": -15 },
+    "npcs": ["npc_captain", "npc_merchant", "npc_scholar"],
+    "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_wildfield",  "x": 0,   "y": 0, "z": -20, "name": "城外原野" },
+      { "toMapId": "map_chengnan",   "x": 12,  "y": 0, "z": -18, "name": "城南郊外" },
+      { "toMapId": "map_qingwu",     "x": 20,  "y": 0, "z": 4,   "name": "东行·青梧城" },
+      { "toMapId": "map_yanming",    "x": 14,  "y": 0, "z": 16,  "name": "南行·焱明城" },
+      { "toMapId": "map_baitie",     "x": -20, "y": 0, "z": 4,   "name": "西行·白铁城" },
+      { "toMapId": "map_xuanshui",   "x": -14, "y": 0, "z": 16,  "name": "北行·玄水城" },
+      { "toMapId": "map_sect_earth", "x": 20,  "y": 0, "z": -8,  "name": "巨岩堡·磐城" },
+      { "toMapId": "map_sect_none",  "x": -20, "y": 0, "z": -8,  "name": "天机门·璇玑观星台" }
+    ]
+  },
+  {
+    "id": "map_chengnan", "name": "城南郊外",
+    "description": "承天城南门外的青翠郊野，暗雷初现之地——走着走着，命就找上门了。",
+    "minLevel": 1,
+    "sceneName": "Map_Chengnan",
+    "mapType": "field", "biome": "forest",
+    "encounter": {
+      "enabled": true,
+      "monsters": ["mob_lingweishu", "mob_gunyutuan", "mob_taoyajing"],
+      "levelMin": 1, "levelMax": 5,
+      "chanceMult": 1.0
+    },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": ["npc_sanqian", "npc_qingluo"],
+    "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_maincity", "x": -20, "y": 0, "z": 0,  "name": "回承天城" },
+      { "toMapId": "map_luoxia",   "x": 20,  "y": 0, "z": 6,  "name": "落霞坡方向" }
+    ]
+  },
+  {
+    "id": "map_luoxia", "name": "落霞坡",
+    "description": "夕照如焚的丘陵坡地，霞光把每株草都染成琥珀色。",
+    "minLevel": 5,
+    "sceneName": "Map_Luoxia",
+    "mapType": "field", "biome": "forest",
+    "encounter": {
+      "enabled": true,
+      "monsters": ["mob_chiyuzhi", "mob_xiawentao", "mob_rockpup"],
+      "levelMin": 5, "levelMax": 10,
+      "chanceMult": 1.0
+    },
+    "spawnPoint": { "x": -16, "y": 0, "z": -4 },
+    "npcs": [],
+    "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_chengnan", "x": -20, "y": 0, "z": -4, "name": "回城南郊外" },
+      { "toMapId": "map_qingzhu",  "x": 20,  "y": 0, "z": 4,  "name": "青竹涧方向" }
+    ]
+  },
+
+  {
+    "id": "map_qingzhu", "name": "青竹涧",
+    "description": "竹影蔽日的清涧，涧水叮咚处竹蛇游走。",
+    "minLevel": 10,
+    "sceneName": "Map_Qingzhu",
+    "mapType": "field", "biome": "forest",
+    "encounter": { "enabled": true, "monsters": ["mob_qingzhushe", "mob_xishixie"], "levelMin": 10, "levelMax": 15, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_luoxia", "x": -20, "y": 0, "z": 0, "name": "回落霞坡" },
+      { "toMapId": "map_wuyin",  "x": 20,  "y": 0, "z": 4, "name": "雾隐泽方向" }
+    ]
+  },
+  {
+    "id": "map_wuyin", "name": "雾隐泽",
+    "description": "常年白雾不散的水泽，雾里偶有命隙微光——也有蚀的残影。",
+    "minLevel": 15,
+    "sceneName": "Map_Wuyin",
+    "mapType": "field", "biome": "forest",
+    "encounter": { "enabled": true, "monsters": ["mob_wulingwa", "mob_zetengyao", "mob_qingzhushe"], "levelMin": 15, "levelMax": 20, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_qingzhu", "x": -20, "y": 0, "z": 0, "name": "回青竹涧" },
+      { "toMapId": "map_qingwu",  "x": 20,  "y": 0, "z": 4, "name": "青梧城方向" }
+    ]
+  },
+  {
+    "id": "map_qingwu", "name": "青梧城",
+    "description": "东方木德之城，灵田连片、飞灵成群，是驯灵人心中的圣地。",
+    "minLevel": 1,
+    "sceneName": "Map_Qingwu",
+    "mapType": "city", "biome": "city",
+    "spawnPoint": { "x": 0, "y": 0, "z": -12 },
+    "npcs": ["npc_qingwu_elder", "npc_qingwu_keeper"],
+    "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_maincity",  "x": 0,   "y": 0, "z": -18, "name": "回承天城" },
+      { "toMapId": "map_wuyin",     "x": -18, "y": 0, "z": 2,   "name": "雾隐泽" },
+      { "toMapId": "map_tiesha",    "x": 18,  "y": 0, "z": 2,   "name": "铁砂原方向" },
+      { "toMapId": "map_sect_wood", "x": 0,   "y": 0, "z": 16,  "name": "翠春林·春疆" }
+    ]
+  },
+  {
+    "id": "map_tiesha", "name": "铁砂原",
+    "description": "风卷铁砂的荒原，砂粒打在脸上像细小的刀。",
+    "minLevel": 20,
+    "sceneName": "Map_Tiesha",
+    "mapType": "field", "biome": "desert",
+    "encounter": { "enabled": true, "monsters": ["mob_tieshachong", "mob_yankaixi"], "levelMin": 20, "levelMax": 25, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_qingwu", "x": -20, "y": 0, "z": 0, "name": "回青梧城" },
+      { "toMapId": "map_jiaomu", "x": 20,  "y": 0, "z": 4, "name": "焦木林方向" }
+    ]
+  },
+  {
+    "id": "map_jiaomu", "name": "焦木林",
+    "description": "一场天火烧了三年的林子，焦木里燃着不肯熄的火种。",
+    "minLevel": 25,
+    "sceneName": "Map_Jiaomu",
+    "mapType": "field", "biome": "forest",
+    "encounter": { "enabled": true, "monsters": ["mob_jiaomujing", "mob_huolinque"], "levelMin": 25, "levelMax": 30, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_tiesha", "x": -20, "y": 0, "z": 0, "name": "回铁砂原" },
+      { "toMapId": "map_hantan", "x": 20,  "y": 0, "z": 4, "name": "寒潭谷方向" }
+    ]
+  },
+  {
+    "id": "map_hantan", "name": "寒潭谷",
+    "description": "谷底寒潭终年不冻不沸，水面倒映的星空据说是真的星盘。",
+    "minLevel": 30,
+    "sceneName": "Map_Hantan",
+    "mapType": "field", "biome": "snow",
+    "encounter": { "enabled": true, "monsters": ["mob_hanshuanghu", "mob_bingjiagui"], "levelMin": 30, "levelMax": 35, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_jiaomu", "x": -20, "y": 0, "z": 0, "name": "回焦木林" },
+      { "toMapId": "map_chiyan", "x": 20,  "y": 0, "z": 4, "name": "赤岩荒漠方向" }
+    ]
+  },
+  {
+    "id": "map_chiyan", "name": "赤岩荒漠",
+    "description": "赤红岩柱林立的大漠，正午的岩面能烙熟饼。",
+    "minLevel": 35,
+    "sceneName": "Map_Chiyan",
+    "mapType": "field", "biome": "desert",
+    "encounter": { "enabled": true, "monsters": ["mob_chiyanxie", "mob_liejinying"], "levelMin": 35, "levelMax": 40, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_hantan",  "x": -20, "y": 0, "z": 0, "name": "回寒潭谷" },
+      { "toMapId": "map_yanming", "x": 20,  "y": 0, "z": 4, "name": "焱明城方向" }
+    ]
+  },
+  {
+    "id": "map_yanming", "name": "焱明城",
+    "description": "南方火德之城，试炼场的欢呼声从早到晚没停过。",
+    "minLevel": 1,
+    "sceneName": "Map_Yanming",
+    "mapType": "city", "biome": "city",
+    "spawnPoint": { "x": 0, "y": 0, "z": -12 },
+    "npcs": ["npc_yanming_master", "npc_yanming_merchant"],
+    "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_maincity",  "x": 0,   "y": 0, "z": -18, "name": "回承天城" },
+      { "toMapId": "map_chiyan",    "x": -18, "y": 0, "z": 2,   "name": "赤岩荒漠" },
+      { "toMapId": "map_yunmeng",   "x": 18,  "y": 0, "z": 2,   "name": "云梦古泽方向" },
+      { "toMapId": "map_sect_fire", "x": 0,   "y": 0, "z": 16,  "name": "深焚渊·赤瞳火窟" }
+    ]
+  },
+  {
+    "id": "map_yunmeng", "name": "云梦古泽",
+    "description": "上古水泽的残迹，泽中花妖会唱很老很老的歌。",
+    "minLevel": 40,
+    "sceneName": "Map_Yunmeng",
+    "mapType": "field", "biome": "forest",
+    "encounter": { "enabled": true, "monsters": ["mob_mengzehua", "mob_guzemang"], "levelMin": 40, "levelMax": 45, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_yanming",  "x": -20, "y": 0, "z": 0, "name": "回焱明城" },
+      { "toMapId": "map_duanjian", "x": 20,  "y": 0, "z": 4, "name": "断剑岭方向" }
+    ]
+  },
+  {
+    "id": "map_duanjian", "name": "断剑岭",
+    "description": "满岭插着历代逆命者的断剑，剑魄不散，夜里嗡鸣如潮。",
+    "minLevel": 45,
+    "sceneName": "Map_Duanjian",
+    "mapType": "field", "biome": "cave",
+    "encounter": { "enabled": true, "monsters": ["mob_jianpoling", "mob_canjiawei"], "levelMin": 45, "levelMax": 50, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_yunmeng",  "x": -20, "y": 0, "z": 0, "name": "回云梦古泽" },
+      { "toMapId": "map_youhuang", "x": 20,  "y": 0, "z": 4, "name": "幽篁古道方向" }
+    ]
+  },
+  {
+    "id": "map_youhuang", "name": "幽篁古道",
+    "description": "竹海深处的千年古道，日光只能漏下细碎的一线。",
+    "minLevel": 50,
+    "sceneName": "Map_Youhuang",
+    "mapType": "field", "biome": "forest",
+    "encounter": { "enabled": true, "monsters": ["mob_youhuangzhu", "mob_zhuhailang"], "levelMin": 50, "levelMax": 55, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_duanjian", "x": -20, "y": 0, "z": 0, "name": "回断剑岭" },
+      { "toMapId": "map_rongyue",  "x": 20,  "y": 0, "z": 4, "name": "溶月寒潭方向" }
+    ]
+  },
+  {
+    "id": "map_rongyue", "name": "溶月寒潭",
+    "description": "月光落进潭里就化开了，潭水因此终年泛着银辉。",
+    "minLevel": 55,
+    "sceneName": "Map_Rongyue",
+    "mapType": "field", "biome": "snow",
+    "encounter": { "enabled": true, "monsters": ["mob_yueyingshui", "mob_hantanjiao"], "levelMin": 55, "levelMax": 60, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_youhuang", "x": -20, "y": 0, "z": 0, "name": "回幽篁古道" },
+      { "toMapId": "map_baitie",   "x": 20,  "y": 0, "z": 4, "name": "白铁城方向" }
+    ]
+  },
+  {
+    "id": "map_baitie", "name": "白铁城",
+    "description": "西方金德之城，三百年不熄的锻炉照亮半座山。",
+    "minLevel": 1,
+    "sceneName": "Map_Baitie",
+    "mapType": "city", "biome": "city",
+    "spawnPoint": { "x": 0, "y": 0, "z": -12 },
+    "npcs": ["npc_baitie_smith", "npc_baitie_merchant"],
+    "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_maincity",   "x": 0,   "y": 0, "z": -18, "name": "回承天城" },
+      { "toMapId": "map_rongyue",    "x": -18, "y": 0, "z": 2,   "name": "溶月寒潭" },
+      { "toMapId": "map_jinhuo",     "x": 18,  "y": 0, "z": 2,   "name": "烬火山麓方向" },
+      { "toMapId": "map_sect_metal", "x": 0,   "y": 0, "z": 16,  "name": "黑铁钥·万锋窟" }
+    ]
+  },
+  {
+    "id": "map_jinhuo", "name": "烬火山麓",
+    "description": "休眠火山的山脚，地缝里透出的热气烘得人脸疼。",
+    "minLevel": 60,
+    "sceneName": "Map_Jinhuo",
+    "mapType": "field", "biome": "desert",
+    "encounter": { "enabled": true, "monsters": ["mob_jinhuoyan", "mob_yanhudie"], "levelMin": 60, "levelMax": 65, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_baitie",   "x": -20, "y": 0, "z": 0, "name": "回白铁城" },
+      { "toMapId": "map_xuanbing", "x": 20,  "y": 0, "z": 4, "name": "玄冰川方向" }
+    ]
+  },
+  {
+    "id": "map_xuanbing", "name": "玄冰川",
+    "description": "万年玄冰的冰川，冰层深处封着上古的光。",
+    "minLevel": 65,
+    "sceneName": "Map_Xuanbing",
+    "mapType": "field", "biome": "snow",
+    "encounter": { "enabled": true, "monsters": ["mob_xuanbingjing", "mob_bingrenlang"], "levelMin": 65, "levelMax": 70, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_jinhuo",  "x": -20, "y": 0, "z": 0, "name": "回烬火山麓" },
+      { "toMapId": "map_jinglei", "x": 20,  "y": 0, "z": 4, "name": "惊雷泽方向" }
+    ]
+  },
+  {
+    "id": "map_jinglei", "name": "惊雷泽",
+    "description": "雷云常驻的水泽，惊雷劈下时整片泽地亮如白昼。",
+    "minLevel": 70,
+    "sceneName": "Map_Jinglei",
+    "mapType": "field", "biome": "forest",
+    "encounter": { "enabled": true, "monsters": ["mob_leizewa", "mob_jingleiling"], "levelMin": 70, "levelMax": 75, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_xuanbing", "x": -20, "y": 0, "z": 0, "name": "回玄冰川" },
+      { "toMapId": "map_kunwu",    "x": 20,  "y": 0, "z": 4, "name": "昆吾矿脉方向" }
+    ]
+  },
+  {
+    "id": "map_kunwu", "name": "昆吾矿脉",
+    "description": "传说铸出昆吾剑的古矿脉，金精矿石在黑暗里自己发光。",
+    "minLevel": 75,
+    "sceneName": "Map_Kunwu",
+    "mapType": "field", "biome": "cave",
+    "encounter": { "enabled": true, "monsters": ["mob_kunwujing", "mob_rongyanshu"], "levelMin": 75, "levelMax": 80, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_jinglei",  "x": -20, "y": 0, "z": 0, "name": "回惊雷泽" },
+      { "toMapId": "map_xuanshui", "x": 20,  "y": 0, "z": 4, "name": "玄水城方向" }
+    ]
+  },
+  {
+    "id": "map_xuanshui", "name": "玄水城",
+    "description": "北方水德之城，秘境与奇遇之都——逆命阁就开在城心。",
+    "minLevel": 1,
+    "sceneName": "Map_Xuanshui",
+    "mapType": "city", "biome": "city",
+    "spawnPoint": { "x": 0, "y": 0, "z": -12 },
+    "npcs": ["npc_nimingge", "npc_daoren", "npc_xuanshui_guard"],
+    "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_maincity",   "x": 0,   "y": 0, "z": -18, "name": "回承天城" },
+      { "toMapId": "map_kunwu",      "x": -18, "y": 0, "z": 2,   "name": "昆吾矿脉" },
+      { "toMapId": "map_shikong",    "x": 18,  "y": 0, "z": 2,   "name": "蚀空裂谷方向" },
+      { "toMapId": "map_sect_water", "x": 0,   "y": 0, "z": 16,  "name": "浩瀚海·沧溟岛" }
+    ]
+  },
+  {
+    "id": "map_shikong", "name": "蚀空裂谷",
+    "description": "天空在这里裂过一次，裂缝里渗出的蚀至今没清干净。",
+    "minLevel": 80,
+    "sceneName": "Map_Shikong",
+    "mapType": "field", "biome": "cave",
+    "encounter": { "enabled": true, "monsters": ["mob_shikongying", "mob_liegujia"], "levelMin": 80, "levelMax": 85, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_xuanshui", "x": -20, "y": 0, "z": 0, "name": "回玄水城" },
+      { "toMapId": "map_wuwang",   "x": 20,  "y": 0, "z": 4, "name": "无妄海滨方向" }
+    ]
+  },
+  {
+    "id": "map_wuwang", "name": "无妄海滨",
+    "description": "潮起时火，潮落时水——无妄海的浪谁也说不准。",
+    "minLevel": 85,
+    "sceneName": "Map_Wuwang",
+    "mapType": "field", "biome": "desert",
+    "encounter": { "enabled": true, "monsters": ["mob_chaoxixie", "mob_yanhaiou"], "levelMin": 85, "levelMax": 90, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_shikong", "x": -20, "y": 0, "z": 0, "name": "回蚀空裂谷" },
+      { "toMapId": "map_tiancan", "x": 20,  "y": 0, "z": 4, "name": "天残峰方向" }
+    ]
+  },
+  {
+    "id": "map_tiancan", "name": "天残峰",
+    "description": "传说女娲补天时漏掉的一角就砸在这里，峰顶终年积雪。",
+    "minLevel": 90,
+    "sceneName": "Map_Tiancan",
+    "mapType": "field", "biome": "snow",
+    "encounter": { "enabled": true, "monsters": ["mob_tiancanyan", "mob_fengrendiao"], "levelMin": 90, "levelMax": 95, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_wuwang",   "x": -20, "y": 0, "z": 0, "name": "回无妄海滨" },
+      { "toMapId": "map_xingzhui", "x": 20,  "y": 0, "z": 4, "name": "星坠之渊方向" }
+    ]
+  },
+  {
+    "id": "map_xingzhui", "name": "星坠之渊",
+    "description": "坠落的命星在此砸出深渊，五行在渊底混沌成一团——命运在这里没有规则。",
+    "minLevel": 95,
+    "sceneName": "Map_Xingzhui",
+    "mapType": "field", "biome": "cave",
+    "encounter": { "enabled": true, "monsters": ["mob_xingzhuihun", "mob_yuanyuanshou"], "levelMin": 95, "levelMax": 100, "chanceMult": 1.0 },
+    "spawnPoint": { "x": -16, "y": 0, "z": 0 },
+    "npcs": [], "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_tiancan", "x": -20, "y": 0, "z": 0, "name": "回天残峰" }
+    ]
+  },
+
+  {
+    "id": "map_sect_metal", "name": "黑铁钥·万锋窟",
+    "description": "剑冢矿窟，万柄断剑倒插如林——以锋断命之地。",
+    "minLevel": 1,
+    "sceneName": "Map_SectMetal",
+    "mapType": "sect", "biome": "cave",
+    "spawnPoint": { "x": 0, "y": 0, "z": -10 },
+    "npcs": ["npc_sect_metal", "npc_jinwujing"],
+    "monsterSpawns": [],
+    "portals": [ { "toMapId": "map_baitie", "x": 0, "y": 0, "z": -16, "name": "回白铁城" } ]
+  },
+  {
+    "id": "map_sect_wood", "name": "翠春林·春疆",
+    "description": "巨木灵田，四季皆春——以生续命之地。",
+    "minLevel": 1,
+    "sceneName": "Map_SectWood",
+    "mapType": "sect", "biome": "forest",
+    "spawnPoint": { "x": 0, "y": 0, "z": -10 },
+    "npcs": ["npc_sect_wood"],
+    "monsterSpawns": [],
+    "portals": [ { "toMapId": "map_qingwu", "x": 0, "y": 0, "z": -16, "name": "回青梧城" } ]
+  },
+  {
+    "id": "map_sect_water", "name": "浩瀚海·沧溟岛",
+    "description": "环礁岛城，潮声即课钟——以柔化命之地。",
+    "minLevel": 1,
+    "sceneName": "Map_SectWater",
+    "mapType": "sect", "biome": "village",
+    "spawnPoint": { "x": 0, "y": 0, "z": -10 },
+    "npcs": ["npc_sect_water"],
+    "monsterSpawns": [],
+    "portals": [ { "toMapId": "map_xuanshui", "x": 0, "y": 0, "z": -16, "name": "回玄水城" } ]
+  },
+  {
+    "id": "map_sect_fire", "name": "深焚渊·赤瞳火窟",
+    "description": "熔岩洞天，渊底之火三千年不熄——以焚炼命之地。",
+    "minLevel": 1,
+    "sceneName": "Map_SectFire",
+    "mapType": "sect", "biome": "desert",
+    "spawnPoint": { "x": 0, "y": 0, "z": -10 },
+    "npcs": ["npc_sect_fire"],
+    "monsterSpawns": [],
+    "portals": [ { "toMapId": "map_yanming", "x": 0, "y": 0, "z": -16, "name": "回焱明城" } ]
+  },
+  {
+    "id": "map_sect_earth", "name": "巨岩堡·磐城",
+    "description": "凿山而建的要塞，城即是山，山即是城——以坚抗命之地。",
+    "minLevel": 1,
+    "sceneName": "Map_SectEarth",
+    "mapType": "sect", "biome": "city",
+    "spawnPoint": { "x": 0, "y": 0, "z": -10 },
+    "npcs": ["npc_sect_earth"],
+    "monsterSpawns": [],
+    "portals": [ { "toMapId": "map_maincity", "x": 0, "y": 0, "z": -16, "name": "回承天城" } ]
+  },
+  {
+    "id": "map_sect_none", "name": "天机门·璇玑观星台",
+    "description": "悬于承天城上空的观星台，星盘在此一览无余——算改天机之地。",
+    "minLevel": 1,
+    "sceneName": "Map_SectNone",
+    "mapType": "sect", "biome": "city",
+    "spawnPoint": { "x": 0, "y": 0, "z": -10 },
+    "npcs": ["npc_sect_none"],
+    "monsterSpawns": [],
+    "portals": [ { "toMapId": "map_maincity", "x": 0, "y": 0, "z": -16, "name": "回承天城" } ]
+  }
+]

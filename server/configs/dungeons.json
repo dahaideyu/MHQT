@@ -1,0 +1,74 @@
+[
+  {
+    "id": "dgn_ch1",
+    "name": "第一章·初羽试炼",
+    "description": "环绕初羽村的星穹裂隙，适合新晋行者磨砺身手。",
+    "minLevel": 1,
+    "stages": [
+      {
+        "id": "dgn_1_1", "name": "星落林道", "description": "林道间聚集的翼滑螟被裂隙星能激化。",
+        "enemies": ["mob_slimewing", "mob_slimewing"],
+        "starTurnLimit": 6, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 120, "gold": 60,  "items": [ { "id": "potion_hp_small", "n": 2 }, { "id": "fashion_chest_starweave", "n": 1 } ] },
+        "repeatReward":     { "exp": 45,  "gold": 20,  "items": [ { "id": "mat_spirit_dust", "n": 1 } ] }
+      },
+      {
+        "id": "dgn_1_2", "name": "雾草坡", "description": "薄雾笼罩的草坡，棘背幼兔在此设伏。",
+        "enemies": ["mob_slimewing", "mob_thornrabbit", "mob_slimewing"],
+        "starTurnLimit": 6, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 150, "gold": 80,  "items": [ { "id": "potion_hp_small", "n": 2 }, { "id": "potion_mp_small", "n": 1 } ] },
+        "repeatReward":     { "exp": 60,  "gold": 26,  "items": [ { "id": "mat_spirit_dust", "n": 1 } ] }
+      },
+      {
+        "id": "dgn_1_3", "name": "萤光洞口", "description": "萤翅蛾群栖息的洞口，光尘漫舞遮蔽视线。",
+        "enemies": ["mob_glowmoth", "mob_thornrabbit", "mob_glowmoth"],
+        "starTurnLimit": 7, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 190, "gold": 100, "items": [ { "id": "pet_food_basic", "n": 2 } ] },
+        "repeatReward":     { "exp": 75,  "gold": 32,  "items": [ { "id": "mat_feather", "n": 1 } ] }
+      },
+      {
+        "id": "dgn_1_4", "name": "岩壳巢穴", "description": "岩壳幼兽盘踞的巢穴，是第一章的最终试炼。",
+        "enemies": ["mob_rockpup", "mob_thornrabbit", "mob_thornrabbit"],
+        "starTurnLimit": 8, "dailyLimit": 3, "isBoss": true,
+        "firstClearReward": { "exp": 300, "gold": 180, "items": [ { "id": "soulbead", "n": 1 }, { "id": "potion_hp_medium", "n": 2 }, { "id": "fashion_chest_moonshadow", "n": 1 } ] },
+        "repeatReward":     { "exp": 110, "gold": 50,  "items": [ { "id": "mat_feather", "n": 1 }, { "id": "potion_hp_small", "n": 1 } ] }
+      }
+    ]
+  },
+  {
+    "id": "dgn_ch2",
+    "name": "第二章·蚀影暗涌",
+    "description": "蚀影势力沿裂隙渗入旷野，深处的黑暗正在苏醒。",
+    "minLevel": 6,
+    "stages": [
+      {
+        "id": "dgn_2_1", "name": "风哨断崖", "description": "风灵絮在断崖气流间穿梭，行踪难测。",
+        "enemies": ["mob_windsprite", "mob_windsprite", "mob_glowmoth"],
+        "starTurnLimit": 7, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 260, "gold": 140, "items": [ { "id": "potion_hp_medium", "n": 1 }, { "id": "potion_mp_small", "n": 2 } ] },
+        "repeatReward":     { "exp": 100, "gold": 45,  "items": [ { "id": "mat_feather", "n": 2 } ] }
+      },
+      {
+        "id": "dgn_2_2", "name": "苔狼猎场", "description": "苔牙狼群与岩壳幼兽争夺的猎场。",
+        "enemies": ["mob_mosswolf", "mob_rockpup", "mob_mosswolf"],
+        "starTurnLimit": 8, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 320, "gold": 170, "items": [ { "id": "pet_growth_fruit", "n": 1 } ] },
+        "repeatReward":     { "exp": 130, "gold": 58,  "items": [ { "id": "pet_food_basic", "n": 1 } ] }
+      },
+      {
+        "id": "dgn_2_3", "name": "云蛇幽谷", "description": "云纹小蛇缠绕枝干，幽谷深处星光黯淡。",
+        "enemies": ["mob_cloudserpent", "mob_cloudserpent", "mob_windsprite"],
+        "starTurnLimit": 8, "dailyLimit": 5, "isBoss": false,
+        "firstClearReward": { "exp": 360, "gold": 190, "items": [ { "id": "soulbead", "n": 1 }, { "id": "potion_mp_small", "n": 2 } ] },
+        "repeatReward":     { "exp": 140, "gold": 62,  "items": [ { "id": "mat_shadow_shard", "n": 1 } ] }
+      },
+      {
+        "id": "dgn_2_4", "name": "蚀影前哨", "description": "蚀影戍卫镇守的前哨，击破它以遏止暗涌。",
+        "enemies": ["mob_shadow_warden", "mob_shadow_scout", "mob_shadow_scout"],
+        "starTurnLimit": 10, "dailyLimit": 3, "isBoss": true,
+        "firstClearReward": { "exp": 600, "gold": 350, "items": [ { "id": "morph_card_flamefox", "n": 1 }, { "id": "soulbead", "n": 1 }, { "id": "fashion_chest_flameplume", "n": 1 } ] },
+        "repeatReward":     { "exp": 220, "gold": 95,  "items": [ { "id": "mat_shadow_shard", "n": 2 } ] }
+      }
+    ]
+  }
+]

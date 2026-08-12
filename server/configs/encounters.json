@@ -1,0 +1,59 @@
+{
+  "encounter": {
+    "checkIntervalMeters": 8,
+    "baseChance": 0.25,
+    "chanceIncrementPerMiss": 0.12,
+    "maxChance": 1.0,
+    "postBattleCooldownSec": 8,
+    "minCheckIntervalSec": 1,
+    "teamSize": [
+      { "partySize": 1, "min": 1, "max": 3 },
+      { "partySize": 2, "min": 1, "max": 3 },
+      { "partySize": 3, "min": 3, "max": 5 },
+      { "partySize": 4, "min": 4, "max": 5 },
+      { "partySize": 5, "min": 5, "max": 5 }
+    ]
+  },
+  "ranks": [
+    {
+      "rank": "normal", "weight": 84,
+      "statMult":   { "hp": 1.0, "atk": 1.0, "def": 1.0, "spd": 1.0 },
+      "rewardMult": { "exp": 1.0, "gold": 1.0, "drop": 1.0 },
+      "namePrefix": ""
+    },
+    {
+      "rank": "elite", "weight": 12,
+      "statMult":   { "hp": 1.8, "atk": 1.4, "def": 1.4, "spd": 1.1 },
+      "rewardMult": { "exp": 2.5, "gold": 2.5, "drop": 2.5 },
+      "namePrefix": "精英·"
+    },
+    {
+      "rank": "variant", "weight": 4,
+      "statMult":   { "hp": 2.5, "atk": 1.7, "def": 1.7, "spd": 1.15 },
+      "rewardMult": { "exp": 4.0, "gold": 4.0, "drop": 4.0 },
+      "namePrefix": "变异·"
+    }
+  ],
+  "baby": { "chance": 0.02, "statMult": 0.3, "maxPerBattle": 1, "rewardMult": 0.5 },
+  "fieldRankRoll": true,
+  "adventureChance": 0.03,
+  "adventures": [
+    {
+      "id": "adv_lingbao", "weight": 12, "type": "battle",
+      "monsters": ["mob_lingbao_tongzi"], "rewardMult": 2.0, "maps": []
+    },
+    {
+      "id": "adv_mingxing", "weight": 10, "type": "battle",
+      "monsters": ["mob_mingxing_canhun"], "rewardMult": 1.5, "maps": []
+    },
+    {
+      "id": "adv_shixiying", "weight": 8, "type": "battle",
+      "monsters": ["mob_shixiying"], "rewardMult": 2.5,
+      "maps": ["map_wuyin", "map_shikong", "map_xingzhui"]
+    },
+    { "id": "adv_sumingqian_1", "weight": 10, "type": "quest", "questId": "q_adv_sumingqian_1", "maps": [] },
+    { "id": "adv_sumingqian_2", "weight": 8,  "type": "quest", "questId": "q_adv_sumingqian_2", "maps": [] },
+    { "id": "adv_daoren",       "weight": 8,  "type": "quest", "questId": "q_adv_daoren",       "maps": [] },
+    { "id": "adv_canjuan",      "weight": 4,  "type": "quest", "questId": "q_adv_canjuan",      "maps": [] }
+  ]
+}

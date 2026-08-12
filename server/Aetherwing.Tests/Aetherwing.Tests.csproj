@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- 零外部依赖：内置迷你测试框架(TestFramework.cs)，dotnet run 直接执行。
+       原因见 .wolf/buglog.json bug-002：公司代理下 NuGet 测试框架包无法下载。 -->
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Aetherwing.Core\Aetherwing.Core.csproj" />
+  </ItemGroup>
+
+</Project>

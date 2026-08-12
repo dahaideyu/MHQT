@@ -1,0 +1,48 @@
+# .NET
+server/**/bin/
+server/**/obj/
+server/aetherwing.db*
+server/Aetherwing.Api/aetherwing.db*
+*.user
+
+# Unity
+client/AetherwingClient/Library/
+client/AetherwingClient/Temp/
+client/AetherwingClient/Obj/
+client/AetherwingClient/Logs/
+client/AetherwingClient/UserSettings/
+client/AetherwingClient/Build/
+client/AetherwingClient/*.csproj
+client/AetherwingClient/*.sln
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# OpenWolf 运行时产物
+.wolf/designqc-captures/
+.wolf/imagegen-tmp/
+.wolf/lineup-captures/
+
+# 参考项目（独立于 MHQT，不追踪）
+tianshumijing/
+
+# Godot 缓存与导出产物
+client/AetherwingGodot/.godot/
+client/AetherwingGodot/build/
+
+# 美术生图临时目录
+client/AetherwingGodot/art/_staging/
+
+# dist 发布产物（保留 _repack.py 源码脚本）
+dist/Aetherwing-Demo/
+dist/*.zip
+dist/server_verify_pid.txt
+
+# 日志
+*.log
+
+# Python 缓存
+__pycache__/
+*.pyc

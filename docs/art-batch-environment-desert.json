@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "batch": "environment_q_desert",
+  "assets": [
+    {
+      "model": "desert/fengche_desert_01",
+      "file": "desert_fengche_desert_01.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-desert/fengche_desert_01",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A wooden desert windmill.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_fengche_desert_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_fengche_desert_01.png"
+    },
+    {
+      "model": "desert/huacao_desert_02",
+      "file": "desert_huacao_desert_02.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/huacao_desert_02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small hardy desert scrub plant, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_huacao_desert_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_huacao_desert_02.png"
+    },
+    {
+      "model": "desert/huacao_desert_03",
+      "file": "desert_huacao_desert_03.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/huacao_desert_03",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small hardy desert scrub plant, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_huacao_desert_03.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_huacao_desert_03.png"
+    },
+    {
+      "model": "desert/huacao_desert_04",
+      "file": "desert_huacao_desert_04.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/huacao_desert_04",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round desert cactus, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_huacao_desert_04.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_huacao_desert_04.png"
+    },
+    {
+      "model": "desert/huacao_desert_06",
+      "file": "desert_huacao_desert_06.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/huacao_desert_06",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round desert cactus, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_huacao_desert_06.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_huacao_desert_06.png"
+    },
+    {
+      "model": "desert/huacao_desert_07",
+      "file": "desert_huacao_desert_07.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/huacao_desert_07",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tall thin desert cactus.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_huacao_desert_07.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_huacao_desert_07.png"
+    },
+    {
+      "model": "desert/huacao_desert_08",
+      "file": "desert_huacao_desert_08.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/huacao_desert_08",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of dry desert grass tufts.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_huacao_desert_08.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_huacao_desert_08.png"
+    },
+    {
+      "model": "desert/huacao_desert_09",
+      "file": "desert_huacao_desert_09.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/huacao_desert_09",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small flowering desert succulent.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_huacao_desert_09.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_huacao_desert_09.png"
+    },
+    {
+      "model": "desert/huacao_desert_10",
+      "file": "desert_huacao_desert_10.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/huacao_desert_10",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A spiky desert shrub.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_huacao_desert_10.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_huacao_desert_10.png"
+    },
+    {
+      "model": "desert/maowu_desert_01",
+      "file": "desert_maowu_desert_01.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-desert/maowu_desert_01",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small mudbrick desert hut.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_maowu_desert_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_maowu_desert_01.png"
+    },
+    {
+      "model": "desert/shanshi_desert_01",
+      "file": "desert_shanshi_desert_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/shanshi_desert_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A sandstone rock formation, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_shanshi_desert_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_shanshi_desert_01.png"
+    },
+    {
+      "model": "desert/shanshi_desert_10",
+      "file": "desert_shanshi_desert_10.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/shanshi_desert_10",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A sandstone rock formation, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_shanshi_desert_10.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_shanshi_desert_10.png"
+    },
+    {
+      "model": "desert/shanshi_desert_11",
+      "file": "desert_shanshi_desert_11.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/shanshi_desert_11",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A sandstone rock formation, style three.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_shanshi_desert_11.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_shanshi_desert_11.png"
+    },
+    {
+      "model": "desert/shanshi_desert_041",
+      "file": "desert_shanshi_desert_041.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/shanshi_desert_041",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A weathered sandstone boulder with wind-carved layers.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_shanshi_desert_041.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_shanshi_desert_041.png"
+    },
+    {
+      "model": "desert/tuiche_desert_01",
+      "file": "desert_tuiche_desert_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/tuiche_desert_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). An old wooden handcart half-buried in sand.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_tuiche_desert_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_tuiche_desert_01.png"
+    },
+    {
+      "model": "desert/yuanpan_desert_01",
+      "file": "desert_yuanpan_desert_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-desert/yuanpan_desert_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A round stone millstone lying in the sand.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/desert_yuanpan_desert_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/desert_yuanpan_desert_01.png"
+    }
+  ]
+}

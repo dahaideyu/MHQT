@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "batch": "environment_q_snow",
+  "assets": [
+    {
+      "model": "snow/bingshikuai_snow_01",
+      "file": "snow_bingshikuai_snow_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/bingshikuai_snow_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A translucent glowing ice block, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_bingshikuai_snow_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_bingshikuai_snow_01.png"
+    },
+    {
+      "model": "snow/bingshikuai_snow_04",
+      "file": "snow_bingshikuai_snow_04.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/bingshikuai_snow_04",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A translucent glowing ice block, style two, sharper crystal shape.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_bingshikuai_snow_04.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_bingshikuai_snow_04.png"
+    },
+    {
+      "model": "snow/deng_snow_01",
+      "file": "snow_deng_snow_01.png",
+      "category": "prop",
+      "size": "1024x1536",
+      "label": "场景装饰-snow/deng_snow_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A lantern post dusted with snow.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_deng_snow_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_deng_snow_01.png"
+    },
+    {
+      "model": "snow/huopen_snow_01",
+      "file": "snow_huopen_snow_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/huopen_snow_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A warm glowing fire brazier on a stand.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_huopen_snow_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_huopen_snow_01.png"
+    },
+    {
+      "model": "snow/jitan_snow_01",
+      "file": "snow_jitan_snow_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/jitan_snow_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small stone altar covered in fresh snow.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_jitan_snow_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_jitan_snow_01.png"
+    },
+    {
+      "model": "snow/mogu_snow_01",
+      "file": "snow_mogu_snow_01.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/mogu_snow_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of glowing blue mushrooms poking through snow, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_mogu_snow_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_mogu_snow_01.png"
+    },
+    {
+      "model": "snow/mogu_snow_02",
+      "file": "snow_mogu_snow_02.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/mogu_snow_02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of glowing blue mushrooms poking through snow, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_mogu_snow_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_mogu_snow_02.png"
+    },
+    {
+      "model": "snow/mogu_snow_03",
+      "file": "snow_mogu_snow_03.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/mogu_snow_03",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of glowing blue mushrooms poking through snow, style three.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_mogu_snow_03.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_mogu_snow_03.png"
+    },
+    {
+      "model": "snow/mogu_snow_05",
+      "file": "snow_mogu_snow_05.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/mogu_snow_05",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of glowing blue mushrooms poking through snow, style four.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_mogu_snow_05.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_mogu_snow_05.png"
+    },
+    {
+      "model": "snow/mogu_snow_06",
+      "file": "snow_mogu_snow_06.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/mogu_snow_06",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of glowing blue mushrooms poking through snow, style five.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_mogu_snow_06.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_mogu_snow_06.png"
+    },
+    {
+      "model": "snow/shitou_snow_02",
+      "file": "snow_shitou_snow_02.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/shitou_snow_02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A snow-capped grey rock, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_shitou_snow_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_shitou_snow_02.png"
+    },
+    {
+      "model": "snow/shitou_snow_03",
+      "file": "snow_shitou_snow_03.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/shitou_snow_03",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A snow-capped grey rock, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_shitou_snow_03.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_shitou_snow_03.png"
+    },
+    {
+      "model": "snow/shitou_snow_04",
+      "file": "snow_shitou_snow_04.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/shitou_snow_04",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A snow-capped grey rock, style three.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_shitou_snow_04.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_shitou_snow_04.png"
+    },
+    {
+      "model": "snow/shitou_snow_05",
+      "file": "snow_shitou_snow_05.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/shitou_snow_05",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A snow-capped grey rock, style four.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_shitou_snow_05.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_shitou_snow_05.png"
+    },
+    {
+      "model": "snow/shitou_snow_06",
+      "file": "snow_shitou_snow_06.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/shitou_snow_06",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A snow-capped grey rock, style five.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_shitou_snow_06.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_shitou_snow_06.png"
+    },
+    {
+      "model": "snow/shitou_snow_07",
+      "file": "snow_shitou_snow_07.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/shitou_snow_07",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A snow-capped grey rock, style six.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_shitou_snow_07.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_shitou_snow_07.png"
+    },
+    {
+      "model": "snow/shugan_snow_01",
+      "file": "snow_shugan_snow_01.png",
+      "category": "tree",
+      "size": "1024x1536",
+      "label": "场景装饰-snow/shugan_snow_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A bare frosty tree trunk with icicles, no leaves.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_shugan_snow_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_shugan_snow_01.png"
+    },
+    {
+      "model": "snow/shuzhuang_snow_02",
+      "file": "snow_shuzhuang_snow_02.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-snow/shuzhuang_snow_02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small shrub blanketed in snow.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_shuzhuang_snow_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_shuzhuang_snow_02.png"
+    },
+    {
+      "model": "snow/tree_snow_033",
+      "file": "snow_tree_snow_033.png",
+      "category": "tree",
+      "size": "1024x1536",
+      "label": "场景装饰-snow/tree_snow_033",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A snow-covered pine tree, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_tree_snow_033.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_tree_snow_033.png"
+    },
+    {
+      "model": "snow/tree_snow_035",
+      "file": "snow_tree_snow_035.png",
+      "category": "tree",
+      "size": "1024x1536",
+      "label": "场景装饰-snow/tree_snow_035",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A snow-covered pine tree, style two, slightly leaning.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_tree_snow_035.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_tree_snow_035.png"
+    },
+    {
+      "model": "snow/yiji_snow_01",
+      "file": "snow_yiji_snow_01.png",
+      "category": "prop",
+      "size": "1024x1536",
+      "label": "场景装饰-snow/yiji_snow_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). Ancient stone ruins half-buried in snow, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_yiji_snow_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_yiji_snow_01.png"
+    },
+    {
+      "model": "snow/yiji_snow_02",
+      "file": "snow_yiji_snow_02.png",
+      "category": "prop",
+      "size": "1024x1536",
+      "label": "场景装饰-snow/yiji_snow_02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). Ancient stone ruins half-buried in snow, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/snow_yiji_snow_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/snow_yiji_snow_02.png"
+    }
+  ]
+}

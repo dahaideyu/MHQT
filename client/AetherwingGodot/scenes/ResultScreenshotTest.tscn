@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://baetherresultshot1"]
+
+[ext_resource type="Script" path="res://scripts/Tests/ResultScreenshotTest.cs" id="1_resultshot"]
+
+[node name="ResultScreenshotTest" type="Node3D"]
+script = ExtResource("1_resultshot")

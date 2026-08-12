@@ -1,0 +1,1191 @@
+{
+  "version": 2,
+  "project": "Aetherwing 星羽幻穹·逆命篇",
+  "comment": "美术资源生成清单 v2（Q版全量重生成，依据 docs/art-style-bible.md）。每条 prompt 为完整自包含提示词，可直接送入文生图工具。文件名 = 配置表 appearanceId（道具为 icon_{itemDefId}）。所有条目带显式 output 字段（统一落 Godot 工程 client/AetherwingGodot/art/），不要落 Unity 路径。",
+  "style_bible": "docs/art-style-bible.md",
+  "postprocess": "普通透明底资源用 .wolf/process_generated_art.py 透明模式；半透明纱/发丝类（Fashions/部分角色立绘）必须用 imagegen remove_chroma_key.py --despill --edge-contract 1 --force 防绿边；场景 jpg 与地面贴图不抠透明。",
+  "integration_notes": [
+    "12 张新怪立绘生成后，把 monsters.json 对应条目 appearanceId 按 new_monster_wiring 指向新图，再跑 server/sync-configs.ps1（生成前不要改配置，否则缺图）",
+    "app_sect_ 为新增前缀：SpriteLoader 需加 Sects 目录路由；五行图标/三型角标落 ui_skin 由 UiFactory/BattleUnitView 接入（替换文本徽标[金]）",
+    "6 张新场景生成后更新客户端 mapId→scene 映射（SpriteLoader.ResolveScene）；scene_maincity 语义已从霄垠城改为承天城",
+    "ground_snow/ground_cave/ground_desert 生成后在 BiomeLibrary 挂贴图，替换阶段2的纯色地面",
+    "Pets 5 张现图已是 Q 版：regen=false，复检合格即保留，不合格才按本条 prompt 重生成"
+  ],
+  "new_monster_wiring": {
+    "mob_lingweishu": "app_mob_lingweishu",
+    "mob_gunyutuan": "app_mob_gunyutuan",
+    "mob_taoyajing": "app_mob_taoyajing",
+    "mob_chiyuzhi": "app_mob_chiyuzhi",
+    "mob_xiawentao": "app_mob_xiawentao",
+    "mob_qingzhushe": "app_mob_qingzhushe",
+    "mob_xishixie": "app_mob_xishixie",
+    "mob_wulingwa": "app_mob_wulingwa",
+    "mob_zetengyao": "app_mob_zetengyao",
+    "mob_shixiying": "app_mob_shixiying",
+    "mob_lingbao_tongzi": "app_mob_lingbaotongzi",
+    "mob_mingxing_canhun": "app_mob_mingxingcanhun"
+  },
+  "defaults": {
+    "prefix": "chibi cartoon game art, 2.5-head proportions, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting",
+    "negative_base": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects"
+  },
+  "assets": [
+    {
+      "file": "app_class_tiewufeng.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-铁无锋(黑铁钥·金·男·重剑断岳)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A young male swordsman of an iron-key sect, dark iron armor with gold key-shaped ornaments, planting an oversized dull-iron greatsword ground to a gleaming edge, calm unyielding gaze, molten-gold and silver-white metal glints swirling along the blade, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_tiewufeng.png"
+    },
+    {
+      "file": "app_class_yaoqingsuo.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-钥青锁(黑铁钥·金·女·锁链飞钥)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body dynamic pose, centered composition, transparent background. A nimble young woman warrior wielding a silver chain whip tipped with flying key-shaped blades, teal-black light armor with lock charms, confident sharp smirk, gold metal sparks tracing the chain arcs, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_yaoqingsuo.png"
+    },
+    {
+      "file": "app_class_muxingge.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-木行歌(翠春林·木·男·药毒枯荣)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A young male herbalist monk in layered green robes, medicine gourd at hip, holding a branch staff half withered half blooming, sly gentle smile, jade-green leaves and toxic violet motes drifting around, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_muxingge.png"
+    },
+    {
+      "file": "app_class_chunzhique.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-春枝雀(翠春林·木·女·回春生息)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A cheerful young healer girl in spring-green and sprout-yellow hanfu, sparrow hairpin, raising a blossoming branch wand, warm bright smile, glowing healing petals spiraling upward, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_chunzhique.png"
+    },
+    {
+      "file": "app_class_haiguanlan.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-海观澜(浩瀚海·水·男·冰封镇海)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A calm young male sea-sect adept in indigo-blue scholar robes with wave embroidery, holding a frost trident wrapped in seal talismans, composed steady gaze, ice-cyan crystals and frozen wave ribbons around his feet, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_haiguanlan.png"
+    },
+    {
+      "file": "app_class_luochaoyin.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-洛潮音(浩瀚海·水·女·潮汐涌浪)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body graceful pose, centered composition, transparent background. A serene young woman in flowing indigo and ice-cyan ribbons like tide water, eyes closed mid silent song, glowing sound-wave rings and water swirls rippling outward from her raised hand, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_luochaoyin.png"
+    },
+    {
+      "file": "app_class_fentianjin.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-焚天烬(深焚渊·火·男·燎原天火)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body heroic pose, centered composition, transparent background. A fierce yet kind young man shouldering a great flame halberd, scarlet and amber armored robes with a half-burnt cape, protective resolute expression, roaring candy-orange flames and drifting embers around him, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_fentianjin.png"
+    },
+    {
+      "file": "app_class_yanxiaoli.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-炎小离(深焚渊·火·女·离火爆燃)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body energetic pose, centered composition, transparent background. A spunky small girl with spark-shaped twin tails hair, red-orange short hanfu with flame trims, juggling two crackling ember orbs, big mischievous grin, tiny firecracker sparks popping around her, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_yanxiaoli.png"
+    },
+    {
+      "file": "app_class_yanbudong.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-岩不动(巨岩堡·土·男·磐岳不动)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body wide immovable stance, centered composition, transparent background. A stout unshakable young man in ochre stone-plate armor with mountain motifs, holding a mountain-sized tower shield planted into the ground, steady gentle eyes, brown rock runes and pebbles floating around, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_yanbudong.png"
+    },
+    {
+      "file": "app_class_panlingyu.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-磐灵玉(巨岩堡·土·女·璞玉护心)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A gentle young woman in ochre-and-cream hanfu with jade ornaments, ringing a small jade ward bell, calm protective smile, translucent amber-jade shield talismans orbiting her like a blessing circle, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_panlingyu.png"
+    },
+    {
+      "file": "app_class_suanjiuzhang.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-算九章(天机门·无·男·傀儡机枢)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A thoughtful young strategist in dark-purple and star-silver robes, flicking a floating brass abacus, a small clockwork puppet companion standing at his side, faint knowing smile, mystic purple starlight and gear glyphs around, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_suanjiuzhang.png"
+    },
+    {
+      "file": "app_class_tianxuanji.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-天璇玑(天机门·无·女·星轨窃机)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A mysterious young woman in dark-purple veiled robes with silver star embroidery, rotating a glowing star-chart disc with orrery rings between her hands, half-hidden knowing smile, stolen starlight threads coiling around her sleeves, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Classes/app_class_tianxuanji.png"
+    },
+    {
+      "file": "app_pet_windchick.png",
+      "dir": "Pets",
+      "size": "512x512",
+      "label": "飞宠-风羽雏鸟(现图已Q版,复检保留)",
+      "regen": false,
+      "prompt": "chibi cartoon game art, 2.5-head proportions, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute creature, centered composition, transparent background. A round fluffy chick-like sky spirit with oversized wind-pattern wings, light-teal feathers, big curious eyes",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects",
+      "output": "client/AetherwingGodot/art/Pets/app_pet_windchick.png"
+    },
+    {
+      "file": "app_pet_flamefox.png",
+      "dir": "Pets",
+      "size": "512x512",
+      "label": "飞宠-焰尾狐崽(现图已Q版,复检保留)",
+      "regen": false,
+      "prompt": "chibi cartoon game art, 2.5-head proportions, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute creature, centered composition, transparent background. A small fox cub with an ember-glowing tail tip, cream and orange fur, playful pose, tiny flame wisps drifting around",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects",
+      "output": "client/AetherwingGodot/art/Pets/app_pet_flamefox.png"
+    },
+    {
+      "file": "app_pet_rockpup.png",
+      "dir": "Pets",
+      "size": "512x512",
+      "label": "飞宠-岩壳幼兽(现图已Q版,复检保留)",
+      "regen": false,
+      "prompt": "chibi cartoon game art, 2.5-head proportions, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute creature, centered composition, transparent background. A puppy-like creature with a back of mossy stone shell plates, stubby legs, loyal earnest expression",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects",
+      "output": "client/AetherwingGodot/art/Pets/app_pet_rockpup.png"
+    },
+    {
+      "file": "app_pet_cloudserpent.png",
+      "dir": "Pets",
+      "size": "512x512",
+      "label": "飞宠-云纹小蛇(现图已Q版,复检保留)",
+      "regen": false,
+      "prompt": "chibi cartoon game art, 2.5-head proportions, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute creature, centered composition, transparent background. A slender small serpent with cloud-swirl markings, pearly white-blue scales, floating coiled pose, gentle eyes",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects",
+      "output": "client/AetherwingGodot/art/Pets/app_pet_cloudserpent.png"
+    },
+    {
+      "file": "app_pet_glowmoth.png",
+      "dir": "Pets",
+      "size": "512x512",
+      "label": "飞宠-萤翅蛾(现图已Q版,复检保留)",
+      "regen": false,
+      "prompt": "chibi cartoon game art, 2.5-head proportions, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute creature, centered composition, transparent background. A moth-like spirit with lantern-glow wings scattering light dust, pastel violet and gold, soft luminescence",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects",
+      "output": "client/AetherwingGodot/art/Pets/app_pet_glowmoth.png"
+    },
+    {
+      "file": "app_pet_redmist.png",
+      "dir": "Pets",
+      "size": "512x512",
+      "label": "飞宠-红雾树灵(新)",
+      "prompt": "chibi cartoon game art, 2.5-head proportions, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute creature, centered composition, on a perfectly flat solid #ff00ff magenta chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #ff00ff anywhere in the subject. A tiny round tree-spirit with a mossy green body and small twig-like limbs, big round nervous eyes, a soft wisp of red mist curling from its mouth, sitting shyly with a hopeful expression",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, checkerboard pattern, magenta or pink anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Pets/app_pet_redmist.png"
+    },
+    {
+      "file": "app_mob_slimewing.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-翼滑螟(木·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, centered composition, transparent background. A wobbly translucent jelly slug with tiny glider wings, jade-green body, leaf-sprout antennae, chubby cheeks",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_slimewing.png"
+    },
+    {
+      "file": "app_mob_thornrabbit.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-棘背幼兔(土·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tiny toy-like rabbit plushie with soft round thorny bumps on its back like blunt cactus buds, big floppy ears, chubby round body, harmless sleepy smile",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_thornrabbit.png"
+    },
+    {
+      "file": "app_mob_xiaoshuguai.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-小树怪(木·萌系·新)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, on a perfectly flat solid #ff00ff magenta chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #ff00ff anywhere in the subject. A small round tree-stump creature with tiny twig arms and a leafy green sprout on top, timid wide eyes, a soft wisp of red mist gently curling from its mouth instead of the usual green",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic bark texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, semi-realistic rendering, checkerboard pattern, magenta or pink anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_xiaoshuguai.png"
+    },
+    {
+      "file": "app_mob_glowmoth.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-萤翅蛾·野生(木·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round fuzzy moth plushie with two big glowing dot patterns on soft rounded wings, tiny stub antennae, chubby body, gentle sleepy face, no sharp edges",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_glowmoth.png"
+    },
+    {
+      "file": "app_mob_windsprite.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-风灵絮(无·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round fluffy cloud-puff creature made of soft cotton-candy-like white wisps, two tiny stub arms, big sparkling eyes peeking out, no wind-streak effects, toy-like plush shape",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_windsprite.png"
+    },
+    {
+      "file": "app_mob_rockpup.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-岩壳幼兽·野生(土·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tiny chubby puppy plushie covered in smooth round ochre pebble patches on its back, stubby short legs, big round friendly eyes, tiny blunt teeth in an open happy grin, no fangs, no claws",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_rockpup.png"
+    },
+    {
+      "file": "app_mob_mosswolf.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-苔牙狼(木·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tiny round chubby wolf-pup plushie covered in soft moss-green fluff patches, stubby legs, big round sparkling eyes, tiny closed-mouth smile, no fangs, no snarl",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_mosswolf.png"
+    },
+    {
+      "file": "app_mob_cloudserpent.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-云纹小蛇·野生(水·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A short plump toy-like baby dragon-snake with a round coiled body like a soft noodle plushie, tiny stub whiskers, big round sparkling eyes, closed cheerful smile, pastel cloud-blue scales, no fangs, no fierce expression",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_cloudserpent.png"
+    },
+    {
+      "file": "app_mob_shadowscout.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-蚀影斥候(无·萌中带威)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round floating spirit blob made of soft matte-purple fluffy mist, tiny stub arms, two simple glowing dot eyes, closed cute mouth, plush toy silhouette, no sharp claws, no jagged edges",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_shadowscout.png"
+    },
+    {
+      "file": "app_mob_shadowraider.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-蚀影掠夺者(无·萌中带威)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round floating spirit blob made of soft matte-purple fluffy mist with a tiny cape, tiny stub arms holding a blunt toy dagger, two simple glowing dot eyes, plush toy silhouette, no sharp claws, no jagged edges",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_shadowraider.png"
+    },
+    {
+      "file": "app_mob_shadowwarden.png",
+      "dir": "Monsters",
+      "size": "1024x1280",
+      "label": "怪物-蚀影戍卫(无·BOSS威武头目)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, chibi boss monster, stylized toy-like proportions (NOT realistic, NOT dark fantasy), extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A chubby round toy-like guardian golem wrapped in soft matte-purple plush armor plates, stubby short arms and legs, one big glowing star-shaped eye on its round head, holding a small blunt toy axe half its size, stylized proportions, plush-doll silhouette",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_shadowwarden.png"
+    },
+    {
+      "file": "app_sum_rockgolem.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "召唤物-岩偶(土·召唤)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small chubby round rock-block golem made of stacked smooth pebble shapes with simple glowing green rune dots, stubby short arms and legs, one big round friendly eye, toy-like silhouette",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_sum_rockgolem.png"
+    },
+    {
+      "file": "app_mob_lingweishu.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-灵尾竹鼠(木·萌系·城南郊外)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, centered composition, transparent background. A chubby bamboo mouse with a leaf-sprout tail, jade-green fur patches, chubby cheeks stuffed with bamboo shoots, tiny paws",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_lingweishu.png"
+    },
+    {
+      "file": "app_mob_gunyutuan.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-滚玉团子(土·萌系·城南郊外)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, centered composition, transparent background. A round rolling pebble spirit with a polished jade belly, tiny stub arms, sleepy content smile, small ochre stones orbiting it",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_gunyutuan.png"
+    },
+    {
+      "file": "app_mob_taoyajing.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-桃芽精(木·萌系·城南郊外)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, centered composition, transparent background. A tiny peach-sprout sprite wearing a pink blossom bud as a hat, jade-green leafy body, little root feet, shy waving pose",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_taoyajing.png"
+    },
+    {
+      "file": "app_mob_chiyuzhi.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-赤羽火雉(火·萌系·落霞坡)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, centered composition, transparent background. A proud plump scarlet pheasant chick with ember-glowing tail feathers, amber-orange chest puffed out, tiny flame crest on head",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_chiyuzhi.png"
+    },
+    {
+      "file": "app_mob_xiawentao.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-霞纹陶俑(土·萌系·落霞坡)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, centered composition, transparent background. A stubby terracotta figurine warrior with rosy sunset-cloud glaze patterns and fine cracks, oversized clay helmet, waddling march pose",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_xiawentao.png"
+    },
+    {
+      "file": "app_mob_qingzhushe.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-青竹蛇(木·萌系·青竹涧)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, centered composition, transparent background. A jade bamboo snake whose body segments look like bamboo joints, small leaf-shaped tongue, curled around a bamboo shoot, innocent round eyes",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_qingzhushe.png"
+    },
+    {
+      "file": "app_mob_xishixie.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-溪石蟹(水·萌系·青竹涧)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, centered composition, transparent background. A little stream crab with a smooth pebble shell, blowing tiny bubbles from its pincers, ice-cyan and indigo accents, sideways scuttle pose",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_xishixie.png"
+    },
+    {
+      "file": "app_mob_wulingwa.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-雾灵蛙(水·萌系·雾隐泽)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, centered composition, transparent background. A misty round frog with cloud-puff cheeks, a tiny water droplet crown, indigo-blue mottled skin, sitting on a lily pad wisp of fog",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_wulingwa.png"
+    },
+    {
+      "file": "app_mob_zetengyao.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-泽中藤妖(木·萌中带威·雾隐泽)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, small plant monster, two-head-tall, centered composition, transparent background. A swamp vine demon of tangled jade-green creepers with a glowing bloom heart in its chest, drooping tendril arms, single big eye peeking through leaves, slightly spooky but cartoon cute",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, gore",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_zetengyao.png"
+    },
+    {
+      "file": "app_mob_shixiying.png",
+      "dir": "Monsters",
+      "size": "1024x1280",
+      "label": "新怪-蚀·迷雾残影(无·奇遇怪·威武头目)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, chibi boss monster, stylized toy-like proportions (NOT realistic, NOT dark fantasy), extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round floating ghost-plushie made of soft matte-purple fluffy wisps shaped like a friendly bedsheet ghost, tiny stub arms, one big glowing star-shaped eye, closed cute mouth, plush toy silhouette, no jagged edges, no fangs",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_shixiying.png"
+    },
+    {
+      "file": "app_mob_lingbaotongzi.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-灵宝童子(土·奇遇怪·肥金币)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, centered composition, transparent background. A chubby lucky child spirit carrying a giant gold coin on its back, jingling coin pouch at waist, red bib with gold trim, mischievous gleeful grin, tiny gold sparkles",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_lingbaotongzi.png"
+    },
+    {
+      "file": "app_mob_mingxingcanhun.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-命星残魂(无·奇遇怪·必掉逆命点)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round floating star-spirit plushie made of soft pastel-lavender fluffy wisps, tiny stub arms, big sparkling round eyes, closed cheerful smile, tiny star sparkles around it, plush toy silhouette, no jagged edges",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_mingxingcanhun.png"
+    },
+    {
+      "file": "app_morph_flamefox.png",
+      "dir": "Morphs",
+      "size": "1024x1536",
+      "label": "变身-焰尾灵狐",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A mystical fox spirit warrior form with nine ember-glowing tail wisps, cream and scarlet fur robes, fox-fire orbs floating around, elegant poised stance, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Morphs/app_morph_flamefox.png"
+    },
+    {
+      "file": "app_morph_rockgolem.png",
+      "dir": "Morphs",
+      "size": "1024x1536",
+      "label": "变身-岩铠武者",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A stout rock-armor warrior form covered in rune-carved ochre stone plates with glowing amber joints, moss accents, heavy stone gauntlets, steadfast guardian pose, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Morphs/app_morph_rockgolem.png"
+    },
+    {
+      "file": "app_morph_galehawk.png",
+      "dir": "Morphs",
+      "size": "1024x1536",
+      "label": "变身-风隼游侠",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A swift hawk ranger form with teal wind-feather wings folded like a cloak, sharp golden hawk eyes, talon boots, light leather straps, wind current lines swirling, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Morphs/app_morph_galehawk.png"
+    },
+    {
+      "file": "app_npc_elder.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-村长·苏望(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A kindly village elder with a long white beard and warm smile, brown hanfu with feather pendant, holding a gnarled wooden cane, welcoming gesture, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_elder.png"
+    },
+    {
+      "file": "app_npc_petkeeper.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-驯灵人·阿芽(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A cheerful young beast-tamer girl with leaf-green braids, spirit pouch on shoulder strap, a tiny bird spirit perched on her raised finger, bright friendly grin, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_petkeeper.png"
+    },
+    {
+      "file": "app_npc_guard.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-卫兵·铁岩(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A sturdy gate guard in iron lamellar armor with a red tassel spear over his shoulder, square honest face, dependable steady expression, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_guard.png"
+    },
+    {
+      "file": "app_npc_ranger.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-游侠·风岚(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A keen-eyed ranger in a teal hooded travel cloak, shortbow across the back, wind-feather charm at collar, scanning-the-horizon look, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_ranger.png"
+    },
+    {
+      "file": "app_npc_captain.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-卫队长·凌霜(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A stern female guard captain in silver-blue plate with frost-pattern engraving, hand resting on sabre hilt, sharp cool composed gaze, short frost-white ponytail, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_captain.png"
+    },
+    {
+      "file": "app_npc_merchant.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-行商·钱小满(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A jolly plump traveling merchant with a string of copper coins in hand, oversized backpack stuffed with goods and scrolls, squinting happy money-smile, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_merchant.png"
+    },
+    {
+      "file": "app_npc_scholar.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-星羽学者·白珩(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A refined young scholar in white-and-silver robes holding an open star-chart scroll, feather quill tucked behind ear, thoughtful gentle expression, faint starlight motes, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_scholar.png"
+    },
+    {
+      "file": "scene_starter_village.jpg",
+      "dir": "Scenes",
+      "size": "1600x900",
+      "label": "场景-初羽村(village)",
+      "prompt": "hand-painted cartoon game scene concept art, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy, top-down three-quarter view. A cozy beginner village with thatched Chinese cottages, feather-emblem banners, stone well, peach trees in bloom, winding dirt paths, warm morning light, no characters",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, characters, people",
+      "output": "client/AetherwingGodot/art/Scenes/scene_starter_village.jpg"
+    },
+    {
+      "file": "scene_wildfield.jpg",
+      "dir": "Scenes",
+      "size": "1600x900",
+      "label": "场景-风语原野(forest)",
+      "prompt": "hand-painted cartoon game scene concept art, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy, top-down three-quarter view. A breezy open grassland with wind ripples through tall grass, scattered ancient standing stones, lone great tree on a hill, drifting dandelion seeds, clear blue sky, no characters",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, characters, people",
+      "output": "client/AetherwingGodot/art/Scenes/scene_wildfield.jpg"
+    },
+    {
+      "file": "scene_maincity.jpg",
+      "dir": "Scenes",
+      "size": "1600x900",
+      "label": "场景-承天城(city·枢纽主城)",
+      "prompt": "hand-painted cartoon game scene concept art, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy, top-down three-quarter view. A grand Chinese capital city with a towering sky-pillar palace at center, giant rotating star-chart disc floating above, red lacquer gates, stone plazas, lantern-lined streets, majestic warm light, no characters",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, characters, people",
+      "output": "client/AetherwingGodot/art/Scenes/scene_maincity.jpg"
+    },
+    {
+      "file": "scene_battle_arena.jpg",
+      "dir": "Scenes",
+      "size": "1600x900",
+      "label": "场景-战斗场地",
+      "prompt": "hand-painted cartoon game scene concept art, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy, wide side view suitable as battle backdrop. A circular grass clearing ringed by mossy stones and drifting spirit wisps, distant misty mountains and a pagoda silhouette, soft dramatic light, empty center stage, no characters",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, characters, people",
+      "output": "client/AetherwingGodot/art/Scenes/scene_battle_arena.jpg"
+    },
+    {
+      "file": "scene_chengnan.jpg",
+      "dir": "Scenes",
+      "size": "1600x900",
+      "label": "场景-城南郊外(forest·新)",
+      "prompt": "hand-painted cartoon game scene concept art, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy, top-down three-quarter view. Peaceful farm outskirts south of a great city, terraced vegetable plots, bamboo fences, a small stone bridge over a creek, peach saplings, city walls visible far in the background, no characters",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, characters, people",
+      "output": "client/AetherwingGodot/art/Scenes/scene_chengnan.jpg"
+    },
+    {
+      "file": "scene_luoxia.jpg",
+      "dir": "Scenes",
+      "size": "1600x900",
+      "label": "场景-落霞坡(forest·新)",
+      "prompt": "hand-painted cartoon game scene concept art, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy, top-down three-quarter view. A rolling hillside bathed in rosy sunset glow, maple trees with falling red leaves, winding stone steps up the slope, terracotta shrine ruins half-buried in grass, warm orange-pink sky, no characters",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, characters, people",
+      "output": "client/AetherwingGodot/art/Scenes/scene_luoxia.jpg"
+    },
+    {
+      "file": "scene_qingwu.jpg",
+      "dir": "Scenes",
+      "size": "1600x900",
+      "label": "场景-青梧城(city·木系主城·新)",
+      "prompt": "hand-painted cartoon game scene concept art, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy, top-down three-quarter view. A wood-element city built among giant parasol trees, treehouse pavilions connected by vine bridges, jade-green rooftops, glowing leaf lanterns, spirit herb gardens, fresh spring light, no characters",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, characters, people",
+      "output": "client/AetherwingGodot/art/Scenes/scene_qingwu.jpg"
+    },
+    {
+      "file": "scene_yanming.jpg",
+      "dir": "Scenes",
+      "size": "1600x900",
+      "label": "场景-焱明城(city·火系主城·新)",
+      "prompt": "hand-painted cartoon game scene concept art, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy, top-down three-quarter view. A fire-element city glowing at dusk, great forge furnaces with amber ember columns, red lantern strings across streets, bronze phoenix statues, warm scarlet and gold palette, no characters",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, characters, people",
+      "output": "client/AetherwingGodot/art/Scenes/scene_yanming.jpg"
+    },
+    {
+      "file": "scene_baitie.jpg",
+      "dir": "Scenes",
+      "size": "1600x900",
+      "label": "场景-白铁城(city·金系主城·新)",
+      "prompt": "hand-painted cartoon game scene concept art, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy, top-down three-quarter view. A metal-element fortress city with iron-white walls and gleaming silver rooftops, giant anvil monument in the plaza, weapon banners, sparks from smithies, cool steel-blue and gold palette, no characters",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, characters, people",
+      "output": "client/AetherwingGodot/art/Scenes/scene_baitie.jpg"
+    },
+    {
+      "file": "scene_xuanshui.jpg",
+      "dir": "Scenes",
+      "size": "1600x900",
+      "label": "场景-玄水城(city·水系主城·新)",
+      "prompt": "hand-painted cartoon game scene concept art, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy, top-down three-quarter view. A water-element city built over dark calm canals, arched stone bridges, indigo-tiled towers with flowing waterfall walls, glowing blue lanterns reflected in water, misty serene mood, no characters",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, characters, people",
+      "output": "client/AetherwingGodot/art/Scenes/scene_xuanshui.jpg"
+    },
+    {
+      "file": "logo_aetherwing.png",
+      "dir": "UI",
+      "size": "1024x512",
+      "label": "游戏Logo-星羽幻穹·逆命篇",
+      "prompt": "cartoon game logo art, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy. Stylized Chinese calligraphy title logo for a game named 星羽幻穹, ornamented with a glowing feather and a silver star-chart ring, subtle dark-purple to gold gradient, centered composition, transparent background",
+      "negative": "photorealistic, 3d render, western cartoon, watermark, signature, blurry, extra unrelated text, gibberish letters",
+      "output": "client/AetherwingGodot/art/UI/logo_aetherwing.png"
+    },
+    {
+      "file": "icon_skill_frame.png",
+      "dir": "UI",
+      "size": "512x512",
+      "label": "技能图标边框",
+      "prompt": "cartoon game UI ornament, thick clean outlines, soft cel shading, bright candy-like colors, Chinese xianxia fantasy. A square skill icon frame of carved dark wood scroll edges with jade corner inlays and a faint gold rim glow, empty transparent center, centered composition, transparent background",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, filled center",
+      "output": "client/AetherwingGodot/art/UI/icon_skill_frame.png"
+    },
+    {
+      "file": "icon_potion_hp_small.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-小回元露",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A small round gourd bottle of glowing rosy-red elixir with a leaf stopper and a paper talisman label",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_potion_hp_small.png"
+    },
+    {
+      "file": "icon_potion_hp_medium.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-中回元露",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A medium gourd bottle of glowing rosy-red elixir with bronze bands, leaf stopper and swirling vitality wisp inside",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_potion_hp_medium.png"
+    },
+    {
+      "file": "icon_potion_hp_large.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-大回元露",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A large ornate gourd bottle of radiant rosy-red elixir with gold bands, jade stopper, tiny phoenix engraving glowing warmly",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_potion_hp_large.png"
+    },
+    {
+      "file": "icon_potion_mp_small.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-小凝灵露",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A small round gourd bottle of glowing indigo-blue spirit dew with a leaf stopper and drifting star motes inside",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_potion_mp_small.png"
+    },
+    {
+      "file": "icon_potion_mp_medium.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-中凝灵露",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A medium gourd bottle of glowing indigo-blue spirit dew with silver bands, leaf stopper, small swirling moon reflection inside",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_potion_mp_medium.png"
+    },
+    {
+      "file": "icon_morph_card_flamefox.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-变身卡·焰尾灵狐",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. An ornate talisman card with a chibi ember-tailed fox spirit portrait, scarlet flame border, gold seal stamp in the corner",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_morph_card_flamefox.png"
+    },
+    {
+      "file": "icon_morph_card_rockgolem.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-变身卡·岩铠武者",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. An ornate talisman card with a chibi rune-carved rock warrior portrait, ochre stone border, gold seal stamp in the corner",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_morph_card_rockgolem.png"
+    },
+    {
+      "file": "icon_morph_card_galehawk.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-变身卡·风隼游侠",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. An ornate talisman card with a chibi teal wind-hawk ranger portrait, feather-pattern border, gold seal stamp in the corner",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_morph_card_galehawk.png"
+    },
+    {
+      "file": "icon_soulbead.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-灵契珠(捕捉)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A luminous pearl bead wrapped in a red contract ribbon tied in a lucky knot, soft rainbow sheen, tiny spirit wisp curling inside",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_soulbead.png"
+    },
+    {
+      "file": "icon_pet_food_basic.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-灵果脯",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A small open paper bundle of candied spirit fruit slices glowing faint peach-pink, one slice with a cute bite mark",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_pet_food_basic.png"
+    },
+    {
+      "file": "icon_pet_growth_fruit.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-升灵果",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A plump golden immortal peach with jade leaves, rising sparkle spiral around it, radiant growth aura",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_pet_growth_fruit.png"
+    },
+    {
+      "file": "icon_mat_spirit_dust.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-灵晶尘",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A small silk pouch spilling shimmering aquamarine crystal dust, tiny star glints floating above",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_mat_spirit_dust.png"
+    },
+    {
+      "file": "icon_mat_shadow_shard.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-蚀影残片",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A jagged dark-purple crystal shard leaking wisps of shadow mist, faint hollow star glow at its core",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_mat_shadow_shard.png"
+    },
+    {
+      "file": "icon_mat_feather.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-流光羽",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A single elegant feather with flowing gradient of teal to gold light, trailing sparkles, gently curved",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_mat_feather.png"
+    },
+    {
+      "file": "icon_scroll_recall.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-回城符",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A rolled yellow paper talisman with red cinnabar strokes, tied with a red string, faint teleport swirl glow around it",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, watermark, signature, blurry, multiple objects, readable text",
+      "output": "client/AetherwingGodot/art/Items/icon_scroll_recall.png"
+    },
+    {
+      "file": "icon_fashion_chest_starweave.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-时装礼盒·星纹羽衣(新)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. An elegant white gift chest with silver star-pattern silk ribbon and a feather clasp, faint starlight leaking from the lid seam",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_fashion_chest_starweave.png"
+    },
+    {
+      "file": "icon_fashion_chest_flameplume.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-时装礼盒·焰羽华裳(新)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A luxurious scarlet gift chest with gold phoenix-plume ribbon and flame-shaped clasp, warm ember glow leaking from the lid seam",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_fashion_chest_flameplume.png"
+    },
+    {
+      "file": "icon_fashion_chest_moonshadow.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-时装礼盒·月影绫(新)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A mysterious midnight-blue gift chest with silver crescent-moon ribbon and gauze bow, cool moonlight mist leaking from the lid seam",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_fashion_chest_moonshadow.png"
+    },
+    {
+      "file": "icon_mat_niming_point.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-逆命点(奇遇货币·新)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A small obsidian-and-gold token shaped like a reversed star chart, one star deliberately re-drawn in defiant crimson, faint rebellious glow",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_mat_niming_point.png"
+    },
+    {
+      "file": "icon_mat_butian_fragment.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-补天残卷碎片(新)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A torn fragment of an ancient scroll glowing with silver star script patterns, burnt edges, floating gently with faint celestial light",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, watermark, signature, blurry, multiple objects, readable text",
+      "output": "client/AetherwingGodot/art/Items/icon_mat_butian_fragment.png"
+    },
+    {
+      "file": "icon_mat_awaken_seed.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-觉醒之种(新)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered on transparent background. A golden seed with a swirling flame-spirit core visible through translucent shell, tiny sprout of light emerging from the top, awakening radiance",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Items/icon_mat_awaken_seed.png"
+    },
+    {
+      "file": "icon_mat_woodsprig.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-带生嫩枝(五行门支线·新)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered composition, on a perfectly flat solid #ff00ff magenta chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #ff00ff anywhere in the subject. A small fresh green twig snapped at one end with glistening sap droplets, two tiny young leaves, faint life-glow",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects, magenta or pink anywhere on the subject, checkerboard pattern, cast shadow, reflection",
+      "output": "client/AetherwingGodot/art/Items/icon_mat_woodsprig.png"
+    },
+    {
+      "file": "icon_mat_dulliron.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-未开刃钝铁(五行门支线·新)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered composition, on a perfectly flat solid #00ff00 green chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #00ff00 anywhere in the subject. A chunky unsharpened iron ingot with rounded blunt edges, dull dark-gray metal with a few small dents and rust specks, heavy solid look",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects, green anywhere on the subject, checkerboard pattern, cast shadow, reflection",
+      "output": "client/AetherwingGodot/art/Items/icon_mat_dulliron.png"
+    },
+    {
+      "file": "icon_mat_waterpearl.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-水之灵珠(五行门支线·新)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered composition, on a perfectly flat solid #00ff00 green chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #00ff00 anywhere in the subject. A glassy round pearl with layered aqua-blue water rings, a faint murky smoky core wrapped in clear glowing outer layers, small water droplet sparkles",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects, green anywhere on the subject, checkerboard pattern, cast shadow, reflection",
+      "output": "client/AetherwingGodot/art/Items/icon_mat_waterpearl.png"
+    },
+    {
+      "file": "icon_mat_chaos_token.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-混沌印记(主线新章·天机·新)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered composition, on a perfectly flat solid #00ff00 green chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #00ff00 anywhere in the subject. A small ancient round black obsidian medallion with a carved spiral rune, hairline cracks glowing deep violet-red like inverted light leaking through the stone, ominous but simple coin-like shape with a hole near the top edge",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects, green anywhere on the subject, checkerboard pattern, cast shadow, reflection",
+      "output": "client/AetherwingGodot/art/Items/icon_mat_chaos_token.png"
+    },
+    {
+      "file": "icon_shenmosuo.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-神魔索(捕捉至宝·新)",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered composition, on a perfectly flat solid #00ff00 green chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #00ff00 anywhere in the subject. An ornate coiled binding cord alternating radiant gold and deep violet-black segments, tiny glowing rune knots along its length, one end shaped like a serene angelic clasp and the other like a small curved demon-horn clasp",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects, green anywhere on the subject, checkerboard pattern, cast shadow, reflection",
+      "output": "client/AetherwingGodot/art/Items/icon_shenmosuo.png"
+    },
+    {
+      "file": "vfx_slash.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-斩击弧光(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A crescent slash arc of white-gold light with cyan edge trails, dynamic sweep motion, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_slash.png"
+    },
+    {
+      "file": "vfx_meteor.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-坠星(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A falling meteor fireball with scarlet-amber flame trail and star sparks scattering, diagonal downward motion, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_meteor.png"
+    },
+    {
+      "file": "vfx_holylight.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-圣光柱(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A vertical pillar of warm golden-white healing light with drifting petals and soft rings, rising motion, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_holylight.png"
+    },
+    {
+      "file": "vfx_poison.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-毒雾(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A swirling cloud of vivid green-violet poison mist with bubbling droplets and skull-less soft smoke curls, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, skull, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_poison.png"
+    },
+    {
+      "file": "vfx_summon.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-召唤法阵(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A glowing circular summoning array of cyan-gold rune rings with rising light particles, viewed at slight angle, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_summon.png"
+    },
+    {
+      "file": "vfx_morph_burst.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-变身爆发(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A radial burst of rainbow-tinged transformation light with feather silhouettes and star sparkles exploding outward, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_morph_burst.png"
+    },
+    {
+      "file": "app_fashion_starweave.png",
+      "dir": "Fashions",
+      "size": "1024x1536",
+      "label": "时装立绘-星纹羽衣(chibi2简约版,纯灰底)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A simple silver-white dress with a few small star patterns on the chest, plain long sleeves, a small star hairpin, standing calmly, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Fashions/app_fashion_starweave.png"
+    },
+    {
+      "file": "app_fashion_flameplume.png",
+      "dir": "Fashions",
+      "size": "1024x1536",
+      "label": "时装立绘-焰羽华裳(chibi2简约版,纯灰底)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A simple scarlet-and-gold dress with one bold flame-shaped pattern on the chest, plain sleeves, a small flame hair ornament, standing calmly, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Fashions/app_fashion_flameplume.png"
+    },
+    {
+      "file": "app_fashion_moonshadow.png",
+      "dir": "Fashions",
+      "size": "1024x1536",
+      "label": "时装立绘-月影绫(chibi2简约版,纯灰底)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A simple midnight-blue dress with one crescent-moon pattern on the chest, plain sleeves, a small crescent hairpin, standing calmly, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Fashions/app_fashion_moonshadow.png"
+    },
+    {
+      "file": "app_sect_metal.png",
+      "dir": "Sects",
+      "size": "512x512",
+      "label": "门派徽记-黑铁钥(金)",
+      "prompt": "cartoon game emblem icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A circular jade bi-disc emblem in molten-gold and silver-white, featuring a crossed ancient key and sword motif, iron chain ring border, subtle metal glint",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Sects/app_sect_metal.png"
+    },
+    {
+      "file": "app_sect_wood.png",
+      "dir": "Sects",
+      "size": "512x512",
+      "label": "门派徽记-翠春林(木)",
+      "prompt": "cartoon game emblem icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A circular jade bi-disc emblem in jade-green and sprout-yellow, featuring a blooming spring tree with tiny new buds, vine wreath border, soft life glow",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Sects/app_sect_wood.png"
+    },
+    {
+      "file": "app_sect_water.png",
+      "dir": "Sects",
+      "size": "512x512",
+      "label": "门派徽记-浩瀚海(水)",
+      "prompt": "cartoon game emblem icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A circular jade bi-disc emblem in indigo-blue and ice-cyan, featuring a great curling ocean wave with a pearl at its heart, ripple ring border, cool watery sheen",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Sects/app_sect_water.png"
+    },
+    {
+      "file": "app_sect_fire.png",
+      "dir": "Sects",
+      "size": "512x512",
+      "label": "门派徽记-深焚渊(火)",
+      "prompt": "cartoon game emblem icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A circular jade bi-disc emblem in scarlet and amber-orange, featuring a deep flame pit with a rising fire plume, ember ring border, warm burning glow",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Sects/app_sect_fire.png"
+    },
+    {
+      "file": "app_sect_earth.png",
+      "dir": "Sects",
+      "size": "512x512",
+      "label": "门派徽记-巨岩堡(土)",
+      "prompt": "cartoon game emblem icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A circular jade bi-disc emblem in ochre-yellow and rock-brown, featuring a mighty mountain fortress silhouette with stone gate, boulder ring border, solid steady feel",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Sects/app_sect_earth.png"
+    },
+    {
+      "file": "app_sect_none.png",
+      "dir": "Sects",
+      "size": "512x512",
+      "label": "门派徽记-天机门(无)",
+      "prompt": "cartoon game emblem icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A circular jade bi-disc emblem in mystic dark-purple and star-silver, featuring a rotating star-chart orrery with interlocking rings and tiny gears, constellation border, arcane glow",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/Sects/app_sect_none.png"
+    },
+    {
+      "file": "elem_metal.png",
+      "dir": "ui_skin",
+      "size": "256x256",
+      "label": "五行图标-金(含汉字'金')",
+      "prompt": "cartoon game UI element icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A round polished jade bead button in molten-gold color with silver-white rim, the single Chinese character 金 embossed in the center in clean calligraphy, subtle metal shine",
+      "negative": "photorealistic, 3d render, western cartoon, watermark, signature, blurry, multiple objects, extra characters, gibberish text",
+      "output": "client/AetherwingGodot/art/ui_skin/elem_metal.png"
+    },
+    {
+      "file": "elem_wood.png",
+      "dir": "ui_skin",
+      "size": "256x256",
+      "label": "五行图标-木(含汉字'木')",
+      "prompt": "cartoon game UI element icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A round polished jade bead button in jade-green color with sprout-yellow rim, the single Chinese character 木 embossed in the center in clean calligraphy, fresh leaf sheen",
+      "negative": "photorealistic, 3d render, western cartoon, watermark, signature, blurry, multiple objects, extra characters, gibberish text",
+      "output": "client/AetherwingGodot/art/ui_skin/elem_wood.png"
+    },
+    {
+      "file": "elem_water.png",
+      "dir": "ui_skin",
+      "size": "256x256",
+      "label": "五行图标-水(含汉字'水')",
+      "prompt": "cartoon game UI element icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A round polished jade bead button in indigo-blue color with ice-cyan rim, the single Chinese character 水 embossed in the center in clean calligraphy, cool watery sheen",
+      "negative": "photorealistic, 3d render, western cartoon, watermark, signature, blurry, multiple objects, extra characters, gibberish text",
+      "output": "client/AetherwingGodot/art/ui_skin/elem_water.png"
+    },
+    {
+      "file": "elem_fire.png",
+      "dir": "ui_skin",
+      "size": "256x256",
+      "label": "五行图标-火(含汉字'火')",
+      "prompt": "cartoon game UI element icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A round polished jade bead button in scarlet color with amber-orange rim, the single Chinese character 火 embossed in the center in clean calligraphy, warm ember glow",
+      "negative": "photorealistic, 3d render, western cartoon, watermark, signature, blurry, multiple objects, extra characters, gibberish text",
+      "output": "client/AetherwingGodot/art/ui_skin/elem_fire.png"
+    },
+    {
+      "file": "elem_earth.png",
+      "dir": "ui_skin",
+      "size": "256x256",
+      "label": "五行图标-土(含汉字'土')",
+      "prompt": "cartoon game UI element icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A round polished jade bead button in ochre-yellow color with rock-brown rim, the single Chinese character 土 embossed in the center in clean calligraphy, solid earthy texture",
+      "negative": "photorealistic, 3d render, western cartoon, watermark, signature, blurry, multiple objects, extra characters, gibberish text",
+      "output": "client/AetherwingGodot/art/ui_skin/elem_earth.png"
+    },
+    {
+      "file": "elem_none.png",
+      "dir": "ui_skin",
+      "size": "256x256",
+      "label": "五行图标-无(含汉字'无')",
+      "prompt": "cartoon game UI element icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A round polished jade bead button in mystic dark-purple color with star-silver rim, the single Chinese character 无 embossed in the center in clean calligraphy, faint starlight shimmer",
+      "negative": "photorealistic, 3d render, western cartoon, watermark, signature, blurry, multiple objects, extra characters, gibberish text",
+      "output": "client/AetherwingGodot/art/ui_skin/elem_none.png"
+    },
+    {
+      "file": "badge_elite.png",
+      "dir": "ui_skin",
+      "size": "256x256",
+      "label": "三型角标-精英",
+      "prompt": "cartoon game UI badge icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A small golden laurel corner badge with a five-pointed star crest and red silk tassel, premium elite feel, compact triangular corner shape",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/ui_skin/badge_elite.png"
+    },
+    {
+      "file": "badge_variant.png",
+      "dir": "ui_skin",
+      "size": "256x256",
+      "label": "三型角标-变异",
+      "prompt": "cartoon game UI badge icon, thick clean outlines, soft cel shading, Chinese xianxia fantasy, centered on transparent background. A small violet mutation swirl badge with shifting five-color gradient droplets orbiting a spiral core, mysterious mutated feel, compact round corner shape",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects",
+      "output": "client/AetherwingGodot/art/ui_skin/badge_variant.png"
+    },
+    {
+      "file": "panel_parchment.png",
+      "dir": "ui_skin",
+      "size": "512x512",
+      "label": "UI皮肤-面板底(九宫格,圆角外alpha透明)",
+      "prompt": "cartoon game UI panel background, thick clean outlines, soft cel shading, Chinese xianxia fantasy. A square parchment panel framed by carved dark wood scroll edges with jade corner ornaments and subtle gold inlay, warm cream paper center with faint cloud pattern, rounded corners, alpha transparent outside the rounded corners, nine-patch friendly with uniform borders",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, objects in center, busy center detail",
+      "output": "client/AetherwingGodot/art/ui_skin/panel_parchment.png"
+    },
+    {
+      "file": "button_normal.png",
+      "dir": "ui_skin",
+      "size": "256x96",
+      "label": "UI皮肤-按钮常态(九宫格,圆角外alpha透明)",
+      "prompt": "cartoon game UI button, thick clean outlines, soft cel shading, Chinese xianxia fantasy. A rounded rectangle button of warm amber-gold lacquered wood with jade end-caps and subtle cloud engraving, gentle top highlight, empty center for label text, alpha transparent outside the rounded shape, nine-patch friendly",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, icons in center",
+      "output": "client/AetherwingGodot/art/ui_skin/button_normal.png"
+    },
+    {
+      "file": "button_hover.png",
+      "dir": "ui_skin",
+      "size": "256x96",
+      "label": "UI皮肤-按钮悬停(九宫格,圆角外alpha透明)",
+      "prompt": "cartoon game UI button, thick clean outlines, soft cel shading, Chinese xianxia fantasy. A rounded rectangle button of bright glowing gold lacquered wood with jade end-caps and shimmering rim light, hover-highlight state clearly brighter than normal, empty center for label text, alpha transparent outside the rounded shape, nine-patch friendly",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, icons in center",
+      "output": "client/AetherwingGodot/art/ui_skin/button_hover.png"
+    },
+    {
+      "file": "button_pressed.png",
+      "dir": "ui_skin",
+      "size": "256x96",
+      "label": "UI皮肤-按钮按下/禁用(九宫格,圆角外alpha透明)",
+      "prompt": "cartoon game UI button, thick clean outlines, soft cel shading, Chinese xianxia fantasy. A rounded rectangle button of deep charcoal-brown lacquered wood with dimmed jade end-caps, pressed inset shadow, muted desaturated state, empty center for label text, alpha transparent outside the rounded shape, nine-patch friendly",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, icons in center",
+      "output": "client/AetherwingGodot/art/ui_skin/button_pressed.png"
+    },
+    {
+      "file": "tab_active.png",
+      "dir": "ui_skin",
+      "size": "256x80",
+      "label": "UI皮肤-页签激活态(九宫格,圆角外alpha透明)",
+      "prompt": "cartoon game UI tab, thick clean outlines, soft cel shading, Chinese xianxia fantasy. A rounded-top tab of bright gold silk banner texture with a small jade pin at top center, clearly lit active state, empty center for label text, alpha transparent outside the rounded shape, nine-patch friendly",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, icons in center",
+      "output": "client/AetherwingGodot/art/ui_skin/tab_active.png"
+    },
+    {
+      "file": "tab_inactive.png",
+      "dir": "ui_skin",
+      "size": "256x80",
+      "label": "UI皮肤-页签未激活态(九宫格,圆角外alpha透明)",
+      "prompt": "cartoon game UI tab, thick clean outlines, soft cel shading, Chinese xianxia fantasy. A rounded-top tab of pale washed linen banner texture with a dim wooden pin at top center, clearly muted inactive state, empty center for label text, alpha transparent outside the rounded shape, nine-patch friendly",
+      "negative": "photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, icons in center",
+      "output": "client/AetherwingGodot/art/ui_skin/tab_inactive.png"
+    },
+    {
+      "file": "ground_grass.png",
+      "dir": "ground",
+      "size": "512x512",
+      "label": "地面-新手村草地(无缝平铺,完全不透明)",
+      "prompt": "cartoon game ground texture, hand-painted style, soft cel shading, bright candy-like colors, seamless tileable pattern, fully opaque, top-down view. Lush spring grass with tiny clover patches and occasional small daisies, fresh jade-green palette, even lighting, no shadows baked at edges",
+      "negative": "photorealistic, 3d render, text, watermark, visible seams, objects, characters, transparency",
+      "output": "client/AetherwingGodot/art/ground/ground_grass.png"
+    },
+    {
+      "file": "ground_grass2.png",
+      "dir": "ground",
+      "size": "512x512",
+      "label": "地面-原野草地(无缝平铺,完全不透明)",
+      "prompt": "cartoon game ground texture, hand-painted style, soft cel shading, bright candy-like colors, seamless tileable pattern, fully opaque, top-down view. Wilder meadow grass with subtle wind-swept streaks and scattered pebbles, deeper green-gold palette, even lighting, no shadows baked at edges",
+      "negative": "photorealistic, 3d render, text, watermark, visible seams, objects, characters, transparency",
+      "output": "client/AetherwingGodot/art/ground/ground_grass2.png"
+    },
+    {
+      "file": "ground_stone.png",
+      "dir": "ground",
+      "size": "1024x1024",
+      "label": "地面-主城石板路(无缝平铺,完全不透明,2026-07升级更高细节)",
+      "prompt": "cartoon game ground texture, hand-painted style, soft cel shading, bright candy-like colors, seamless tileable pattern, fully opaque, top-down view. Irregular large stone plaza slabs in 3-4 subtly different grey-blue tones fitted together like a puzzle, varied slab sizes, warm mortar grout lines between slabs, faint edge weathering and small chips, occasional faint cloud-pattern carving on one slab, clean Chinese garden plaza feel, even flat lighting with no directional shadow",
+      "negative": "photorealistic, 3d render, text, watermark, visible seams, objects, characters, transparency, single flat color, repeating obvious grid pattern",
+      "output": "client/AetherwingGodot/art/ground/ground_stone.png"
+    },
+    {
+      "file": "ground_snow.png",
+      "dir": "ground",
+      "size": "512x512",
+      "label": "地面-雪原(无缝平铺,完全不透明,新)",
+      "prompt": "cartoon game ground texture, hand-painted style, soft cel shading, bright candy-like colors, seamless tileable pattern, fully opaque, top-down view. Soft fresh snow with gentle sparkle dots, faint ice-blue drift streaks and occasional tiny frozen grass tufts, cool white-cyan palette, even lighting",
+      "negative": "photorealistic, 3d render, text, watermark, visible seams, objects, characters, transparency",
+      "output": "client/AetherwingGodot/art/ground/ground_snow.png"
+    },
+    {
+      "file": "ground_cave.png",
+      "dir": "ground",
+      "size": "512x512",
+      "label": "地面-洞窟岩地(无缝平铺,完全不透明,新)",
+      "prompt": "cartoon game ground texture, hand-painted style, soft cel shading, seamless tileable pattern, fully opaque, top-down view. Dark cave rock floor with cracked slate patches, scattered small crystals glowing faint purple, subtle mineral veins, deep grey-violet palette, even dim lighting",
+      "negative": "photorealistic, 3d render, text, watermark, visible seams, objects, characters, transparency",
+      "output": "client/AetherwingGodot/art/ground/ground_cave.png"
+    },
+    {
+      "file": "ground_desert.png",
+      "dir": "ground",
+      "size": "512x512",
+      "label": "地面-沙漠(无缝平铺,完全不透明,新)",
+      "prompt": "cartoon game ground texture, hand-painted style, soft cel shading, bright candy-like colors, seamless tileable pattern, fully opaque, top-down view. Warm golden desert sand with soft ripple dunes, scattered tiny pebbles and occasional pale dry grass wisps, ochre-amber palette, even lighting",
+      "negative": "photorealistic, 3d render, text, watermark, visible seams, objects, characters, transparency",
+      "output": "client/AetherwingGodot/art/ground/ground_desert.png"
+    },
+    {
+      "file": "app_npc_sanqian.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-黑铁少年·三钱(全身,五行门支线)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tan-skinned teenage boy in simple dark iron-plated village clothes with a small key-shaped pendant, short messy black hair, an eager confident grin, one hand resting on a plain short sword at his hip, standing energetically, simplified costume, very few accessories.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_sanqian.png"
+    },
+    {
+      "file": "app_npc_qingluo.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-翠衣少女·叶青萝(全身,五行门支线)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A young girl in a simple jade-green dress with a small leaf-shaped hair ornament, fair rosy-cheeked face, holding a small plain wooden staff, one tiny cute white snow-leopard cub sitting by her feet, gentle playful smile, simplified costume, very few accessories.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_qingluo.png"
+    },
+    {
+      "file": "app_npc_jinwujing.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-二长老·金无竟(全身,五行门支线)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). An elderly blacksmith-elder with a short grey beard and a long smoking pipe in one hand, simple dark iron-toned work robe with a leather apron, weathered strong hands, a stern but warm half-smile, standing with quiet authority, simplified costume, very few accessories.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_jinwujing.png"
+    }
+  ]
+}

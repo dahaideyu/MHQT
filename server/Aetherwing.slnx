@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Aetherwing.Api/Aetherwing.Api.csproj" />
+  <Project Path="Aetherwing.Core/Aetherwing.Core.csproj" />
+  <Project Path="Aetherwing.Data/Aetherwing.Data.csproj" />
+  <Project Path="Aetherwing.Shared/Aetherwing.Shared.csproj" />
+  <Project Path="Aetherwing.Tests/Aetherwing.Tests.csproj" />
+</Solution>

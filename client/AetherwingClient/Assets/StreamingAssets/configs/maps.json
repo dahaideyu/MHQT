@@ -1,0 +1,50 @@
+[
+  {
+    "id": "map_starter", "name": "初羽村",
+    "description": "霄垠大陆边缘的宁静村落，新晋契约者的起点。",
+    "minLevel": 1,
+    "sceneName": "Map_StarterVillage",
+    "spawnPoint": { "x": 0, "y": 0, "z": 0 },
+    "npcs": ["npc_elder", "npc_petkeeper", "npc_guard"],
+    "monsterSpawns": [
+      { "groupId": "grp_starter_slime", "x": 12, "y": 0, "z": 8 },
+      { "groupId": "grp_starter_mixed", "x": 16, "y": 0, "z": -6 }
+    ],
+    "portals": [
+      { "toMapId": "map_wildfield", "x": 20, "y": 0, "z": 0, "name": "村东小径" }
+    ]
+  },
+  {
+    "id": "map_wildfield", "name": "风语原野",
+    "description": "风声如低语的辽阔原野，野生飞灵与蚀影在此出没。",
+    "minLevel": 4,
+    "sceneName": "Map_Wildfield",
+    "spawnPoint": { "x": -18, "y": 0, "z": 0 },
+    "npcs": ["npc_ranger"],
+    "monsterSpawns": [
+      { "groupId": "grp_wild_rabbit",    "x": -8,  "y": 0, "z": 10 },
+      { "groupId": "grp_wild_wind",      "x": 0,   "y": 0, "z": -12 },
+      { "groupId": "grp_wild_beast",     "x": 10,  "y": 0, "z": 6 },
+      { "groupId": "grp_wild_serpent",   "x": 14,  "y": 0, "z": -8 },
+      { "groupId": "grp_shadow_scouts",  "x": 22,  "y": 0, "z": 0 },
+      { "groupId": "grp_shadow_raiders", "x": 28,  "y": 0, "z": 10 },
+      { "groupId": "grp_shadow_warden",  "x": 34,  "y": 0, "z": -4 }
+    ],
+    "portals": [
+      { "toMapId": "map_starter",  "x": -22, "y": 0, "z": 0, "name": "返回初羽村" },
+      { "toMapId": "map_maincity", "x": 30,  "y": 0, "z": -14, "name": "霄垠城大门" }
+    ]
+  },
+  {
+    "id": "map_maincity", "name": "霄垠城",
+    "description": "浮空大陆的中心城邦，星羽契约者的圣地。",
+    "minLevel": 8,
+    "sceneName": "Map_MainCity",
+    "spawnPoint": { "x": 0, "y": 0, "z": -15 },
+    "npcs": ["npc_captain", "npc_merchant", "npc_scholar"],
+    "monsterSpawns": [],
+    "portals": [
+      { "toMapId": "map_wildfield", "x": 0, "y": 0, "z": -20, "name": "城外原野" }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "batch": "environment_q_zhucheng_2",
+  "note": "地图美化第二批：月亮门+石桥（中国园林经典构件）。主体是石材/白墙偏灰色调，纯灰底会被bug-199同款问题打穿，改用纯绿#00ff00键色。",
+  "assets": [
+    {
+      "model": "zhucheng/yueliangmen_zhucheng_01",
+      "file": "zhucheng_yueliangmen_zhucheng_01.png",
+      "category": "building",
+      "size": "1024x1024",
+      "label": "场景装饰-zhucheng/yueliangmen_zhucheng_01(月亮门)",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, on a perfectly flat solid #00ff00 green chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #00ff00 anywhere in the subject. A round circular moon gate archway set into a short whitewashed garden wall, warm terracotta roof cap on top, a few small potted plants flanking the opening.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, checkerboard pattern, dated mobile game art style, green anywhere on the subject, cast shadow, reflection",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_yueliangmen_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_yueliangmen_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/shiqiao_zhucheng_01",
+      "file": "zhucheng_shiqiao_zhucheng_01.png",
+      "category": "prop",
+      "size": "1536x1024",
+      "label": "场景装饰-zhucheng/shiqiao_zhucheng_01(石拱桥,横版)",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, side view, centered composition, on a perfectly flat solid #00ff00 green chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #00ff00 anywhere in the subject. A small arched stone garden bridge crossing a pond, pale grey stone with a gentle hump, simple carved railings on both sides, wide horizontal composition.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, checkerboard pattern, dated mobile game art style, green anywhere on the subject, cast shadow, reflection",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_shiqiao_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_shiqiao_zhucheng_01.png"
+    }
+  ]
+}

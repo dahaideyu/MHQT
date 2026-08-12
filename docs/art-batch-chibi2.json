@@ -1,0 +1,227 @@
+{
+  "version": 2,
+  "batch": "chibi2",
+  "note": "chibi2 人物风格升级批次：Classes/Npcs/Morphs 共22张。生图落 staging，后处理脚本负责抠底+规整尺寸到 final。",
+  "assets": [
+    {
+      "file": "app_class_tiewufeng.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-铁无锋(黑铁钥·金·男·重剑断岳)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A young male swordsman of an iron-key sect, dark iron armor with gold key-shaped ornaments, planting an oversized dull-iron greatsword ground to a gleaming edge, calm unyielding gaze, molten-gold and silver-white metal glints swirling along the blade, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_tiewufeng.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_tiewufeng.png"
+    },
+    {
+      "file": "app_class_yaoqingsuo.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-钥青锁(黑铁钥·金·女·锁链飞钥)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body dynamic pose, centered composition, transparent background. A nimble young woman warrior wielding a silver chain whip tipped with flying key-shaped blades, teal-black light armor with lock charms, confident sharp smirk, gold metal sparks tracing the chain arcs, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_yaoqingsuo.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_yaoqingsuo.png"
+    },
+    {
+      "file": "app_class_muxingge.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-木行歌(翠春林·木·男·药毒枯荣)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A young male herbalist monk in layered green robes, medicine gourd at hip, holding a branch staff half withered half blooming, sly gentle smile, jade-green leaves and toxic violet motes drifting around, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_muxingge.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_muxingge.png"
+    },
+    {
+      "file": "app_class_chunzhique.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-春枝雀(翠春林·木·女·回春生息)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A cheerful young healer girl in spring-green and sprout-yellow hanfu, sparrow hairpin, raising a blossoming branch wand, warm bright smile, glowing healing petals spiraling upward, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_chunzhique.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_chunzhique.png"
+    },
+    {
+      "file": "app_class_haiguanlan.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-海观澜(浩瀚海·水·男·冰封镇海)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A calm young male sea-sect adept in indigo-blue scholar robes with wave embroidery, holding a frost trident wrapped in seal talismans, composed steady gaze, ice-cyan crystals and frozen wave ribbons around his feet, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_haiguanlan.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_haiguanlan.png"
+    },
+    {
+      "file": "app_class_luochaoyin.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-洛潮音(浩瀚海·水·女·潮汐涌浪)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body graceful pose, centered composition, transparent background. A serene young woman in flowing indigo and ice-cyan ribbons like tide water, eyes closed mid silent song, glowing sound-wave rings and water swirls rippling outward from her raised hand, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_luochaoyin.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_luochaoyin.png"
+    },
+    {
+      "file": "app_class_fentianjin.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-焚天烬(深焚渊·火·男·燎原天火)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body heroic pose, centered composition, transparent background. A fierce yet kind young man shouldering a great flame halberd, scarlet and amber armored robes with a half-burnt cape, protective resolute expression, roaring candy-orange flames and drifting embers around him, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_fentianjin.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_fentianjin.png"
+    },
+    {
+      "file": "app_class_yanxiaoli.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-炎小离(深焚渊·火·女·离火爆燃)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body energetic pose, centered composition, transparent background. A spunky small girl with spark-shaped twin tails hair, red-orange short hanfu with flame trims, juggling two crackling ember orbs, big mischievous grin, tiny firecracker sparks popping around her, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_yanxiaoli.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_yanxiaoli.png"
+    },
+    {
+      "file": "app_class_yanbudong.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-岩不动(巨岩堡·土·男·磐岳不动)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body wide immovable stance, centered composition, transparent background. A stout unshakable young man in ochre stone-plate armor with mountain motifs, holding a mountain-sized tower shield planted into the ground, steady gentle eyes, brown rock runes and pebbles floating around, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_yanbudong.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_yanbudong.png"
+    },
+    {
+      "file": "app_class_panlingyu.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-磐灵玉(巨岩堡·土·女·璞玉护心)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A gentle young woman in ochre-and-cream hanfu with jade ornaments, ringing a small jade ward bell, calm protective smile, translucent amber-jade shield talismans orbiting her like a blessing circle, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_panlingyu.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_panlingyu.png"
+    },
+    {
+      "file": "app_class_suanjiuzhang.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-算九章(天机门·无·男·傀儡机枢)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A thoughtful young strategist in dark-purple and star-silver robes, flicking a floating brass abacus, a small clockwork puppet companion standing at his side, faint knowing smile, mystic purple starlight and gear glyphs around, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_suanjiuzhang.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_suanjiuzhang.png"
+    },
+    {
+      "file": "app_class_tianxuanji.png",
+      "dir": "Classes",
+      "size": "1024x1536",
+      "label": "角色立绘-天璇玑(天机门·无·女·星轨窃机)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A mysterious young woman in dark-purple veiled robes with silver star embroidery, rotating a glowing star-chart disc with orrery rings between her hands, half-hidden knowing smile, stolen starlight threads coiling around her sleeves, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Classes/app_class_tianxuanji.png",
+      "final": "client/AetherwingGodot/art/Classes/app_class_tianxuanji.png"
+    },
+    {
+      "file": "app_morph_flamefox.png",
+      "dir": "Morphs",
+      "size": "1024x1536",
+      "label": "变身-焰尾灵狐",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A mystical fox spirit warrior form with nine ember-glowing tail wisps, cream and scarlet fur robes, fox-fire orbs floating around, elegant poised stance, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Morphs/app_morph_flamefox.png",
+      "final": "client/AetherwingGodot/art/Morphs/app_morph_flamefox.png"
+    },
+    {
+      "file": "app_morph_rockgolem.png",
+      "dir": "Morphs",
+      "size": "1024x1536",
+      "label": "变身-岩铠武者",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A stout rock-armor warrior form covered in rune-carved ochre stone plates with glowing amber joints, moss accents, heavy stone gauntlets, steadfast guardian pose, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Morphs/app_morph_rockgolem.png",
+      "final": "client/AetherwingGodot/art/Morphs/app_morph_rockgolem.png"
+    },
+    {
+      "file": "app_morph_galehawk.png",
+      "dir": "Morphs",
+      "size": "1024x1536",
+      "label": "变身-风隼游侠",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A swift hawk ranger form with teal wind-feather wings folded like a cloak, sharp golden hawk eyes, talon boots, light leather straps, wind current lines swirling, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Morphs/app_morph_galehawk.png",
+      "final": "client/AetherwingGodot/art/Morphs/app_morph_galehawk.png"
+    },
+    {
+      "file": "app_npc_elder.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-村长·苏望(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A kindly village elder with a long white beard and warm smile, brown hanfu with feather pendant, holding a gnarled wooden cane, welcoming gesture, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Npcs/app_npc_elder.png",
+      "final": "client/AetherwingGodot/art/Npcs/app_npc_elder.png"
+    },
+    {
+      "file": "app_npc_petkeeper.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-驯灵人·阿芽(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A cheerful young beast-tamer girl with leaf-green braids, spirit pouch on shoulder strap, a tiny bird spirit perched on her raised finger, bright friendly grin, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Npcs/app_npc_petkeeper.png",
+      "final": "client/AetherwingGodot/art/Npcs/app_npc_petkeeper.png"
+    },
+    {
+      "file": "app_npc_guard.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-卫兵·铁岩(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A sturdy gate guard in iron lamellar armor with a red tassel spear over his shoulder, square honest face, dependable steady expression, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Npcs/app_npc_guard.png",
+      "final": "client/AetherwingGodot/art/Npcs/app_npc_guard.png"
+    },
+    {
+      "file": "app_npc_ranger.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-游侠·风岚(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A keen-eyed ranger in a teal hooded travel cloak, shortbow across the back, wind-feather charm at collar, scanning-the-horizon look, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Npcs/app_npc_ranger.png",
+      "final": "client/AetherwingGodot/art/Npcs/app_npc_ranger.png"
+    },
+    {
+      "file": "app_npc_captain.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-卫队长·凌霜(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A stern female guard captain in silver-blue plate with frost-pattern engraving, hand resting on sabre hilt, sharp cool composed gaze, short frost-white ponytail, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Npcs/app_npc_captain.png",
+      "final": "client/AetherwingGodot/art/Npcs/app_npc_captain.png"
+    },
+    {
+      "file": "app_npc_merchant.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-行商·钱小满(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A jolly plump traveling merchant with a string of copper coins in hand, oversized backpack stuffed with goods and scrolls, squinting happy money-smile, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Npcs/app_npc_merchant.png",
+      "final": "client/AetherwingGodot/art/Npcs/app_npc_merchant.png"
+    },
+    {
+      "file": "app_npc_scholar.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-星羽学者·白珩(全身)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, transparent background. A refined young scholar in white-and-silver robes holding an open star-chart scroll, feather quill tucked behind ear, thoughtful gentle expression, faint starlight motes, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/_staging/Npcs/app_npc_scholar.png",
+      "final": "client/AetherwingGodot/art/Npcs/app_npc_scholar.png"
+    }
+  ]
+}

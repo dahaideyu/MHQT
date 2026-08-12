@@ -1,0 +1,936 @@
+[
+  {
+    "id": "q_starter_01", "name": "觉醒之日", "questType": "talk",
+    "description": "村长苏望让你去找驯灵人阿芽，领取属于你的第一只飞灵。",
+    "mapId": "map_starter", "giverNpcId": "npc_elder", "turnInNpcId": "npc_petkeeper",
+    "target": { "npcId": "npc_petkeeper" },
+    "reward": { "exp": 50, "gold": 20, "items": [] },
+    "prereqQuestId": null, "minLevel": 1,
+    "dialogue": {
+      "offer": ["你体内的星羽之力醒了。", "去找阿芽吧，她会替你挑一只合适的飞灵。"],
+      "complete": ["你就是苏望说的新契约者？", "来得正好，这只风羽雏鸟跟你有缘。"]
+    }
+  },
+  {
+    "id": "q_starter_02", "name": "初次缔约", "questType": "talk",
+    "description": "与阿芽对话，完成飞灵缔约仪式。",
+    "mapId": "map_starter", "giverNpcId": "npc_petkeeper", "turnInNpcId": "npc_petkeeper",
+    "target": { "npcId": "npc_petkeeper" },
+    "reward": { "exp": 80, "gold": 30, "items": [ { "id": "potion_hp_small", "n": 3 } ], "pets": ["pet_windchick"] },
+    "prereqQuestId": "q_starter_01", "minLevel": 1,
+    "dialogue": {
+      "offer": ["把手放在它的额头上，闭上眼。"],
+      "complete": ["缔约完成了！从今天起，它就是你的伙伴。", "带它去村外试试身手吧。"]
+    }
+  },
+  {
+    "id": "q_starter_03", "name": "村外的麻烦", "questType": "kill",
+    "description": "卫兵铁岩请你清理村东小径上的翼滑螟，击败 3 组。",
+    "mapId": "map_starter", "giverNpcId": "npc_guard", "turnInNpcId": "npc_guard",
+    "target": { "monsterId": "mob_slimewing", "count": 3 },
+    "reward": { "exp": 150, "gold": 60, "items": [ { "id": "potion_hp_small", "n": 2 }, { "id": "potion_mp_small", "n": 2 } ] },
+    "prereqQuestId": "q_starter_02", "minLevel": 2,
+    "dialogue": {
+      "offer": ["这些翼滑螟最近疯了一样往村里钻。", "替我清掉几只，别让它们靠近粮仓。"],
+      "complete": ["干得漂亮！这下村里能睡个安稳觉了。"]
+    }
+  },
+  {
+    "id": "q_starter_04", "name": "灵晶之谜", "questType": "collect",
+    "description": "阿芽需要 3 份灵晶尘研究飞灵的异常躁动。",
+    "mapId": "map_starter", "giverNpcId": "npc_petkeeper", "turnInNpcId": "npc_petkeeper",
+    "target": { "itemId": "mat_spirit_dust", "count": 3 },
+    "reward": { "exp": 200, "gold": 80, "items": [ { "id": "pet_food_basic", "n": 3 } ] },
+    "prereqQuestId": "q_starter_03", "minLevel": 3,
+    "dialogue": {
+      "offer": ["村外的灵晶尘最近泛着奇怪的暗色。", "帮我收集几份样本，从翼滑螟身上能找到。"],
+      "complete": ["果然……灵力被什么东西污染了。", "这件事得告诉村长。"]
+    }
+  },
+  {
+    "id": "q_pet_redmist_01", "name": "红雾清影", "questType": "talk",
+    "description": "阿芽说风语原野边上有只行为古怪的小树怪，喷的雾是红色的。",
+    "mapId": "map_starter", "giverNpcId": "npc_petkeeper", "turnInNpcId": "npc_petkeeper",
+    "target": { "npcId": "npc_petkeeper" },
+    "reward": { "exp": 50, "gold": 20, "items": [] },
+    "prereqQuestId": null, "minLevel": 1,
+    "dialogue": {
+      "offer": ["这几天总听人说，风语原野边上有只小树怪，脾气跟别的不太一样——别的树怪见人就喷绿雾，它见了人反倒往后缩。"],
+      "complete": ["你要是碰见，先看一眼，别急着动手。这孩子，我总觉着不太一样。"]
+    }
+  },
+  {
+    "id": "q_pet_redmist_02", "name": "不一样的雾", "questType": "kill",
+    "description": "去风语原野边上会一会那只喷红雾的小树怪。",
+    "mapId": "map_starter", "giverNpcId": "npc_petkeeper", "turnInNpcId": "npc_petkeeper",
+    "target": { "monsterId": "mob_xiaoshuguai", "count": 1 },
+    "reward": { "exp": 120, "gold": 50, "items": [ { "id": "pet_food_basic", "n": 2 } ] },
+    "prereqQuestId": "q_pet_redmist_01", "minLevel": 4,
+    "dialogue": {
+      "offer": ["风语原野边上找找看，小心点——先看它什么反应，别一上来就打。"],
+      "complete": ["喷的真是红雾……看来传言是真的。", "这孩子，怕是跟别的小树怪不一样，说不定是能收服的料子——你若有心，下次带上缚龙索再去会会它。"]
+    }
+  },
+  {
+    "id": "q_pet_redmist_03", "name": "认主", "questType": "talk",
+    "description": "阿芽想知道，你和那只小树怪，处得怎么样了。",
+    "mapId": "map_starter", "giverNpcId": "npc_petkeeper", "turnInNpcId": "npc_petkeeper",
+    "target": { "npcId": "npc_petkeeper" },
+    "reward": { "exp": 220, "gold": 90, "items": [ { "id": "pet_growth_fruit", "n": 2 }, { "id": "pet_food_basic", "n": 3 } ] },
+    "prereqQuestId": "q_pet_redmist_02", "minLevel": 4,
+    "dialogue": {
+      "offer": ["它认没认你，你自己心里有数。"],
+      "complete": ["红雾不伤人，还能解毒——这孩子命里带着股『不肯照着别人活』的劲儿，跟你，说不定还挺搭。", "好好待它。往后山高水长，有些路，是要它陪你一起走的。"]
+    }
+  },
+  {
+    "id": "q_merchant_shenmosuo_01", "name": "镇摊之宝", "questType": "talk",
+    "description": "行商钱小满压箱底藏着一件不外传的宝贝。",
+    "mapId": "map_maincity", "giverNpcId": "npc_merchant", "turnInNpcId": "npc_merchant",
+    "target": { "npcId": "npc_merchant" },
+    "reward": { "exp": 80, "gold": 30, "items": [] },
+    "prereqQuestId": null, "minLevel": 8,
+    "dialogue": {
+      "offer": ["回元露、凝灵露、变身卡，应有尽有——但压箱底那件，可不是随便什么人都能问的。"],
+      "complete": ["神魔索，缚灵至宝，无视战力与来历，一触即可缔约——这种东西，我这辈子也就见过一件，还是祖上传下来的。", "东西是好东西，可我不能白送。你先去帮我清一清摊子外头那些烦人的棘背幼兔，让我看看你的本事。"]
+    }
+  },
+  {
+    "id": "q_merchant_shenmosuo_02", "name": "以本事换", "questType": "kill",
+    "description": "帮钱小满清一清摊子外头的棘背幼兔，换他那件压箱底的宝贝。",
+    "mapId": "map_maincity", "giverNpcId": "npc_merchant", "turnInNpcId": "npc_merchant",
+    "target": { "monsterId": "mob_thornrabbit", "count": 5 },
+    "reward": { "exp": 150, "gold": 60, "items": [ { "id": "shenmosuo", "n": 1 } ] },
+    "prereqQuestId": "q_merchant_shenmosuo_01", "minLevel": 8,
+    "dialogue": {
+      "offer": ["棘背幼兔就在城外原野上，去去就回。"],
+      "complete": ["行，算你有点本事。", "神魔索，给你了——别乱用，这辈子怕是也就这一件。"]
+    }
+  },
+  {
+    "id": "q_starter_05", "name": "前往原野", "questType": "talk",
+    "description": "村长请你将灵晶样本带给风语原野的游侠风岚。",
+    "mapId": "map_starter", "giverNpcId": "npc_elder", "turnInNpcId": "npc_ranger",
+    "target": { "npcId": "npc_ranger" },
+    "reward": { "exp": 250, "gold": 100, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_starter_04", "minLevel": 4,
+    "dialogue": {
+      "offer": ["风岚常年在原野巡视，她见多识广。", "把样本带给她，路上小心。"],
+      "complete": ["这暗色……是蚀影的痕迹。", "看来原野的异变比我想的更严重。"]
+    }
+  },
+  {
+    "id": "q_wild_01", "name": "原野巡猎", "questType": "kill",
+    "description": "协助风岚控制棘背幼兔的数量，击败 5 组。",
+    "mapId": "map_wildfield", "giverNpcId": "npc_ranger", "turnInNpcId": "npc_ranger",
+    "target": { "monsterId": "mob_thornrabbit", "count": 5 },
+    "reward": { "exp": 400, "gold": 150, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_starter_05", "minLevel": 4,
+    "dialogue": {
+      "offer": ["棘兔受了蚀影惊扰，繁殖得失控了。", "再不控制，整片原野的草根都要被啃光。"],
+      "complete": ["效率不错。你的飞灵也成长了不少。"]
+    }
+  },
+  {
+    "id": "q_wild_02", "name": "蚀影现身", "questType": "kill",
+    "description": "击败原野深处的蚀影斥候 3 组，探明蚀影的动向。",
+    "mapId": "map_wildfield", "giverNpcId": "npc_ranger", "turnInNpcId": "npc_ranger",
+    "target": { "monsterId": "mob_shadow_scout", "count": 3 },
+    "reward": { "exp": 600, "gold": 220, "items": [ { "id": "morph_card_flamefox", "n": 1 } ] },
+    "prereqQuestId": "q_wild_01", "minLevel": 6,
+    "dialogue": {
+      "offer": ["看到东边那些影子了吗？那就是蚀影。", "它们在侦察什么。打散它们，带回线索。"],
+      "complete": ["斥候出现意味着大部队不远了。", "这张变身卡给你——借灵狐之形，你会更强。"]
+    }
+  },
+  {
+    "id": "q_wild_03", "name": "残片的去向", "questType": "collect",
+    "description": "收集 4 片蚀影残片，交给承天城的卫队长凌霜。",
+    "mapId": "map_wildfield", "giverNpcId": "npc_ranger", "turnInNpcId": "npc_captain",
+    "target": { "itemId": "mat_shadow_shard", "count": 4 },
+    "reward": { "exp": 800, "gold": 300, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_wild_02", "minLevel": 7,
+    "dialogue": {
+      "offer": ["残片是证据。承天城的人只认证据。", "收集够了就去找卫队长凌霜，她说话管用。"],
+      "complete": ["风岚让你来的？这些残片……", "情况比军部预估的严重，跟我来。"]
+    }
+  },
+  {
+    "id": "q_city_01", "name": "学者的推演", "questType": "talk",
+    "description": "凌霜请你向星羽学者白珩请教蚀影残片的来历。",
+    "mapId": "map_maincity", "giverNpcId": "npc_captain", "turnInNpcId": "npc_scholar",
+    "target": { "npcId": "npc_scholar" },
+    "reward": { "exp": 500, "gold": 200, "items": [ { "id": "potion_mp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_wild_03", "minLevel": 8,
+    "dialogue": {
+      "offer": ["军队能挡住蚀影，但弄不懂它。", "白珩是这座城里最懂灵力的人，去问他。"],
+      "complete": ["有意思……残片里的灵力结构是『倒置』的。", "如果我的推演没错，原野上还有一个源头。"]
+    }
+  },
+  {
+    "id": "q_city_02", "name": "戍卫之主", "questType": "kill",
+    "description": "按白珩的推演，击败盘踞原野深处的蚀影戍卫，摧毁侵蚀源头。",
+    "mapId": "map_maincity", "giverNpcId": "npc_scholar", "turnInNpcId": "npc_scholar",
+    "target": { "monsterId": "mob_shadow_warden", "count": 1 },
+    "reward": { "exp": 1500, "gold": 600, "items": [ { "id": "soulbead", "n": 1 }, { "id": "morph_card_galehawk", "n": 1 }, { "id": "pet_growth_fruit", "n": 2 } ] },
+    "prereqQuestId": "q_city_01", "minLevel": 9,
+    "dialogue": {
+      "offer": ["源头会以『戍卫』的形态自我保护。", "击碎它，原野的侵蚀就会暂时退去。注意——它不会独自出现。"],
+      "complete": ["侵蚀的浓度在下降，你做到了。", "但这只是开始……九州的星盘之上，还有更深的影子。"]
+    }
+  },
+
+  {
+    "id": "q_tianji_01", "name": "问天机", "questType": "talk",
+    "description": "白珩修书一封，让你带去承天城头顶的璇玑观星台，请教天机门主衍先生。",
+    "mapId": "map_maincity", "giverNpcId": "npc_scholar", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 600, "gold": 250, "items": [ { "id": "potion_mp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_city_02", "minLevel": 9,
+    "dialogue": {
+      "offer": ["戍卫倒下了，可我心里的疑问没有。", "承天城头顶悬着一座观星台，天机门主衍先生算得比谁都远——去问问他，星盘上那些『更深的影子』到底是什么。"],
+      "complete": ["承天城的孩子，居然舍得爬这么高来问我。", "星盘不会说谎——但它最近，多算出了一笔不该有的账。你杀的那只『戍卫』，不是根，是芽。"]
+    }
+  },
+  {
+    "id": "q_tianji_02", "name": "溯源", "questType": "kill",
+    "description": "衍先生要你去原野上会一会新长出来的蚀影掠夺者，带回新鲜的气息。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_shadow_raider", "count": 5 },
+    "reward": { "exp": 900, "gold": 320, "items": [ { "id": "potion_hp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_01", "minLevel": 10,
+    "dialogue": {
+      "offer": ["芽长在哪，根就埋在哪附近。", "去原野上，会一会新长出来的那些『蚀影掠夺者』，带一手新鲜的气息回来，我才算得准。"],
+      "complete": ["嗯……这股『倒置』的灵力，比残片记录的更浓了。", "光凭杀，算不出源头。去捡些残片回来，我要拆开看。"]
+    }
+  },
+  {
+    "id": "q_tianji_03", "name": "残片为证", "questType": "collect",
+    "description": "收集 3 片蚀影残片，交给衍先生拆解分析——要挑碎得最不成形的。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "itemId": "mat_shadow_shard", "count": 3 },
+    "reward": { "exp": 1000, "gold": 350, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_02", "minLevel": 10,
+    "dialogue": {
+      "offer": ["三片够了，多了我也懒得算。", "别挑最完整的，挑碎得最不成形的——越碎，泄露的东西越多。"],
+      "complete": ["……这纹路不对。", "蚀影不该有『纹路』，除非有人在背后，一笔一笔地刻它。原野深处，该还有一只戍卫，比你杀的那只，握得更紧。"]
+    }
+  },
+  {
+    "id": "q_tianji_04", "name": "戍影再临", "questType": "kill",
+    "description": "衍先生让你留一口气破开新戍卫的甲壳，看看它到底攥着什么。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_shadow_warden", "count": 1 },
+    "reward": { "exp": 1800, "gold": 700, "items": [ { "id": "mat_chaos_token", "n": 1 }, { "id": "soulbead", "n": 1 } ] },
+    "prereqQuestId": "q_tianji_03", "minLevel": 11,
+    "dialogue": {
+      "offer": ["这一只，别急着杀透——它若死得干脆，手里的东西会碎。", "留一口气，破开它的甲，看看它到底攥着什么。"],
+      "complete": ["『倒置的灵力』，『不该有的纹路』——现在，都对上了。", "拿来。这枚印记……很旧，旧到几乎没人记得它的名字。它叫『混沌』。有人，想借蚀影的手，把五行搅回混沌初开前的样子。"]
+    }
+  },
+  {
+    "id": "q_tianji_05", "name": "星盘之外", "questType": "talk",
+    "description": "衍先生想请你替他去五大主城，听一听关于混沌教派的风声。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 2000, "gold": 800, "items": [ { "id": "mat_niming_point", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_04", "minLevel": 11,
+    "dialogue": {
+      "offer": ["混沌教派……这四个字，我在观星台上，已经二十年没提过了。", "五大主城，风声各不相同。你若信得过我，就替我去听一听——但记住，我说的只是『开始』，不是『终点』。"],
+      "complete": ["星盘之上皆定数，星盘之外——才是你。", "去吧。命是他们写的书，但翻到下一页的人，是你。"]
+    }
+  },
+
+  {
+    "id": "q_tianji_06", "name": "灵田异兆", "questType": "talk",
+    "description": "衍先生让你先去青梧城，找城主梧老问问风声。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_qingwu_elder",
+    "target": { "npcId": "npc_qingwu_elder" },
+    "reward": { "exp": 900, "gold": 350, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_05", "minLevel": 12,
+    "dialogue": {
+      "offer": ["五大主城，风声各不相同——我说过。", "先从青梧城开始。梧老是个直性子，未必信这些虚无缥缈的传闻，但你去问问总没错。"],
+      "complete": ["混沌教派？呵，都多少年没人提这四个字了，也就你们观星台上的人还惦记着。", "青梧城太平得很——要说有什么怪事，去问问芷萝，她成天泡在灵田里，比我更清楚那边的鸡毛蒜皮。"]
+    }
+  },
+  {
+    "id": "q_tianji_07", "name": "芷萝的忧虑", "questType": "talk",
+    "description": "梧老让你去东边灵田找驯灵师芷萝。",
+    "mapId": "map_qingwu", "giverNpcId": "npc_qingwu_elder", "turnInNpcId": "npc_qingwu_keeper",
+    "target": { "npcId": "npc_qingwu_keeper" },
+    "reward": { "exp": 1000, "gold": 380, "items": [ { "id": "potion_mp_small", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_06", "minLevel": 12,
+    "dialogue": {
+      "offer": ["东边灵田，去了就知道。"],
+      "complete": ["这几天，东边灵田的飞灵们，开始不肯吃灵果脯了——不是挑食，是通体的抵触，眼神都不对。", "还有几株灵田，结出来的果子，颜色是反的——该甜的地方发苦，该红的地方发黑。我总觉得，是雾隐泽那边渗过来的什么东西。"]
+    }
+  },
+  {
+    "id": "q_tianji_08", "name": "灵田异兆·驱藤", "questType": "kill",
+    "description": "泽中藤妖的藤蔓探进了灵田边界，芷萝让你去清一清。",
+    "mapId": "map_qingwu", "giverNpcId": "npc_qingwu_keeper", "turnInNpcId": "npc_qingwu_keeper",
+    "target": { "monsterId": "mob_zetengyao", "count": 5 },
+    "reward": { "exp": 1400, "gold": 500, "items": [ { "id": "potion_hp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_07", "minLevel": 15,
+    "dialogue": {
+      "offer": ["泽中藤妖这两年是长得比往年凶，藤蔓都探到灵田边界来了。", "帮我清一清，顺便看看它们到底想干什么。"],
+      "complete": ["藤是砍断了，可断口……不太对。", "正常的藤妖伤口该是青绿色的汁液，这几只，渗出来的是发黑的。"]
+    }
+  },
+  {
+    "id": "q_tianji_09", "name": "雾中残页", "questType": "collect",
+    "description": "收集 2 片蚀影残片，交给芷萝——她怀疑灵田的异状跟雾隐泽有关。",
+    "mapId": "map_qingwu", "giverNpcId": "npc_qingwu_keeper", "turnInNpcId": "npc_qingwu_keeper",
+    "target": { "itemId": "mat_shadow_shard", "count": 2 },
+    "reward": { "exp": 1500, "gold": 550, "items": [ { "id": "potion_mp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_08", "minLevel": 15,
+    "dialogue": {
+      "offer": ["雾隐泽深处，我不敢让灵田的孩子们进去，你去帮我捡两片——就那种暗色的碎片，泽子里老人说那是『蚀的残影』留下的东西。"],
+      "complete": ["……我不懂什么天机星盘，可这上面的纹路，跟藤妖伤口渗出来的黑汁，是一个味道。", "这不是蚀影自己的东西，是有人在雾隐泽里，一直，在，搅。"]
+    }
+  },
+  {
+    "id": "q_tianji_10", "name": "风声", "questType": "talk",
+    "description": "芷萝让你把证据带回去给梧老看看。",
+    "mapId": "map_qingwu", "giverNpcId": "npc_qingwu_keeper", "turnInNpcId": "npc_qingwu_elder",
+    "target": { "npcId": "npc_qingwu_elder" },
+    "reward": { "exp": 2200, "gold": 850, "items": [ { "id": "mat_niming_point", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_09", "minLevel": 15,
+    "dialogue": {
+      "offer": ["这事我一个人说不清楚，你带着东西去回梧老——他嘴上不信，心里向来比谁都急。"],
+      "complete": ["……行吧，是我托大了。", "青梧城的太平，原来也是别人替我们扛着的。", "混沌教派……你要真查下去，往西边、往北边，风声只会更冷。替我们，也替青梧城，往下走。"]
+    }
+  },
+  {
+    "id": "q_tianji_11", "name": "淬火之惑", "questType": "talk",
+    "description": "梧老让你去白铁城找锻造大师欧冶残。",
+    "mapId": "map_qingwu", "giverNpcId": "npc_qingwu_elder", "turnInNpcId": "npc_baitie_smith",
+    "target": { "npcId": "npc_baitie_smith" },
+    "reward": { "exp": 1600, "gold": 600, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_10", "minLevel": 16,
+    "dialogue": {
+      "offer": ["承天城派人知会了白铁城，欧冶残那边，你自己去会一会。", "他这人，比我更犟——不过手艺是真的好。"],
+      "complete": ["呲——问混沌教派？我一个打铁的，只认炉子里的火色。", "不过……最近这炉子，是有点怪。"]
+    }
+  },
+  {
+    "id": "q_tianji_12", "name": "回火不对", "questType": "talk",
+    "description": "欧冶残说起铁料回火时的异样。",
+    "mapId": "map_baitie", "giverNpcId": "npc_baitie_smith", "turnInNpcId": "npc_baitie_smith",
+    "target": { "npcId": "npc_baitie_smith" },
+    "reward": { "exp": 1700, "gold": 620, "items": [ { "id": "potion_mp_small", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_11", "minLevel": 16,
+    "dialogue": {
+      "offer": ["淬出来的铁，回火该是均匀的橙红，这半月，总有几炉，芯子里泛着一丝黑，敲上去，声都是哑的。", "铁砂原那边，最近不太平，你去看看，是不是矿脉本身出了问题。"],
+      "complete": ["去吧，顺路会一会那边的铁砂虫，看它们最近是不是也不对劲。"]
+    }
+  },
+  {
+    "id": "q_tianji_13", "name": "驱虫探砂", "questType": "kill",
+    "description": "铁砂原的铁砂虫聚得反常密集，欧冶残让你去探个究竟。",
+    "mapId": "map_baitie", "giverNpcId": "npc_baitie_smith", "turnInNpcId": "npc_baitie_smith",
+    "target": { "monsterId": "mob_tieshachong", "count": 5 },
+    "reward": { "exp": 2000, "gold": 700, "items": [ { "id": "potion_hp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_12", "minLevel": 20,
+    "dialogue": {
+      "offer": ["铁砂原的铁砂虫，本来跟人马牛不相及，最近倒是聚得反常的密——去会一会，顺便看看砂子本身。"],
+      "complete": ["虫壳里，也是黑的。这可不是天生的。"]
+    }
+  },
+  {
+    "id": "q_tianji_14", "name": "账本上的空白", "questType": "talk",
+    "description": "欧冶残让你去问问铁行掌柜金算盘，矿石供货的账。",
+    "mapId": "map_baitie", "giverNpcId": "npc_baitie_smith", "turnInNpcId": "npc_baitie_merchant",
+    "target": { "npcId": "npc_baitie_merchant" },
+    "reward": { "exp": 2100, "gold": 750, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_13", "minLevel": 20,
+    "dialogue": {
+      "offer": ["去问问金算盘，矿石的账，他比我清楚。"],
+      "complete": ["自打半年前，铁砂原深处那家老供货商，突然就断了货，问都问不出个所以然，人也找不着了。", "我这算盘打了三十年，头一次，有一笔账，是彻底的空白。"]
+    }
+  },
+  {
+    "id": "q_tianji_15", "name": "白铁的答案", "questType": "talk",
+    "description": "金算盘让你把账本上的空白带回去给欧冶残看看。",
+    "mapId": "map_baitie", "giverNpcId": "npc_baitie_merchant", "turnInNpcId": "npc_baitie_smith",
+    "target": { "npcId": "npc_baitie_smith" },
+    "reward": { "exp": 2400, "gold": 900, "items": [ { "id": "mat_niming_point", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_14", "minLevel": 20,
+    "dialogue": {
+      "offer": ["这事，还是得让欧冶残知道——他比我更该管。"],
+      "complete": ["断了的供货商，泛黑的回火，聚堆的铁砂虫……都是同一双手在搅。", "老子这辈子，只服手艺，不服邪门歪道。", "混沌教派也好，别的什么也罢——它敢伸进白铁城的炉子，我就敢让它试试千锤百炼的滋味。去吧，替白铁城，也替这炉火，把根子挖出来。"]
+    }
+  },
+  {
+    "id": "q_tianji_16", "name": "水太深", "questType": "talk",
+    "description": "欧冶残让你去玄水城找玄水卫墨鳞。",
+    "mapId": "map_baitie", "giverNpcId": "npc_baitie_smith", "turnInNpcId": "npc_xuanshui_guard",
+    "target": { "npcId": "npc_xuanshui_guard" },
+    "reward": { "exp": 2500, "gold": 950, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_15", "minLevel": 21,
+    "dialogue": {
+      "offer": ["玄水城，去会会那边的墨鳞——那小子嘴严得很，但眼神藏不住事。"],
+      "complete": ["北海之下镇着东西，别问，问就是水太深。", "……你是从观星台来的？行吧，少啰嗦。"]
+    }
+  },
+  {
+    "id": "q_tianji_17", "name": "退潮的证物", "questType": "collect",
+    "description": "墨鳞让你去捡两片退潮时冲上岸的暗色碎片。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_xuanshui_guard", "turnInNpcId": "npc_xuanshui_guard",
+    "target": { "itemId": "mat_shadow_shard", "count": 2 },
+    "reward": { "exp": 2600, "gold": 980, "items": [ { "id": "potion_mp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_16", "minLevel": 21,
+    "dialogue": {
+      "offer": ["前几日退潮，潮线上冲上来些东西，本该是海货，捡回来的兵卒说，摸着是凉的，跟死物一样凉。", "你若不怕，去捡两片回来我看看。"],
+      "complete": ["……跟我压在城墙根下那批，一个味道。"]
+    }
+  },
+  {
+    "id": "q_tianji_18", "name": "北海之下", "questType": "talk",
+    "description": "墨鳞终于愿意多说一些北海之下的事。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_xuanshui_guard", "turnInNpcId": "npc_xuanshui_guard",
+    "target": { "npcId": "npc_xuanshui_guard" },
+    "reward": { "exp": 2700, "gold": 1000, "items": [ { "id": "potion_hp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_17", "minLevel": 21,
+    "dialogue": {
+      "offer": ["行，你既拿得出这个，我也没什么好瞒的——但这话，出我口，入你耳，别往外传。"],
+      "complete": ["玄水卫祖上传下一句话：北海压着的不是妖，是『不肯认命的东西』——具体是什么，传到我这辈，已经说不清了。", "这些年，压着它的阵，一年比一年松。"]
+    }
+  },
+  {
+    "id": "q_tianji_19", "name": "水太深，命更深", "questType": "talk",
+    "description": "墨鳞把心里压了多年的话，一并说给你听。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_xuanshui_guard", "turnInNpcId": "npc_xuanshui_guard",
+    "target": { "npcId": "npc_xuanshui_guard" },
+    "reward": { "exp": 3000, "gold": 1100, "items": [ { "id": "mat_niming_point", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_18", "minLevel": 21,
+    "dialogue": {
+      "offer": ["还有一句，憋了很久——不吐不快。"],
+      "complete": ["混沌教派……或许，他们要找的，就是北海底下那东西。", "五大主城，我这算是最后一处了吧？该回观星台了——衍先生那盘星，也该添上北海这一笔。"]
+    }
+  },
+  {
+    "id": "q_tianji_20", "name": "四方风声", "questType": "talk",
+    "description": "墨鳞让你回观星台，把四城的风声一并交给衍先生。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_xuanshui_guard", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 3200, "gold": 1200, "items": [ { "id": "potion_hp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_19", "minLevel": 22,
+    "dialogue": {
+      "offer": ["行了，该说的都说了。你这一趟，怕是比我们守了几百年的嘴还有用——去回观星台吧。"],
+      "complete": ["青梧的灵田、白铁的炉火、玄水的封印……", "倒置的灵力、发黑的回火、松动的镇——这些年，我一直以为是各地各自的病。原来，是同一双手，在同时数着五个脉。"]
+    }
+  },
+  {
+    "id": "q_tianji_21", "name": "推演", "questType": "kill",
+    "description": "衍先生要把四城的风声拼上星盘推演，推演引来的蚀影由你挡下。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_shadow_raider", "count": 5 },
+    "reward": { "exp": 3400, "gold": 1250, "items": [ { "id": "potion_hp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_20", "minLevel": 22,
+    "dialogue": {
+      "offer": ["我要把这些拼到星盘上，推演需要静——但推演本身会引蚀影的注意，你替我挡在外头。"],
+      "complete": ["推完了。"]
+    }
+  },
+  {
+    "id": "q_tianji_22", "name": "谁在数着我们的命", "questType": "talk",
+    "description": "衍先生把推演的结果，一字一句说给你听。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 3800, "gold": 1500, "items": [ { "id": "mat_niming_point", "n": 5 }, { "id": "soulbead", "n": 1 } ] },
+    "prereqQuestId": "q_tianji_21", "minLevel": 22,
+    "dialogue": {
+      "offer": ["坐下吧。这次，我说得慢一点，你也听得仔细一点。"],
+      "complete": ["混沌教派要的，从来不是哪一座城，是五行本身的平衡——数着每一处的脉，等它们一起乱。", "为首那个，星盘上认得出他的手法——早年也是五行门里的人，后来，被自己人赶了出去。", "北海之下的东西，星坠之渊底的混沌，怕是同一件事的两头。", "往北海去是送死，往星坠之渊去更是——但那两处，早晚要去一次。现在，先把根基扎稳。"]
+    }
+  },
+
+  {
+    "id": "q_adv_sumingqian_1", "name": "宿命签·青竹涧", "questType": "kill", "trigger": "adventure",
+    "description": "拾获一支宿命签，签文写着：『青竹涧，青竹蛇，五命偿一签。』完成后到玄水城逆命阁兑签。",
+    "mapId": "map_qingzhu", "giverNpcId": "", "turnInNpcId": "npc_nimingge",
+    "target": { "monsterId": "mob_qingzhushe", "count": 5 },
+    "reward": { "exp": 800, "gold": 200, "items": [ { "id": "mat_niming_point", "n": 2 } ] },
+    "prereqQuestId": null, "minLevel": 8,
+    "dialogue": {
+      "offer": ["签文在你掌心微微发烫。"],
+      "complete": ["签文兑现，命数归你。", "这就是逆命点——攒着，别乱花。"]
+    }
+  },
+  {
+    "id": "q_adv_sumingqian_2", "name": "宿命签·寒潭谷", "questType": "kill", "trigger": "adventure",
+    "description": "拾获一支宿命签，签文写着：『寒潭谷，霜狐踪，五影散签空。』完成后到玄水城逆命阁兑签。",
+    "mapId": "map_hantan", "giverNpcId": "", "turnInNpcId": "npc_nimingge",
+    "target": { "monsterId": "mob_hanshuanghu", "count": 5 },
+    "reward": { "exp": 2600, "gold": 600, "items": [ { "id": "mat_niming_point", "n": 3 } ] },
+    "prereqQuestId": null, "minLevel": 28,
+    "dialogue": {
+      "offer": ["签文在你掌心结出一层薄霜。"],
+      "complete": ["霜化签空，又一段命数改写。"]
+    }
+  },
+  {
+    "id": "q_adv_daoren", "name": "云游道人·赠药", "questType": "collect", "trigger": "adventure",
+    "description": "雾中偶遇云游道人，他咳嗽着讨两瓶中回元露。把药送到玄水城，换一份道缘。",
+    "mapId": "map_xuanshui", "giverNpcId": "", "turnInNpcId": "npc_daoren",
+    "target": { "itemId": "potion_hp_medium", "count": 2 },
+    "reward": { "exp": 600, "gold": 100, "items": [ { "id": "mat_niming_point", "n": 2 } ] },
+    "prereqQuestId": null, "minLevel": 5,
+    "dialogue": {
+      "offer": ["咳咳……小友，行个方便？"],
+      "complete": ["药到，缘也到了。", "道缘这东西，攒够了自有妙用。"]
+    }
+  },
+  {
+    "id": "q_adv_canjuan", "name": "残卷补天", "questType": "collect", "trigger": "adventure",
+    "description": "拾获《补天残卷》的一角。集齐三片残卷碎片，逆命阁主愿代为参悟。",
+    "mapId": "map_xuanshui", "giverNpcId": "", "turnInNpcId": "npc_nimingge",
+    "target": { "itemId": "mat_butian_fragment", "count": 3 },
+    "reward": { "exp": 5000, "gold": 1000, "items": [ { "id": "mat_awaken_seed", "n": 1 } ] },
+    "prereqQuestId": null, "minLevel": 15,
+    "dialogue": {
+      "offer": ["残页上的字会自己重排——这是天机的笔迹。"],
+      "complete": ["三片归一……看，它在你掌心生根了。", "这颗觉醒之种，留到你写下第五十笔命运时再用。"]
+    }
+  },
+
+  {
+    "id": "q_ex_soulbead", "name": "逆命阁·兑灵契珠", "questType": "collect",
+    "description": "用 3 枚逆命点向逆命阁兑换一颗灵契珠。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_nimingge", "turnInNpcId": "npc_nimingge",
+    "target": { "itemId": "mat_niming_point", "count": 3 },
+    "reward": { "exp": 100, "gold": 0, "items": [ { "id": "soulbead", "n": 1 } ] },
+    "prereqQuestId": null, "minLevel": 10,
+    "dialogue": {
+      "offer": ["三枚逆命点，换一次与飞灵缔约的机会。"],
+      "complete": ["珠子归你。愿它替你抓住命隙里的那只小家伙。"]
+    }
+  },
+  {
+    "id": "q_ex_fashion", "name": "逆命阁·兑月影绫", "questType": "collect",
+    "description": "用 6 枚逆命点向逆命阁兑换时装礼盒·月影绫。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_nimingge", "turnInNpcId": "npc_nimingge",
+    "target": { "itemId": "mat_niming_point", "count": 6 },
+    "reward": { "exp": 200, "gold": 0, "items": [ { "id": "fashion_chest_moonshadow", "n": 1 } ] },
+    "prereqQuestId": null, "minLevel": 10,
+    "dialogue": {
+      "offer": ["月影绫，玄水城织娘的绝品，只换不卖。"],
+      "complete": ["穿上它，月光都会绕着你走。"]
+    }
+  },
+  {
+    "id": "q_wx_01", "name": "命隙微光", "questType": "talk",
+    "description": "城南郊外遇到一个被怪物围住的黑铁装束少年，似乎需要帮忙。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_sanqian",
+    "target": { "npcId": "npc_sanqian" },
+    "reward": { "exp": 30, "gold": 10, "items": [] },
+    "prereqQuestId": null, "minLevel": 1,
+    "dialogue": {
+      "offer": ["哎哟——多谢多谢，不然今天真要栽在这几只团子手里。", "我叫三钱，头一次出镇历练，还没摸清门道。"],
+      "complete": ["刚满12岁，家里才准我出黑铁钥历练。", "命是自己写的——我爷爷说的，我信。"]
+    }
+  },
+  {
+    "id": "q_wx_02", "name": "出镇历练", "questType": "kill",
+    "description": "陪三钱完成他人生第一份历练任务，击败桃芽精 5 只。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_sanqian",
+    "target": { "monsterId": "mob_taoyajing", "count": 5 },
+    "reward": { "exp": 120, "gold": 40, "items": [ { "id": "potion_hp_small", "n": 2 } ] },
+    "prereqQuestId": "q_wx_01", "minLevel": 1,
+    "dialogue": {
+      "offer": ["冒险公会的任务牌上写着：收集桃芽精的花粉，证明本事。", "帮我一起动手？算你我头一次并肩历练。"],
+      "complete": ["赚到手的第一笔历练钱——虽然没几个铜板，可高兴。"]
+    }
+  },
+  {
+    "id": "q_wx_03", "name": "精灵摊位", "questType": "talk",
+    "description": "三钱提起城南来了个卖精灵的翠衣少女，让你也去见识见识。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_qingluo",
+    "target": { "npcId": "npc_qingluo" },
+    "reward": { "exp": 60, "gold": 20, "items": [] },
+    "prereqQuestId": "q_wx_02", "minLevel": 1,
+    "dialogue": {
+      "offer": ["那边摊位上的姑娘，据说连神魔索都认得。", "我可不敢跟她说话，你去探探口风？"],
+      "complete": ["神魔索全系精灵都能捕捉，命中百分之百，可惜太贵。", "崽崽，别咬人——它其实很乖的。"]
+    }
+  },
+  {
+    "id": "q_wx_04", "name": "门徒之墓·万物复苏", "questType": "collect",
+    "description": "三钱误入一座古墓，第一道石门刻着「万物复苏」。带一截带生嫩枝给他试试。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_sanqian",
+    "target": { "itemId": "mat_woodsprig", "count": 1 },
+    "reward": { "exp": 80, "gold": 30, "items": [] },
+    "prereqQuestId": "q_wx_03", "minLevel": 2,
+    "dialogue": {
+      "offer": ["石门上刻着四个字——万物复苏，底下还有个空碗。", "找截带着生机的嫩枝试试？灵尾竹鼠嘴里常叼着。"],
+      "complete": ["嫩枝入碗，红光一闪——门开了一半！"]
+    }
+  },
+  {
+    "id": "q_wx_05", "name": "门徒之墓·重剑无锋", "questType": "collect",
+    "description": "第二道石门刻着「重剑无锋」。带一块未开刃的钝铁给三钱。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_sanqian",
+    "target": { "itemId": "mat_dulliron", "count": 1 },
+    "reward": { "exp": 80, "gold": 30, "items": [] },
+    "prereqQuestId": "q_wx_04", "minLevel": 2,
+    "dialogue": {
+      "offer": ["第二道门——重剑无锋。", "滚玉团子的窝里，据说藏着几块没开刃的钝铁。"],
+      "complete": ["钝铁没入石缝，第二道门也开了。"]
+    }
+  },
+  {
+    "id": "q_wx_06", "name": "门徒之墓·生命之光", "questType": "collect",
+    "description": "第三道石门刻着「生命之光」。带一片流光羽给三钱。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_sanqian",
+    "target": { "itemId": "mat_feather", "count": 1 },
+    "reward": { "exp": 80, "gold": 30, "items": [] },
+    "prereqQuestId": "q_wx_05", "minLevel": 3,
+    "dialogue": {
+      "offer": ["第三道门——生命之光。", "你飞灵掉落的流光羽，说不定就是答案。"],
+      "complete": ["羽毛发出微光，第三道门轰然洞开！"]
+    }
+  },
+  {
+    "id": "q_wx_07", "name": "门徒之墓·生命之源", "questType": "collect",
+    "description": "最后一道石门刻着「生命之源」。带一瓶小回元露给三钱。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_sanqian",
+    "target": { "itemId": "potion_hp_small", "count": 1 },
+    "reward": { "exp": 80, "gold": 30, "items": [] },
+    "prereqQuestId": "q_wx_06", "minLevel": 3,
+    "dialogue": {
+      "offer": ["最后一道门——生命之源。", "你随身带的回元露，本就是凝聚的生机之水。"],
+      "complete": ["水光没入石缝，四道门尽数敞开！"]
+    }
+  },
+  {
+    "id": "q_wx_08", "name": "五行之门", "questType": "talk",
+    "description": "随三钱步入墓室最深处，见证石棺中那缕金光——五行之门的秘密就此揭开。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_sanqian",
+    "target": { "npcId": "npc_sanqian" },
+    "reward": { "exp": 300, "gold": 100, "items": [ { "id": "mat_niming_point", "n": 2 } ] },
+    "prereqQuestId": "q_wx_07", "minLevel": 3,
+    "dialogue": {
+      "offer": ["石棺里只有一只小瓶，金光从瓶口飘出来，越飘越大……"],
+      "complete": ["我这一身黑铁钥的功夫，说到底是我自己选的路。", "你呢？命星空白，没人替你写命——你的路，也该你自己选。", "多谢你陪我走完这一趟，后会有期。"]
+    }
+  },
+
+  {
+    "id": "q_wx_09", "name": "黑铁钥的家书", "questType": "talk",
+    "description": "三钱又出现在城南郊外，手里攥着一封家书——黑铁钥要他回去完成成年礼。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_sanqian",
+    "target": { "npcId": "npc_sanqian" },
+    "reward": { "exp": 50, "gold": 20, "items": [] },
+    "prereqQuestId": "q_wx_08", "minLevel": 4,
+    "dialogue": {
+      "offer": ["爷爷来信了——该回去过金之试炼了，满12岁那年欠下的成年礼。", "陪我走一趟黑铁钥？我这心里，说不慌是假的。"],
+      "complete": ["谢了。有你在，我心里踏实点。"]
+    }
+  },
+  {
+    "id": "q_wx_10", "name": "回礼·钝铁再寻", "questType": "collect",
+    "description": "三钱说家里长辈看重「眼力」，让你再寻两块钝铁一起带去。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_sanqian",
+    "target": { "itemId": "mat_dulliron", "count": 2 },
+    "reward": { "exp": 100, "gold": 40, "items": [] },
+    "prereqQuestId": "q_wx_09", "minLevel": 4,
+    "dialogue": {
+      "offer": ["空着手回门派不像话。滚玉团子窝里的钝铁，多寻两块。", "爷爷一看料子就知道你花没花心思——他这人，眼毒。"],
+      "complete": ["够了够了，沉甸甸的，爷爷肯定挑不出错。"]
+    }
+  },
+  {
+    "id": "q_wx_11", "name": "拜见二长老", "questType": "talk",
+    "description": "随三钱传送至黑铁钥·万锋窟，拜见主持门中事务的二长老金无竟。",
+    "mapId": "map_sect_metal", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_jinwujing",
+    "target": { "npcId": "npc_jinwujing" },
+    "reward": { "exp": 80, "gold": 30, "items": [] },
+    "prereqQuestId": "q_wx_10", "minLevel": 4,
+    "dialogue": {
+      "offer": ["万柄断剑倒插如林——这就是黑铁钥了。爷爷应该在窟里。", "他是我爷爷，也是二长老，别怕，去打个招呼。"],
+      "complete": ["嗯？三钱带回来的朋友。老夫金无竟，门中事务，大多是老夫在管。", "手里这钝铁……路上收的？眼力不错。"]
+    }
+  },
+  {
+    "id": "q_wx_12", "name": "护脉外围", "questType": "kill",
+    "description": "金无竟要考验你我的身手，先去落霞坡清理骚扰矿脉外围的霞纹陶俑 5 只。",
+    "mapId": "map_sect_metal", "giverNpcId": "npc_jinwujing", "turnInNpcId": "npc_jinwujing",
+    "target": { "monsterId": "mob_xiawentao", "count": 5 },
+    "reward": { "exp": 250, "gold": 90, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_wx_11", "minLevel": 5,
+    "dialogue": {
+      "offer": ["嘴上说说不算数，手底下见真章。", "落霞坡那边有些陶俑成精，总来矿脉边上捣乱，去会会它们。"],
+      "complete": ["身手过得去。三钱，你这朋友交对了。"]
+    }
+  },
+  {
+    "id": "q_wx_13", "name": "以锋断命", "questType": "talk",
+    "description": "金无竟认可了你我的身手，三钱的成年礼——金之试炼，就此完成。",
+    "mapId": "map_sect_metal", "giverNpcId": "npc_jinwujing", "turnInNpcId": "npc_jinwujing",
+    "target": { "npcId": "npc_jinwujing" },
+    "reward": { "exp": 400, "gold": 150, "items": [ { "id": "mat_niming_point", "n": 3 } ] },
+    "prereqQuestId": "q_wx_12", "minLevel": 5,
+    "dialogue": {
+      "offer": ["老祖宗留下一句话：命格断你的锋，你就把钝铁磨成利刃。", "三钱，这炉火你自己添——从今天起，你是黑铁钥认过的门徒了。"],
+      "complete": ["金之试炼，过了。", "木、水、火、土……这天下还有四条逆命之路，各有各的门道。", "有缘的话，我们四人一起，再走一遭。"]
+    }
+  },
+
+  {
+    "id": "q_wx_14", "name": "青萝的心事", "questType": "talk",
+    "description": "叶青萝在城南郊外等你——翠春林的灵田出了怪事，她想请你帮忙。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_qingluo", "turnInNpcId": "npc_qingluo",
+    "target": { "npcId": "npc_qingluo" },
+    "reward": { "exp": 60, "gold": 25, "items": [] },
+    "prereqQuestId": "q_wx_13", "minLevel": 6,
+    "dialogue": {
+      "offer": ["听说你陪三钱过了金之试炼？崽崽，我们也找着帮手了。", "翠春林春疆的藤蔓在成片枯萎——那是我从小长大的地方。"],
+      "complete": ["枯萎从灵田边缘往神树方向蔓延，长老们查不出缘由。", "陪我走一趟春疆吧，就当……我求你的。"]
+    }
+  },
+  {
+    "id": "q_wx_15", "name": "生机的样本", "questType": "collect",
+    "description": "带 3 截城南的带生嫩枝去春疆，请春满衣长老比对城南草木与灵田藤蔓的生机。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_qingluo", "turnInNpcId": "npc_sect_wood",
+    "target": { "itemId": "mat_woodsprig", "count": 3 },
+    "reward": { "exp": 150, "gold": 60, "items": [] },
+    "prereqQuestId": "q_wx_14", "minLevel": 6,
+    "dialogue": {
+      "offer": ["城南的草木还旺着，剪几截带生的嫩枝当样本。", "灵尾竹鼠嘴里叼的那种就行——要还渗着汁水的。"],
+      "complete": ["嗯……城南的枝子生机无损，坏的只是春疆的地脉。", "青萝丫头没看错人。接下来，要劳你跑一趟青竹涧了。"]
+    }
+  },
+  {
+    "id": "q_wx_16", "name": "涧中的躁动", "questType": "kill",
+    "description": "春满衣长老推断枯萎源头在青竹涧上游——受蚀气惊扰的青竹蛇成群出没，击败 5 只。",
+    "mapId": "map_sect_wood", "giverNpcId": "npc_sect_wood", "turnInNpcId": "npc_sect_wood",
+    "target": { "monsterId": "mob_qingzhushe", "count": 5 },
+    "reward": { "exp": 500, "gold": 180, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_wx_15", "minLevel": 10,
+    "dialogue": {
+      "offer": ["春疆的水引自青竹涧，地脉也连着那头。", "涧里的青竹蛇最近凶得反常——它们是被什么东西搅了窝。"],
+      "complete": ["蛇群安分了，你在涧里闻到那股蚀气了吧？", "果然……又是蚀。枯荣本是天道，蚀却专啃活物的生机。"]
+    }
+  },
+  {
+    "id": "q_wx_17", "name": "生息药引", "questType": "collect",
+    "description": "春满衣长老要炼一炉生息露救治灵田，需要 3 份灵晶尘做药引。",
+    "mapId": "map_sect_wood", "giverNpcId": "npc_sect_wood", "turnInNpcId": "npc_sect_wood",
+    "target": { "itemId": "mat_spirit_dust", "count": 3 },
+    "reward": { "exp": 300, "gold": 100, "items": [] },
+    "prereqQuestId": "q_wx_16", "minLevel": 10,
+    "dialogue": {
+      "offer": ["灵晶尘凝的是天地灵气，正好做生息露的药引。", "城南的灵尾竹鼠、桃芽精身上都寻得到。"],
+      "complete": ["好料。炉火起——今夜这炉生息露，续的是整片灵田的命。"]
+    }
+  },
+  {
+    "id": "q_wx_18", "name": "以生续命", "questType": "talk",
+    "description": "生息露炼成了。春满衣长老却说，这药要由叶青萝亲手施在灵田里才最有效——去把这个消息带给她。",
+    "mapId": "map_sect_wood", "giverNpcId": "npc_sect_wood", "turnInNpcId": "npc_qingluo",
+    "target": { "npcId": "npc_qingluo" },
+    "reward": { "exp": 550, "gold": 200, "items": [ { "id": "mat_niming_point", "n": 3 } ] },
+    "prereqQuestId": "q_wx_17", "minLevel": 10,
+    "dialogue": {
+      "offer": ["药成了。但施药的人，得是青萝丫头。", "她自己心里清楚为什么——去吧，替老身带句话：根还在，怕什么枯。"],
+      "complete": ["「根还在，怕什么枯」……长老连这个都告诉你了呀。", "我小时候是在神树底下被捡到的，身上落着一片不会枯的叶子。", "灵田的药我会亲手去施。木之试炼——算我们一起过的。谢谢你。"]
+    }
+  },
+
+  {
+    "id": "q_wx_19", "name": "沧溟来客", "questType": "talk",
+    "description": "三钱捎来口信：浩瀚海阁主沧一苇听闻了金木两桩试炼，想在沧溟岛见见你。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_sect_water",
+    "target": { "npcId": "npc_sect_water" },
+    "reward": { "exp": 100, "gold": 40, "items": [] },
+    "prereqQuestId": "q_wx_18", "minLevel": 11,
+    "dialogue": {
+      "offer": ["浩瀚海的人找上门了——指名要见你。", "沧一苇阁主，据说是把命运的洪流都能引开的人物。去吧，别让人家等。"],
+      "complete": ["来了？金断锋，木续命——两桩试炼，老夫在岛上都听说了。", "不过水这一关，和前两关都不一样：水不问你多强，只问你肯不肯变通。"]
+    }
+  },
+  {
+    "id": "q_wx_20", "name": "浊流之源", "questType": "kill",
+    "description": "青竹涧下游入海的水脉浑了。溪石蟹被浊流赶得成群搬家，去打散拥堵的蟹群、探明水情。",
+    "mapId": "map_sect_water", "giverNpcId": "npc_sect_water", "turnInNpcId": "npc_sect_water",
+    "target": { "monsterId": "mob_xishixie", "count": 5 },
+    "reward": { "exp": 550, "gold": 200, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_wx_19", "minLevel": 12,
+    "dialogue": {
+      "offer": ["沧溟岛的海心阵这几日测到：青竹涧入海的水，浑了。", "溪石蟹恋清水，成群搬家就是水情有变的信号。去涧里看看。"],
+      "complete": ["蟹群散了，水情也摸清了——浊的不是泥沙，是蚀气。", "蚀入了水，就顺着水走。堵不如引，引不如化。"]
+    }
+  },
+  {
+    "id": "q_wx_21", "name": "凝灵为引", "questType": "collect",
+    "description": "沧一苇要以凝灵露为引测算水中蚀气的浓度，带 2 瓶小凝灵露给他。",
+    "mapId": "map_sect_water", "giverNpcId": "npc_sect_water", "turnInNpcId": "npc_sect_water",
+    "target": { "itemId": "potion_mp_small", "count": 2 },
+    "reward": { "exp": 300, "gold": 100, "items": [] },
+    "prereqQuestId": "q_wx_20", "minLevel": 12,
+    "dialogue": {
+      "offer": ["凝灵露本就是水灵力所凝，遇蚀则浊，是现成的试剂。", "行商那里买得到，怪物身上也寻得着——路子不止一条，这也是水的道理。"],
+      "complete": ["露色变了三分——浓度不算高，但源头还在涧上游。", "老夫推演，蚀气入水这些时日，怕是已经凝出了一颗珠子。"]
+    }
+  },
+  {
+    "id": "q_wx_22", "name": "深涧寻珠", "questType": "collect",
+    "description": "蚀气入水，被水脉自净之力层层裹成了水之灵珠。去青竹涧上游，从溪石蟹群里寻回一颗。",
+    "mapId": "map_sect_water", "giverNpcId": "npc_sect_water", "turnInNpcId": "npc_sect_water",
+    "target": { "itemId": "mat_waterpearl", "count": 1 },
+    "reward": { "exp": 400, "gold": 150, "items": [] },
+    "prereqQuestId": "q_wx_21", "minLevel": 13,
+    "dialogue": {
+      "offer": ["水脉有自净之力，会把浊物层层裹住，凝成珠。", "溪石蟹喜欢把亮闪闪的东西搬回窝——珠子多半在蟹群手里。"],
+      "complete": ["就是它。你看：浊在里头，清在外头。", "水不与浊物硬碰，裹住它，再慢慢化它——这就是以柔化命。"]
+    }
+  },
+  {
+    "id": "q_wx_23", "name": "以柔化命", "questType": "talk",
+    "description": "水之灵珠入了海心阵，水脉复清。听沧一苇阁主为水之试炼作结。",
+    "mapId": "map_sect_water", "giverNpcId": "npc_sect_water", "turnInNpcId": "npc_sect_water",
+    "target": { "npcId": "npc_sect_water" },
+    "reward": { "exp": 600, "gold": 220, "items": [ { "id": "mat_niming_point", "n": 3 } ] },
+    "prereqQuestId": "q_wx_22", "minLevel": 13,
+    "dialogue": {
+      "offer": ["珠子入阵，浊气化尽——青竹涧的水，清了。"],
+      "complete": ["水之试炼，成了。你没跟浊流硬拼一场，这最难得。", "金木水已过其三。剩下火与土——焚炼命格的深焚渊，坚抗天压的巨岩堡。", "替老夫带句话给那两位：这位小友，洪流冲不动。"]
+    }
+  },
+
+  {
+    "id": "q_wx_24", "name": "烈日相邀", "questType": "talk",
+    "description": "叶青萝转达三钱的口信——焱明城的试炼官关横已经等着你，要先过他这关才能踏进深焚渊。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_qingluo", "turnInNpcId": "npc_yanming_master",
+    "target": { "npcId": "npc_yanming_master" },
+    "reward": { "exp": 120, "gold": 45, "items": [] },
+    "prereqQuestId": "q_wx_23", "minLevel": 14,
+    "dialogue": {
+      "offer": ["崽崽让我给你捎句话——三钱说浩瀚海那边的信儿，早传到焱明城了。", "试炼官关横认死理，谁想进深焚渊，先过他这一关，谁来说情都没用。"],
+      "complete": ["浩瀚海捎话来了？呵，水都服了，火这关可不好蒙混。", "先说清楚——我这关只认拳头和眼力，不认交情。"]
+    }
+  },
+  {
+    "id": "q_wx_25", "name": "烈日一关·搏火", "questType": "kill",
+    "description": "关横说要看看你的胆气——去落霞坡，与赤羽火雉过招，击败 5 只。",
+    "mapId": "map_yanming", "giverNpcId": "npc_yanming_master", "turnInNpcId": "npc_yanming_master",
+    "target": { "monsterId": "mob_chiyuzhi", "count": 5 },
+    "reward": { "exp": 600, "gold": 220, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_wx_24", "minLevel": 14,
+    "dialogue": {
+      "offer": ["落霞坡那些赤羽火雉，性子比火还烈，专挑不怕烫的挑衅。", "打不过就别进渊了——渊底的火只会更凶。"],
+      "complete": ["没被烧退堂鼓，算你有点胆气。"]
+    }
+  },
+  {
+    "id": "q_wx_26", "name": "烈日一关·辨火", "questType": "collect",
+    "description": "关横又说：胆气有了，眼力还得练——从落霞坡的赤羽火雉身上，认出真正沾了渊火的流光羽，带 3 片来。",
+    "mapId": "map_yanming", "giverNpcId": "npc_yanming_master", "turnInNpcId": "npc_yanming_master",
+    "target": { "itemId": "mat_feather", "count": 3 },
+    "reward": { "exp": 350, "gold": 120, "items": [] },
+    "prereqQuestId": "q_wx_25", "minLevel": 15,
+    "dialogue": {
+      "offer": ["满地的羽毛，沾没沾渊火，摸一眼就知道——你得学会看。", "挑三片带火气的回来，滥竽充数我一眼能看穿。"],
+      "complete": ["嗯，眼力也过了。", "走，我送你进渊——渊主的脾气，比我还直。"]
+    }
+  },
+  {
+    "id": "q_wx_27", "name": "拜入深焚渊", "questType": "talk",
+    "description": "关横亲自带你穿过赤瞳火窟，引见深焚渊主·炉不熄。",
+    "mapId": "map_yanming", "giverNpcId": "npc_yanming_master", "turnInNpcId": "npc_sect_fire",
+    "target": { "npcId": "npc_sect_fire" },
+    "reward": { "exp": 150, "gold": 35, "items": [] },
+    "prereqQuestId": "q_wx_26", "minLevel": 15,
+    "dialogue": {
+      "offer": ["关某说了算的，就这一关。往后的话，渊主自己跟你说。", "进去吧，炉火认人，也认心。"],
+      "complete": ["关横都放你过来了？他这关不好过。", "坐——命格烧不掉，那是火候不够，今天让你见识见识什么叫火候。"]
+    }
+  },
+  {
+    "id": "q_wx_28", "name": "以焚炼命", "questType": "talk",
+    "description": "炉不熄以渊底之火淬炼你的命格，火之试炼就此完成。",
+    "mapId": "map_sect_fire", "giverNpcId": "npc_sect_fire", "turnInNpcId": "npc_sect_fire",
+    "target": { "npcId": "npc_sect_fire" },
+    "reward": { "exp": 650, "gold": 240, "items": [ { "id": "mat_niming_point", "n": 3 } ] },
+    "prereqQuestId": "q_wx_27", "minLevel": 16,
+    "dialogue": {
+      "offer": ["金断锋，木续命，水化命——都是借外力。", "火不一样，火只烧你自己认不认——命格烧不烬的那部分，就是你。"],
+      "complete": ["三千年不熄的渊火，今天替你烧掉了一个「怕」字。", "火之试炼，成了。四缺其一——就剩巨岩堡磐千仞那关，坚抗天压的土。", "去吧，替老夫也带句话：这位小友，火烧不退。"]
+    }
+  },
+
+  {
+    "id": "q_wx_29", "name": "尘埃落定", "questType": "talk",
+    "description": "三钱带回消息——巨岩堡主磐千仞听闻四关已过，请你直接去磐城一叙，五行之路只剩最后一步。",
+    "mapId": "map_chengnan", "giverNpcId": "npc_sanqian", "turnInNpcId": "npc_sect_earth",
+    "target": { "npcId": "npc_sect_earth" },
+    "reward": { "exp": 150, "gold": 50, "items": [] },
+    "prereqQuestId": "q_wx_28", "minLevel": 17,
+    "dialogue": {
+      "offer": ["金木水火，你都蹚过去了——磐城那位，说要亲眼见见你。", "磐千仞脾气比岩石还硬，不过听爷爷说，他认人不看门派，只看扛没扛得住事。"],
+      "complete": ["四路都走完了？呵，天底下没几个逆命者能咬牙走到这。", "不过老夫这关，向来只认一个字——扛。"]
+    }
+  },
+  {
+    "id": "q_wx_30", "name": "磐城之考·搏坚", "questType": "kill",
+    "description": "磐千仞说「扛得住才算数」——去铁砂原会一会岩铠蜥，别只顾着躲，扛住它们的重击再还手，击败 5 只。",
+    "mapId": "map_sect_earth", "giverNpcId": "npc_sect_earth", "turnInNpcId": "npc_sect_earth",
+    "target": { "monsterId": "mob_yankaixi", "count": 5 },
+    "reward": { "exp": 700, "gold": 260, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_wx_29", "minLevel": 17,
+    "dialogue": {
+      "offer": ["铁砂原的岩铠蜥皮糙肉厚，一身甲壳专克怕疼的。", "别急着躲，扛住了再打——这是磐城教徒弟的第一课。"],
+      "complete": ["嗯，没被砸退。看来你骨头够硬。"]
+    }
+  },
+  {
+    "id": "q_wx_31", "name": "磐城之考·固本", "questType": "collect",
+    "description": "磐千仞又说：光扛得住不够，还得学会补——带 3 瓶中回元露，算是给堡墙「上药」的心意。",
+    "mapId": "map_sect_earth", "giverNpcId": "npc_sect_earth", "turnInNpcId": "npc_sect_earth",
+    "target": { "itemId": "potion_hp_medium", "count": 3 },
+    "reward": { "exp": 400, "gold": 150, "items": [] },
+    "prereqQuestId": "q_wx_30", "minLevel": 18,
+    "dialogue": {
+      "offer": ["城墙也会伤，扛久了照样要养。", "凑三瓶中回元露来，堡里的老规矩——新徒弟得先学会照顾这座城，才配它照顾你。"],
+      "complete": ["药入墙缝，这份心意，城墙记得。"]
+    }
+  },
+  {
+    "id": "q_wx_32", "name": "磐千仞的心事", "questType": "talk",
+    "description": "磐千仞难得开口，说起巨岩堡当年那场塌方——「以坚抗命」四字，是拿命换来的道理。",
+    "mapId": "map_sect_earth", "giverNpcId": "npc_sect_earth", "turnInNpcId": "npc_sect_earth",
+    "target": { "npcId": "npc_sect_earth" },
+    "reward": { "exp": 250, "gold": 80, "items": [] },
+    "prereqQuestId": "q_wx_31", "minLevel": 18,
+    "dialogue": {
+      "offer": ["老夫这堡，两百年前塌过一次，压死了大半个门派。", "活下来的人立了规矩——命格再怎么判你扛不住，你就偏扛给它看。"],
+      "complete": ["从那以后，巨岩堡的人，没一个认怂字。", "你今天扛住的，也是这道理的一部分了。"]
+    }
+  },
+  {
+    "id": "q_wx_33", "name": "以坚抗命", "questType": "talk",
+    "description": "磐千仞为土之试炼作结——金木水火土，五行之路，就此走完。",
+    "mapId": "map_sect_earth", "giverNpcId": "npc_sect_earth", "turnInNpcId": "npc_sect_earth",
+    "target": { "npcId": "npc_sect_earth" },
+    "reward": { "exp": 800, "gold": 300, "items": [ { "id": "mat_niming_point", "n": 5 } ] },
+    "prereqQuestId": "q_wx_32", "minLevel": 19,
+    "dialogue": {
+      "offer": ["金断锋，木续命，水化命，火炼命——四路你都趟过了。", "土最简单，也最难：不借巧劲，就靠硬扛。你扛住了，土之试炼，成了。"],
+      "complete": ["五行门……不，该说五条逆命路，你一个人走完了。", "三钱那小子在信里说，命是自己写的——他爷爷这话，老夫现在信了大半。", "这天下的命格，原来真挡不住一个不肯认命的人。去吧，你的路还长，但这一段，你走得漂亮。"]
+    }
+  },
+
+  {
+    "id": "q_ex_morph", "name": "逆命阁·兑变身卡", "questType": "collect",
+    "description": "用 8 枚逆命点向逆命阁兑换变身卡·风隼游侠。",
+    "mapId": "map_xuanshui", "giverNpcId": "npc_nimingge", "turnInNpcId": "npc_nimingge",
+    "target": { "itemId": "mat_niming_point", "count": 8 },
+    "reward": { "exp": 200, "gold": 0, "items": [ { "id": "morph_card_galehawk", "n": 1 } ] },
+    "prereqQuestId": null, "minLevel": 10,
+    "dialogue": {
+      "offer": ["借风隼之形，也是一种小小的逆命。"],
+      "complete": ["卡片归你——飞的时候记得看路。"]
+    }
+  }
+]

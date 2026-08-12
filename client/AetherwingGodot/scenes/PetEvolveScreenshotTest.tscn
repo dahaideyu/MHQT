@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://baetherpetevolveshot01"]
+
+[ext_resource type="Script" path="res://scripts/Tests/PetEvolveScreenshotTest.cs" id="1_petevolveshot"]
+
+[node name="PetEvolveScreenshotTest" type="Node3D"]
+script = ExtResource("1_petevolveshot")

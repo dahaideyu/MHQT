@@ -1,0 +1,35 @@
+[
+  {
+    "id": "morph_flamefox", "name": "焰尾灵狐",
+    "description": "化身灵狐，攻速大增但身形变得轻盈易伤。",
+    "appearanceId": "app_morph_flamefox",
+    "statModifiers": { "attackPct": 0.30, "speedPct": 0.20, "defensePct": -0.10, "hpPct": 0 },
+    "skillMode": "add",
+    "grantedSkills": ["morph_fox_flame"],
+    "battleDuration": 5,
+    "worldDurationSec": 1800,
+    "source": "item"
+  },
+  {
+    "id": "morph_rockgolem", "name": "岩铠武者",
+    "description": "披上岩石之铠，坚不可摧但步伐沉重。",
+    "appearanceId": "app_morph_rockgolem",
+    "statModifiers": { "attackPct": 0.15, "speedPct": -0.20, "defensePct": 0.50, "hpPct": 0.20 },
+    "skillMode": "add",
+    "grantedSkills": ["morph_golem_smash"],
+    "battleDuration": 5,
+    "worldDurationSec": 1800,
+    "source": "item"
+  },
+  {
+    "id": "morph_galehawk", "name": "风隼游侠",
+    "description": "化作风隼，是速度与精准的化身。",
+    "appearanceId": "app_morph_galehawk",
+    "statModifiers": { "attackPct": 0.10, "speedPct": 0.45, "defensePct": 0, "hpPct": -0.10 },
+    "skillMode": "add",
+    "grantedSkills": ["morph_hawk_dive"],
+    "battleDuration": 4,
+    "worldDurationSec": 1800,
+    "source": "item"
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "version": 2,
+  "batch": "monsterfix",
+  "note": "怪物定点重出：12张风格跑偏(写实/暗黑厚涂)的怪物改plush-toy化描述+纯灰实底，其余11张保留。",
+  "assets": [
+    {
+      "file": "app_mob_thornrabbit.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-棘背幼兔(土·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tiny toy-like rabbit plushie with soft round thorny bumps on its back like blunt cactus buds, big floppy ears, chubby round body, harmless sleepy smile",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_thornrabbit.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_thornrabbit.png"
+    },
+    {
+      "file": "app_mob_glowmoth.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-萤翅蛾·野生(木·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round fuzzy moth plushie with two big glowing dot patterns on soft rounded wings, tiny stub antennae, chubby body, gentle sleepy face, no sharp edges",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_glowmoth.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_glowmoth.png"
+    },
+    {
+      "file": "app_mob_windsprite.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-风灵絮(无·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round fluffy cloud-puff creature made of soft cotton-candy-like white wisps, two tiny stub arms, big sparkling eyes peeking out, no wind-streak effects, toy-like plush shape",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_windsprite.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_windsprite.png"
+    },
+    {
+      "file": "app_mob_rockpup.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-岩壳幼兽·野生(土·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tiny chubby puppy plushie covered in smooth round ochre pebble patches on its back, stubby short legs, big round friendly eyes, tiny blunt teeth in an open happy grin, no fangs, no claws",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_rockpup.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_rockpup.png"
+    },
+    {
+      "file": "app_mob_mosswolf.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-苔牙狼(木·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tiny round chubby wolf-pup plushie covered in soft moss-green fluff patches, stubby legs, big round sparkling eyes, tiny closed-mouth smile, no fangs, no snarl",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_mosswolf.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_mosswolf.png"
+    },
+    {
+      "file": "app_mob_cloudserpent.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-云纹小蛇·野生(水·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A short plump toy-like baby dragon-snake with a round coiled body like a soft noodle plushie, tiny stub whiskers, big round sparkling eyes, closed cheerful smile, pastel cloud-blue scales, no fangs, no fierce expression",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_cloudserpent.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_cloudserpent.png"
+    },
+    {
+      "file": "app_mob_shadowscout.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-蚀影斥候(无·萌中带威)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round floating spirit blob made of soft matte-purple fluffy mist, tiny stub arms, two simple glowing dot eyes, closed cute mouth, plush toy silhouette, no sharp claws, no jagged edges",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_shadowscout.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_shadowscout.png"
+    },
+    {
+      "file": "app_mob_shadowraider.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-蚀影掠夺者(无·萌中带威)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round floating spirit blob made of soft matte-purple fluffy mist with a tiny cape, tiny stub arms holding a blunt toy dagger, two simple glowing dot eyes, plush toy silhouette, no sharp claws, no jagged edges",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_shadowraider.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_shadowraider.png"
+    },
+    {
+      "file": "app_mob_shadowwarden.png",
+      "dir": "Monsters",
+      "size": "1024x1280",
+      "label": "怪物-蚀影戍卫(无·BOSS威武头目)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, chibi boss monster, stylized toy-like proportions (NOT realistic, NOT dark fantasy), extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A chubby round toy-like guardian golem wrapped in soft matte-purple plush armor plates, stubby short arms and legs, one big glowing star-shaped eye on its round head, holding a small blunt toy axe half its size, stylized proportions, plush-doll silhouette",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_shadowwarden.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_shadowwarden.png"
+    },
+    {
+      "file": "app_sum_rockgolem.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "召唤物-岩偶(土·召唤)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small chubby round rock-block golem made of stacked smooth pebble shapes with simple glowing green rune dots, stubby short arms and legs, one big round friendly eye, toy-like silhouette",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_sum_rockgolem.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_sum_rockgolem.png"
+    },
+    {
+      "file": "app_mob_shixiying.png",
+      "dir": "Monsters",
+      "size": "1024x1280",
+      "label": "新怪-蚀·迷雾残影(无·奇遇怪·威武头目)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, chibi boss monster, stylized toy-like proportions (NOT realistic, NOT dark fantasy), extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round floating ghost-plushie made of soft matte-purple fluffy wisps shaped like a friendly bedsheet ghost, tiny stub arms, one big glowing star-shaped eye, closed cute mouth, plush toy silhouette, no jagged edges, no fangs",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_shixiying.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_shixiying.png"
+    },
+    {
+      "file": "app_mob_mingxingcanhun.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "新怪-命星残魂(无·奇遇怪·必掉逆命点)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round floating star-spirit plushie made of soft pastel-lavender fluffy wisps, tiny stub arms, big sparkling round eyes, closed cheerful smile, tiny star sparkles around it, plush toy silhouette, no jagged edges",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, gore, realistic fur texture, realistic scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, video game key art, semi-realistic rendering, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_mingxingcanhun.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_mingxingcanhun.png"
+    }
+  ]
+}

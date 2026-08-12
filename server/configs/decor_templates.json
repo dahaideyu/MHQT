@@ -1,0 +1,212 @@
+[
+  {
+    "biome": "forest",
+    "scatter": [
+      {
+        "models": ["tys_dashu_01", "shu_jiaowai_D01", "shu_jiaowai_D02", "shu_jiaowai_D03", "tyz_liushu"],
+        "count": 10, "sizeMin": 9, "sizeMax": 13,
+        "xMin": -24, "xMax": 24, "zMin": -20, "zMax": 20
+      },
+      {
+        "models": ["taohuashu_jiaowai_D01"],
+        "count": 3, "sizeMin": 7, "sizeMax": 9,
+        "xMin": -22, "xMax": 22, "zMin": -18, "zMax": 18
+      },
+      {
+        "models": ["shanshi_zhongxing01", "shanshi_zhongxing02"],
+        "count": 5, "sizeMin": 2, "sizeMax": 5,
+        "xMin": -22, "xMax": 22, "zMin": -18, "zMax": 18
+      },
+      {
+        "models": ["guanmu_daguanshu", "guanmu_cao_01"],
+        "count": 6, "sizeMin": 1.2, "sizeMax": 1.9,
+        "xMin": -20, "xMax": 20, "zMin": -16, "zMax": 16
+      },
+      {
+        "models": ["huacao11", "huacao12", "xiangrikui_Forest_X01", "zisexiaohua_jiaowai_X01"],
+        "count": 8, "sizeMin": 0.8, "sizeMax": 1.6,
+        "xMin": -20, "xMax": 20, "zMin": -16, "zMax": 16
+      },
+      {
+        "models": ["shibei_Forest_D01", "mudeng_Forest_Z01"],
+        "count": 2, "sizeMin": 2.0, "sizeMax": 2.5,
+        "xMin": -14, "xMax": 14, "zMin": -12, "zMax": 12
+      }
+    ]
+  },
+  {
+    "biome": "village",
+    "scatter": [
+      {
+        "models": ["tys_dashu_01", "taohuashu_jiaowai_D01", "tyz_liushu"],
+        "count": 8, "sizeMin": 8, "sizeMax": 12,
+        "xMin": -24, "xMax": 24, "zMin": -18, "zMax": 18
+      },
+      {
+        "models": ["putongminju", "taoyuanjiaowai_maocaowu_01"],
+        "count": 4, "sizeMin": 5, "sizeMax": 6.5,
+        "xMin": -18, "xMax": 18, "zMin": -14, "zMax": 14
+      },
+      {
+        "models": ["huacao11", "huacao12", "guanmu_daguanshu"],
+        "count": 8, "sizeMin": 0.8, "sizeMax": 1.8,
+        "xMin": -20, "xMax": 20, "zMin": -16, "zMax": 16
+      }
+    ]
+  },
+  {
+    "biome": "city",
+    "scatter": [
+      {
+        "models": ["zhucheng/tongyouminju_zhucheng_01", "zhucheng/tongyouminju_zhucheng_02", "zhucheng/tongyouminju_zhucheng_03"],
+        "count": 6, "sizeMin": 6, "sizeMax": 8,
+        "xMin": -22, "xMax": 22, "zMin": -16, "zMax": 18
+      },
+      {
+        "models": ["zhucheng/rongshu_zhucheng_01", "zhucheng/dashu_zhucheng_01_01"],
+        "count": 4, "sizeMin": 8, "sizeMax": 10,
+        "xMin": -24, "xMax": 24, "zMin": -18, "zMax": 20
+      },
+      {
+        "models": ["zhucheng/denglong_zhucheng_01", "zhucheng/qizi_zhucheng_01", "zhucheng/qizi_zhucheng_02"],
+        "count": 6, "sizeMin": 2.4, "sizeMax": 4.5,
+        "xMin": -16, "xMax": 16, "zMin": -14, "zMax": 14
+      },
+      {
+        "models": ["zhucheng/denglong_zhucheng_01"],
+        "mode": "mirror", "count": 2, "sizeMin": 2.4, "sizeMax": 3,
+        "mirrorX": 5, "mirrorZ": -9, "mirrorSpacing": 4
+      },
+      {
+        "models": ["zhucheng/qizi_zhucheng_01", "zhucheng/qizi_zhucheng_02"],
+        "mode": "mirror", "count": 1, "sizeMin": 3, "sizeMax": 3.5,
+        "mirrorX": 8, "mirrorZ": -13
+      },
+      {
+        "models": ["zhucheng/huatan_zhucheng_01", "zhucheng/yuanxinghuatan_zhucheng_01", "zhucheng/cao_zhucheng_01"],
+        "count": 6, "sizeMin": 1.2, "sizeMax": 3,
+        "xMin": -18, "xMax": 18, "zMin": -14, "zMax": 14
+      },
+      {
+        "models": ["zhucheng/zahuotansan_zhucheng_01", "zhucheng/gonggaopai_zhucheng_01", "zhucheng/xianglu_zhucheng_01"],
+        "count": 3, "sizeMin": 2.5, "sizeMax": 3.5,
+        "xMin": -14, "xMax": 14, "zMin": -10, "zMax": 12
+      },
+      {
+        "models": ["zhucheng/shuichi_zhucheng_01"],
+        "mode": "hero", "count": 1, "sizeMin": 4.5, "sizeMax": 5.5,
+        "heroX": 9, "heroZ": 9
+      },
+      {
+        "models": ["zhucheng/yueliangmen_zhucheng_01"],
+        "mode": "hero", "count": 1, "sizeMin": 6, "sizeMax": 6,
+        "heroX": 7, "heroZ": 1
+      },
+      {
+        "models": ["zhucheng/shiqiao_zhucheng_01"],
+        "mode": "hero", "count": 1, "sizeMin": 6.5, "sizeMax": 6.5,
+        "heroX": 9, "heroZ": 14
+      },
+      {
+        "models": ["zhucheng/guangchangdiaoxiang_zhucheng_01"],
+        "count": 1, "sizeMin": 4.5, "sizeMax": 5.5,
+        "xMin": -6, "xMax": 6, "zMin": -4, "zMax": 6
+      },
+      {
+        "models": ["zhucheng/zhuangshizhuzi_zhucheng_01"],
+        "count": 2, "sizeMin": 4.5, "sizeMax": 5.5,
+        "xMin": -16, "xMax": 16, "zMin": -18, "zMax": -12
+      },
+      {
+        "models": ["zhucheng/wuqitan_zhucheng_01", "zhucheng/zahuopu_zhucheng_01"],
+        "count": 2, "sizeMin": 6, "sizeMax": 7,
+        "xMin": -18, "xMax": 18, "zMin": -14, "zMax": 10
+      }
+    ]
+  },
+  {
+    "biome": "snow",
+    "scatter": [
+      {
+        "models": ["snow/tree_snow_033", "snow/tree_snow_035"],
+        "count": 9, "sizeMin": 8, "sizeMax": 12,
+        "xMin": -24, "xMax": 24, "zMin": -20, "zMax": 20
+      },
+      {
+        "models": ["snow/shitou_snow_02", "snow/shitou_snow_03", "snow/shitou_snow_04", "snow/shitou_snow_05", "snow/shitou_snow_06", "snow/shitou_snow_07"],
+        "count": 7, "sizeMin": 2, "sizeMax": 5,
+        "xMin": -22, "xMax": 22, "zMin": -18, "zMax": 18
+      },
+      {
+        "models": ["snow/bingshikuai_snow_01", "snow/bingshikuai_snow_04"],
+        "count": 4, "sizeMin": 2.5, "sizeMax": 4.5,
+        "xMin": -22, "xMax": 22, "zMin": -18, "zMax": 18
+      },
+      {
+        "models": ["snow/mogu_snow_02", "snow/mogu_snow_03", "snow/mogu_snow_05", "snow/mogu_snow_06"],
+        "count": 6, "sizeMin": 1.0, "sizeMax": 2.0,
+        "xMin": -20, "xMax": 20, "zMin": -16, "zMax": 16
+      },
+      {
+        "models": ["snow/deng_snow_01", "snow/huopen_snow_01", "snow/yiji_snow_01", "snow/yiji_snow_02"],
+        "count": 4, "sizeMin": 2.2, "sizeMax": 4,
+        "xMin": -16, "xMax": 16, "zMin": -12, "zMax": 12
+      }
+    ]
+  },
+  {
+    "biome": "cave",
+    "scatter": [
+      {
+        "models": ["dongxue/shizhu_dongxue_01", "dongxue/shizhu_dongxue_02"],
+        "count": 6, "sizeMin": 6, "sizeMax": 10,
+        "xMin": -24, "xMax": 24, "zMin": -20, "zMax": 20
+      },
+      {
+        "models": ["dongxue/shitou_dongxue_z01", "dongxue/shitou_dongxue_z03", "dongxue/shitou_dongxue_z04", "dongxue/shitou_dongxue_z06", "dongxue/shitou_dongxue_z08", "dongxue/shitou_dongxue_z09"],
+        "count": 8, "sizeMin": 2, "sizeMax": 5,
+        "xMin": -22, "xMax": 22, "zMin": -18, "zMax": 18
+      },
+      {
+        "models": ["dongxue/shuijing_dongxue_02", "dongxue/shuijing_dongxue_03"],
+        "count": 5, "sizeMin": 2, "sizeMax": 3.5,
+        "xMin": -20, "xMax": 20, "zMin": -16, "zMax": 16
+      },
+      {
+        "models": ["dongxue/mogu_dongxue_01", "dongxue/mogu_dongxue_02", "dongxue/mogu_dongxue_03", "dongxue/mogu_dongxue_04", "dongxue/zhiwu_dongxue_01", "dongxue/zhiwu_dongxue_02", "dongxue/zhiwu_dongxue_03"],
+        "count": 8, "sizeMin": 1.0, "sizeMax": 2.2,
+        "xMin": -20, "xMax": 20, "zMin": -16, "zMax": 16
+      },
+      {
+        "models": ["dongxue/shideng_dongxue_01", "dongxue/jitai_dongxue_01", "dongxue/shilonggu_dongxue_01", "dongxue/shu_dongxue_01", "dongxue/shu_dongxue_02"],
+        "count": 4, "sizeMin": 3, "sizeMax": 7,
+        "xMin": -18, "xMax": 18, "zMin": -14, "zMax": 14
+      }
+    ]
+  },
+  {
+    "biome": "desert",
+    "scatter": [
+      {
+        "models": ["desert/shanshi_desert_01", "desert/shanshi_desert_10", "desert/shanshi_desert_11"],
+        "count": 9, "sizeMin": 3, "sizeMax": 8,
+        "xMin": -24, "xMax": 24, "zMin": -20, "zMax": 20
+      },
+      {
+        "models": ["desert/shanshi_desert_041"],
+        "count": 5, "sizeMin": 2, "sizeMax": 4,
+        "xMin": -22, "xMax": 22, "zMin": -18, "zMax": 18
+      },
+      {
+        "models": ["desert/huacao_desert_02", "desert/huacao_desert_03", "desert/huacao_desert_04", "desert/huacao_desert_06", "desert/huacao_desert_07", "desert/huacao_desert_08", "desert/huacao_desert_09", "desert/huacao_desert_10"],
+        "count": 10, "sizeMin": 0.9, "sizeMax": 2.0,
+        "xMin": -20, "xMax": 20, "zMin": -16, "zMax": 16
+      },
+      {
+        "models": ["desert/maowu_desert_01", "desert/fengche_desert_01", "desert/yuanpan_desert_01", "desert/tuiche_desert_01"],
+        "count": 4, "sizeMin": 3, "sizeMax": 6,
+        "xMin": -18, "xMax": 18, "zMin": -14, "zMax": 14
+      }
+    ]
+  }
+]

@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "batch": "environment_q_zhucheng",
+  "assets": [
+    {
+      "model": "zhucheng/cao_zhucheng_01",
+      "file": "zhucheng_cao_zhucheng_01.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-zhucheng/cao_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A neat trimmed patch of city garden grass.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_cao_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_cao_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/chengmen_zhucheng_01",
+      "file": "zhucheng_chengmen_zhucheng_01.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/chengmen_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A grand city gate with twin towers and a big archway.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_chengmen_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_chengmen_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/dashu_zhucheng_01_01",
+      "file": "zhucheng_dashu_zhucheng_01_01.png",
+      "category": "tree",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/dashu_zhucheng_01_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A large shade tree standing in a city square.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_dashu_zhucheng_01_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_dashu_zhucheng_01_01.png"
+    },
+    {
+      "model": "zhucheng/denglong_zhucheng_01",
+      "file": "zhucheng_denglong_zhucheng_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-zhucheng/denglong_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). An ornate red city lantern on a decorated post.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_denglong_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_denglong_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/gonggaopai_zhucheng_01",
+      "file": "zhucheng_gonggaopai_zhucheng_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-zhucheng/gonggaopai_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A wooden public notice board.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_gonggaopai_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_gonggaopai_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/guangchangdiaoxiang_zhucheng_01",
+      "file": "zhucheng_guangchangdiaoxiang_zhucheng_01.png",
+      "category": "prop",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/guangchangdiaoxiang_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A heroic stone statue standing on a pedestal in a plaza.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_guangchangdiaoxiang_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_guangchangdiaoxiang_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/huatan_zhucheng_01",
+      "file": "zhucheng_huatan_zhucheng_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-zhucheng/huatan_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A round decorative flower bed with blooming flowers.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_huatan_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_huatan_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/menpai_zhudian",
+      "file": "zhucheng_menpai_zhudian.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-zhucheng/menpai_zhudian",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A wooden signboard hanging above a grand hall entrance.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_menpai_zhudian.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_menpai_zhudian.png"
+    },
+    {
+      "model": "zhucheng/mzhudian_zhucheng",
+      "file": "zhucheng_mzhudian_zhucheng.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/mzhudian_zhucheng",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A grand palace main hall with ornate multi-tiered roofs.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_mzhudian_zhucheng.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_mzhudian_zhucheng.png"
+    },
+    {
+      "model": "zhucheng/qizi_zhucheng_01",
+      "file": "zhucheng_qizi_zhucheng_01.png",
+      "category": "prop",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/qizi_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tall standing banner flag with chinese motifs.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_qizi_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_qizi_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/qizi_zhucheng_02",
+      "file": "zhucheng_qizi_zhucheng_02.png",
+      "category": "prop",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/qizi_zhucheng_02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A colorful triangular pennant flag on a pole.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_qizi_zhucheng_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_qizi_zhucheng_02.png"
+    },
+    {
+      "model": "zhucheng/rongshu_zhucheng_01",
+      "file": "zhucheng_rongshu_zhucheng_01.png",
+      "category": "tree",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/rongshu_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A big banyan tree with hanging aerial roots.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_rongshu_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_rongshu_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/shuichi_zhucheng_01",
+      "file": "zhucheng_shuichi_zhucheng_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-zhucheng/shuichi_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small ornamental garden pond with lily pads.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_shuichi_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_shuichi_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/tongyouminju_zhucheng_01",
+      "file": "zhucheng_tongyouminju_zhucheng_01.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/tongyouminju_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A city townhouse with a shopfront, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_tongyouminju_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_tongyouminju_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/tongyouminju_zhucheng_02",
+      "file": "zhucheng_tongyouminju_zhucheng_02.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/tongyouminju_zhucheng_02",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A city townhouse with a shopfront, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_tongyouminju_zhucheng_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_tongyouminju_zhucheng_02.png"
+    },
+    {
+      "model": "zhucheng/tongyouminju_zhucheng_03",
+      "file": "zhucheng_tongyouminju_zhucheng_03.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/tongyouminju_zhucheng_03",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A city townhouse with a shopfront, style three.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_tongyouminju_zhucheng_03.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_tongyouminju_zhucheng_03.png"
+    },
+    {
+      "model": "zhucheng/wuqitan_zhucheng_01",
+      "file": "zhucheng_wuqitan_zhucheng_01.png",
+      "category": "building",
+      "size": "1024x1024",
+      "label": "场景装饰-zhucheng/wuqitan_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A weapon vendor stall displaying swords and spears.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_wuqitan_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_wuqitan_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/xianglu_zhucheng_01",
+      "file": "zhucheng_xianglu_zhucheng_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-zhucheng/xianglu_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A large ornate bronze incense burner with rising smoke.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_xianglu_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_xianglu_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/yuanxinghuatan_zhucheng_01",
+      "file": "zhucheng_yuanxinghuatan_zhucheng_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-zhucheng/yuanxinghuatan_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A round stone flower planter.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_yuanxinghuatan_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_yuanxinghuatan_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/zahuopu_zhucheng_01",
+      "file": "zhucheng_zahuopu_zhucheng_01.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/zahuopu_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A general goods shop with a cloth awning and wares on display.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_zahuopu_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_zahuopu_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/zahuotansan_zhucheng_01",
+      "file": "zhucheng_zahuotansan_zhucheng_01.png",
+      "category": "building",
+      "size": "1024x1024",
+      "label": "场景装饰-zhucheng/zahuotansan_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A street vendor stall piled with assorted goods.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_zahuotansan_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_zahuotansan_zhucheng_01.png"
+    },
+    {
+      "model": "zhucheng/zhuangshizhuzi_zhucheng_01",
+      "file": "zhucheng_zhuangshizhuzi_zhucheng_01.png",
+      "category": "prop",
+      "size": "1024x1536",
+      "label": "场景装饰-zhucheng/zhuangshizhuzi_zhucheng_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A decorative carved stone pillar.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zhucheng_zhuangshizhuzi_zhucheng_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zhucheng_zhuangshizhuzi_zhucheng_01.png"
+    }
+  ]
+}

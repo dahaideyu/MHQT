@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "batch": "fashion2",
+  "note": "时装 chibi2 简约化批次：3张，纯灰实底直出，避免假棋盘格。",
+  "assets": [
+    {
+      "file": "app_fashion_starweave.png",
+      "dir": "Fashions",
+      "size": "1024x1536",
+      "label": "时装立绘-星纹羽衣(chibi2简约版,纯灰底)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A simple silver-white dress with a few small star patterns on the chest, plain long sleeves, a small star hairpin, standing calmly, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Fashions/app_fashion_starweave.png",
+      "final": "client/AetherwingGodot/art/Fashions/app_fashion_starweave.png"
+    },
+    {
+      "file": "app_fashion_flameplume.png",
+      "dir": "Fashions",
+      "size": "1024x1536",
+      "label": "时装立绘-焰羽华裳(chibi2简约版,纯灰底)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A simple scarlet-and-gold dress with one bold flame-shaped pattern on the chest, plain sleeves, a small flame hair ornament, standing calmly, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Fashions/app_fashion_flameplume.png",
+      "final": "client/AetherwingGodot/art/Fashions/app_fashion_flameplume.png"
+    },
+    {
+      "file": "app_fashion_moonshadow.png",
+      "dir": "Fashions",
+      "size": "1024x1536",
+      "label": "时装立绘-月影绫(chibi2简约版,纯灰底)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A simple midnight-blue dress with one crescent-moon pattern on the chest, plain sleeves, a small crescent hairpin, standing calmly, simplified costume, very few accessories",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "staging": "client/AetherwingGodot/art/_staging/Fashions/app_fashion_moonshadow.png",
+      "final": "client/AetherwingGodot/art/Fashions/app_fashion_moonshadow.png"
+    }
+  ]
+}

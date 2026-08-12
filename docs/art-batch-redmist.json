@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "batch": "redmist",
+  "note": "新宠物支线《红雾清影》：野生小树怪 + 飞宠红雾树灵。主体是绿色苔藓树精，纯灰底会撞色，改用品红#ff00ff键色。",
+  "assets": [
+    {
+      "file": "app_mob_xiaoshuguai.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-小树怪(木·萌系)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute round little monster, two-head-tall, harmless soft look, extremely simplified plush-toy design, centered composition, on a perfectly flat solid #ff00ff magenta chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #ff00ff anywhere in the subject. A small round tree-stump creature with tiny twig arms and a leafy green sprout on top, timid wide eyes, a soft wisp of red mist gently curling from its mouth instead of the usual green",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, realistic fur texture, realistic bark texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design, horror game monster, semi-realistic rendering, checkerboard pattern, magenta or pink anywhere on the subject",
+      "staging": "client/AetherwingGodot/art/_staging/Monsters/app_mob_xiaoshuguai.png",
+      "final": "client/AetherwingGodot/art/Monsters/app_mob_xiaoshuguai.png"
+    },
+    {
+      "file": "app_pet_redmist.png",
+      "dir": "Pets",
+      "size": "512x512",
+      "label": "飞宠-红雾树灵",
+      "prompt": "chibi cartoon game art, 2.5-head proportions, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute creature, centered composition, on a perfectly flat solid #ff00ff magenta chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #ff00ff anywhere in the subject. A tiny round tree-spirit with a mossy green body and small twig-like limbs, big round nervous eyes, a soft wisp of red mist curling from its mouth, sitting shyly with a hopeful expression",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, checkerboard pattern, magenta or pink anywhere on the subject",
+      "staging": "client/AetherwingGodot/art/_staging/Pets/app_pet_redmist.png",
+      "final": "client/AetherwingGodot/art/Pets/app_pet_redmist.png"
+    }
+  ]
+}

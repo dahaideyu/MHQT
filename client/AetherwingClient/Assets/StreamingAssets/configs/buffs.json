@@ -1,0 +1,14 @@
+[
+  { "id": "buff_atk_up_20",       "name": "战吼",     "stat": "attack",  "modType": "percent", "value": 0.20,  "durationTurns": 3, "tickDamagePower": 0,   "blocksAction": false, "maxStacks": 1, "isDebuff": false, "vfx": "vfx_buff_red" },
+  { "id": "buff_atk_up_30",       "name": "灵能共鸣", "stat": "attack",  "modType": "percent", "value": 0.30,  "durationTurns": 3, "tickDamagePower": 0,   "blocksAction": false, "maxStacks": 1, "isDebuff": false, "vfx": "vfx_buff_red" },
+  { "id": "buff_def_up_40",       "name": "庇护",     "stat": "defense", "modType": "percent", "value": 0.40,  "durationTurns": 2, "tickDamagePower": 0,   "blocksAction": false, "maxStacks": 1, "isDebuff": false, "vfx": "vfx_buff_blue" },
+  { "id": "buff_def_up_30",       "name": "硬化",     "stat": "defense", "modType": "percent", "value": 0.30,  "durationTurns": 2, "tickDamagePower": 0,   "blocksAction": false, "maxStacks": 1, "isDebuff": false, "vfx": "vfx_buff_blue" },
+  { "id": "buff_crit_up_25",      "name": "奥术涌动", "stat": "critRate","modType": "flat",    "value": 0.25,  "durationTurns": 3, "tickDamagePower": 0,   "blocksAction": false, "maxStacks": 1, "isDebuff": false, "vfx": "vfx_buff_purple" },
+  { "id": "buff_speed_up_40",     "name": "疾影步",   "stat": "speed",   "modType": "percent", "value": 0.40,  "durationTurns": 2, "tickDamagePower": 0,   "blocksAction": false, "maxStacks": 1, "isDebuff": false, "vfx": "vfx_buff_green" },
+  { "id": "buff_speed_up_25",     "name": "御风",     "stat": "speed",   "modType": "percent", "value": 0.25,  "durationTurns": 2, "tickDamagePower": 0,   "blocksAction": false, "maxStacks": 1, "isDebuff": false, "vfx": "vfx_buff_green" },
+  { "id": "debuff_def_down_30",   "name": "破甲",     "stat": "defense", "modType": "percent", "value": -0.30, "durationTurns": 2, "tickDamagePower": 0,   "blocksAction": false, "maxStacks": 1, "isDebuff": true,  "vfx": "vfx_debuff_crack" },
+  { "id": "debuff_speed_down_25", "name": "霜缓",     "stat": "speed",   "modType": "percent", "value": -0.25, "durationTurns": 2, "tickDamagePower": 0,   "blocksAction": false, "maxStacks": 1, "isDebuff": true,  "vfx": "vfx_debuff_frost" },
+  { "id": "debuff_speed_down_20", "name": "鳞粉",     "stat": "speed",   "modType": "percent", "value": -0.20, "durationTurns": 2, "tickDamagePower": 0,   "blocksAction": false, "maxStacks": 1, "isDebuff": true,  "vfx": "vfx_debuff_dust" },
+  { "id": "debuff_poison",        "name": "淬毒",     "stat": "none",    "modType": "flat",    "value": 0,     "durationTurns": 3, "tickDamagePower": 0.5, "blocksAction": false, "maxStacks": 3, "isDebuff": true,  "vfx": "vfx_debuff_poison" },
+  { "id": "debuff_stun",          "name": "缠绕",     "stat": "none",    "modType": "flat",    "value": 0,     "durationTurns": 1, "tickDamagePower": 0,   "blocksAction": true,  "maxStacks": 1, "isDebuff": true,  "vfx": "vfx_debuff_bind" }
+]

@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "batch": "shenmosuo",
+  "note": "神魔索道具图标：金紫双色缚灵绳索，绿键色(#00ff00)不撞主体配色。",
+  "assets": [
+    {
+      "file": "icon_shenmosuo.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-神魔索",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered composition, on a perfectly flat solid #00ff00 green chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #00ff00 anywhere in the subject. An ornate coiled binding cord alternating radiant gold and deep violet-black segments, tiny glowing rune knots along its length, one end shaped like a serene angelic clasp and the other like a small curved demon-horn clasp",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects, green anywhere on the subject, checkerboard pattern, cast shadow, reflection",
+      "staging": "client/AetherwingGodot/art/_staging/Items/icon_shenmosuo.png",
+      "final": "client/AetherwingGodot/art/Items/icon_shenmosuo.png"
+    }
+  ]
+}

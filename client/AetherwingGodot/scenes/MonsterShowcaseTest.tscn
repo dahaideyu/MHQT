@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://baethermonstershow1"]
+
+[ext_resource type="Script" path="res://scripts/Tests/MonsterShowcaseTest.cs" id="1_monstershow"]
+
+[node name="MonsterShowcaseTest" type="Node3D"]
+script = ExtResource("1_monstershow")

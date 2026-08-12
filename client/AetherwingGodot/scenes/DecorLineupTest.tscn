@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://baetherdecorlineup1"]
+
+[ext_resource type="Script" path="res://scripts/Tests/DecorLineupTest.cs" id="1_decorlineup"]
+
+[node name="DecorLineupTest" type="Node3D"]
+script = ExtResource("1_decorlineup")

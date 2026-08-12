@@ -1,0 +1,52 @@
+[
+  {
+    "id": "warrior",
+    "name": "战士",
+    "description": "身披重铠的近战物理输出，越战越勇。",
+    "baseHp": 240, "baseMp": 60, "baseAttack": 30, "baseDefense": 22, "baseSpeed": 12,
+    "critRate": 0.08, "critDamage": 1.5,
+    "hpPerLevel": 24, "mpPerLevel": 5, "atkPerLevel": 3.2, "defPerLevel": 2.4, "spdPerLevel": 1.0,
+    "skills": ["war_cleave", "war_whirlwind", "war_warcry", "war_armorbreak"],
+    "appearanceId": "app_class_warrior"
+  },
+  {
+    "id": "mage",
+    "name": "法师",
+    "description": "操纵星火与寒霜的法术群攻专家。",
+    "baseHp": 160, "baseMp": 140, "baseAttack": 34, "baseDefense": 12, "baseSpeed": 14,
+    "critRate": 0.06, "critDamage": 1.6,
+    "hpPerLevel": 16, "mpPerLevel": 12, "atkPerLevel": 3.6, "defPerLevel": 1.4, "spdPerLevel": 1.2,
+    "skills": ["mage_sparkbolt", "mage_meteor", "mage_frostnova", "mage_arcsurge"],
+    "appearanceId": "app_class_mage"
+  },
+  {
+    "id": "priest",
+    "name": "牧师",
+    "description": "守护队友的圣光使者，治疗与庇护并重。",
+    "baseHp": 190, "baseMp": 120, "baseAttack": 22, "baseDefense": 16, "baseSpeed": 13,
+    "critRate": 0.05, "critDamage": 1.5,
+    "hpPerLevel": 19, "mpPerLevel": 10, "atkPerLevel": 2.2, "defPerLevel": 1.8, "spdPerLevel": 1.1,
+    "skills": ["priest_holylight", "priest_groupprayer", "priest_sanctuary", "priest_smite"],
+    "appearanceId": "app_class_priest"
+  },
+  {
+    "id": "assassin",
+    "name": "刺客",
+    "description": "出手如影的高速暴击杀手。",
+    "baseHp": 180, "baseMp": 80, "baseAttack": 32, "baseDefense": 14, "baseSpeed": 20,
+    "critRate": 0.15, "critDamage": 1.8,
+    "hpPerLevel": 18, "mpPerLevel": 7, "atkPerLevel": 3.4, "defPerLevel": 1.5, "spdPerLevel": 1.8,
+    "skills": ["sin_shadowstrike", "sin_triplestab", "sin_venom", "sin_swiftstep"],
+    "appearanceId": "app_class_assassin"
+  },
+  {
+    "id": "summoner",
+    "name": "御灵师",
+    "description": "与灵共鸣的召唤大师，宠物的最佳搭档。",
+    "baseHp": 185, "baseMp": 130, "baseAttack": 24, "baseDefense": 15, "baseSpeed": 15,
+    "critRate": 0.06, "critDamage": 1.5,
+    "hpPerLevel": 18, "mpPerLevel": 11, "atkPerLevel": 2.5, "defPerLevel": 1.7, "spdPerLevel": 1.3,
+    "skills": ["smn_spiritclaw", "smn_rockgolem", "smn_resonance", "smn_lifebreath"],
+    "appearanceId": "app_class_summoner"
+  }
+]

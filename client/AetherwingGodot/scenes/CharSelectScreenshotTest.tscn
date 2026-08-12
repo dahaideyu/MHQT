@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://baethercharselshot1"]
+
+[ext_resource type="Script" path="res://scripts/Tests/CharSelectScreenshotTest.cs" id="1_charselshot"]
+
+[node name="CharSelectScreenshotTest" type="Node"]
+script = ExtResource("1_charselshot")

@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "batch": "environment_q_dongxue",
+  "assets": [
+    {
+      "model": "dongxue/jitai_dongxue_01",
+      "file": "dongxue_jitai_dongxue_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/jitai_dongxue_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A flat stone platform altar inside a cave.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_jitai_dongxue_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_jitai_dongxue_01.png"
+    },
+    {
+      "model": "dongxue/mogu_dongxue_01",
+      "file": "dongxue_mogu_dongxue_01.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/mogu_dongxue_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of pale glowing cave mushrooms, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_mogu_dongxue_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_mogu_dongxue_01.png"
+    },
+    {
+      "model": "dongxue/mogu_dongxue_02",
+      "file": "dongxue_mogu_dongxue_02.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/mogu_dongxue_02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of pale glowing cave mushrooms, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_mogu_dongxue_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_mogu_dongxue_02.png"
+    },
+    {
+      "model": "dongxue/mogu_dongxue_03",
+      "file": "dongxue_mogu_dongxue_03.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/mogu_dongxue_03",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of pale glowing cave mushrooms, style three.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_mogu_dongxue_03.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_mogu_dongxue_03.png"
+    },
+    {
+      "model": "dongxue/mogu_dongxue_04",
+      "file": "dongxue_mogu_dongxue_04.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/mogu_dongxue_04",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of pale glowing cave mushrooms, style four.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_mogu_dongxue_04.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_mogu_dongxue_04.png"
+    },
+    {
+      "model": "dongxue/shideng_dongxue_01",
+      "file": "dongxue_shideng_dongxue_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shideng_dongxue_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small stone lantern giving off a soft glow.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shideng_dongxue_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shideng_dongxue_01.png"
+    },
+    {
+      "model": "dongxue/shilonggu_dongxue_01",
+      "file": "dongxue_shilonggu_dongxue_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shilonggu_dongxue_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A pile of ancient bleached bones on the cave floor, not gory, stylized and cute.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shilonggu_dongxue_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shilonggu_dongxue_01.png"
+    },
+    {
+      "model": "dongxue/shitou_dongxue_z01",
+      "file": "dongxue_shitou_dongxue_z01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shitou_dongxue_z01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cave rock formation, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shitou_dongxue_z01.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shitou_dongxue_z01.png"
+    },
+    {
+      "model": "dongxue/shitou_dongxue_z03",
+      "file": "dongxue_shitou_dongxue_z03.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shitou_dongxue_z03",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cave rock formation, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shitou_dongxue_z03.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shitou_dongxue_z03.png"
+    },
+    {
+      "model": "dongxue/shitou_dongxue_z04",
+      "file": "dongxue_shitou_dongxue_z04.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shitou_dongxue_z04",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cave rock formation, style three.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shitou_dongxue_z04.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shitou_dongxue_z04.png"
+    },
+    {
+      "model": "dongxue/shitou_dongxue_z06",
+      "file": "dongxue_shitou_dongxue_z06.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shitou_dongxue_z06",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cave rock formation, style four.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shitou_dongxue_z06.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shitou_dongxue_z06.png"
+    },
+    {
+      "model": "dongxue/shitou_dongxue_z08",
+      "file": "dongxue_shitou_dongxue_z08.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shitou_dongxue_z08",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cave rock formation, style five.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shitou_dongxue_z08.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shitou_dongxue_z08.png"
+    },
+    {
+      "model": "dongxue/shitou_dongxue_z09",
+      "file": "dongxue_shitou_dongxue_z09.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shitou_dongxue_z09",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cave rock formation, style six.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shitou_dongxue_z09.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shitou_dongxue_z09.png"
+    },
+    {
+      "model": "dongxue/shizhu_dongxue_01",
+      "file": "dongxue_shizhu_dongxue_01.png",
+      "category": "prop",
+      "size": "1024x1536",
+      "label": "场景装饰-dongxue/shizhu_dongxue_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tall stalagmite stone pillar, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shizhu_dongxue_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shizhu_dongxue_01.png"
+    },
+    {
+      "model": "dongxue/shizhu_dongxue_02",
+      "file": "dongxue_shizhu_dongxue_02.png",
+      "category": "prop",
+      "size": "1024x1536",
+      "label": "场景装饰-dongxue/shizhu_dongxue_02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tall stalagmite stone pillar, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shizhu_dongxue_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shizhu_dongxue_02.png"
+    },
+    {
+      "model": "dongxue/shu_dongxue_01",
+      "file": "dongxue_shu_dongxue_01.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shu_dongxue_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). Twisted pale tree roots growing through cave rock, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shu_dongxue_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shu_dongxue_01.png"
+    },
+    {
+      "model": "dongxue/shu_dongxue_02",
+      "file": "dongxue_shu_dongxue_02.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shu_dongxue_02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). Twisted pale tree roots growing through cave rock, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shu_dongxue_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shu_dongxue_02.png"
+    },
+    {
+      "model": "dongxue/shuijing_dongxue_02",
+      "file": "dongxue_shuijing_dongxue_02.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shuijing_dongxue_02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of glowing purple crystals, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shuijing_dongxue_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shuijing_dongxue_02.png"
+    },
+    {
+      "model": "dongxue/shuijing_dongxue_03",
+      "file": "dongxue_shuijing_dongxue_03.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/shuijing_dongxue_03",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cluster of glowing purple crystals, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_shuijing_dongxue_03.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_shuijing_dongxue_03.png"
+    },
+    {
+      "model": "dongxue/zhiwu_dongxue_01",
+      "file": "dongxue_zhiwu_dongxue_01.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/zhiwu_dongxue_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A pale cave plant with soft glowing tips, style one.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_zhiwu_dongxue_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_zhiwu_dongxue_01.png"
+    },
+    {
+      "model": "dongxue/zhiwu_dongxue_02",
+      "file": "dongxue_zhiwu_dongxue_02.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/zhiwu_dongxue_02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A pale cave plant with soft glowing tips, style two.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_zhiwu_dongxue_02.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_zhiwu_dongxue_02.png"
+    },
+    {
+      "model": "dongxue/zhiwu_dongxue_03",
+      "file": "dongxue_zhiwu_dongxue_03.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-dongxue/zhiwu_dongxue_03",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A pale cave plant with soft glowing tips, style three.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/dongxue_zhiwu_dongxue_03.png",
+      "final": "client/AetherwingGodot/art/environment_q/dongxue_zhiwu_dongxue_03.png"
+    }
+  ]
+}

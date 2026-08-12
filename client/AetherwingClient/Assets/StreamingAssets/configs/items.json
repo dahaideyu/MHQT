@@ -1,0 +1,17 @@
+[
+  { "id": "potion_hp_small",     "name": "小回元露",       "itemType": "consumable", "effect": { "heal": 200 },                       "maxStack": 99, "sellPrice": 5,   "description": "恢复 200 点生命。" },
+  { "id": "potion_hp_medium",    "name": "中回元露",       "itemType": "consumable", "effect": { "heal": 600 },                       "maxStack": 99, "sellPrice": 15,  "description": "恢复 600 点生命。" },
+  { "id": "potion_hp_large",     "name": "大回元露",       "itemType": "consumable", "effect": { "heal": 1500 },                      "maxStack": 99, "sellPrice": 40,  "description": "恢复 1500 点生命。" },
+  { "id": "potion_mp_small",     "name": "小凝灵露",       "itemType": "consumable", "effect": { "mana": 100 },                       "maxStack": 99, "sellPrice": 8,   "description": "恢复 100 点法力。" },
+  { "id": "potion_mp_medium",    "name": "中凝灵露",       "itemType": "consumable", "effect": { "mana": 300 },                       "maxStack": 99, "sellPrice": 20,  "description": "恢复 300 点法力。" },
+  { "id": "morph_card_flamefox", "name": "变身卡·焰尾灵狐", "itemType": "morph_card", "effect": { "morphId": "morph_flamefox" },      "maxStack": 9,  "sellPrice": 100, "description": "使用后化身焰尾灵狐，持续 30 分钟。" },
+  { "id": "morph_card_rockgolem","name": "变身卡·岩铠武者", "itemType": "morph_card", "effect": { "morphId": "morph_rockgolem" },     "maxStack": 9,  "sellPrice": 100, "description": "使用后化身岩铠武者，持续 30 分钟。" },
+  { "id": "morph_card_galehawk", "name": "变身卡·风隼游侠", "itemType": "morph_card", "effect": { "morphId": "morph_galehawk" },      "maxStack": 9,  "sellPrice": 100, "description": "使用后化身风隼游侠，持续 30 分钟。" },
+  { "id": "soulbead",            "name": "灵契珠",         "itemType": "capture",    "effect": { "captureRandomPet": true },          "maxStack": 9,  "sellPrice": 200, "description": "在野外使用，可与当前地图的一只野生飞灵缔约。" },
+  { "id": "pet_food_basic",      "name": "灵果脯",         "itemType": "pet_food",   "effect": { "petExp": 100, "loyalty": 10 },      "maxStack": 99, "sellPrice": 10,  "description": "宠物零食：经验 +100，忠诚 +10。" },
+  { "id": "pet_growth_fruit",    "name": "升灵果",         "itemType": "pet_food",   "effect": { "growthRate": 0.01 },                "maxStack": 99, "sellPrice": 150, "description": "珍贵灵果：宠物成长率永久 +0.01。" },
+  { "id": "mat_spirit_dust",     "name": "灵晶尘",         "itemType": "quest",      "effect": {},                                    "maxStack": 99, "sellPrice": 2,   "description": "细碎的灵力结晶，新手村的常见任务材料。" },
+  { "id": "mat_shadow_shard",    "name": "蚀影残片",       "itemType": "quest",      "effect": {},                                    "maxStack": 99, "sellPrice": 6,   "description": "蚀影生物消散后留下的暗色碎片。" },
+  { "id": "mat_feather",         "name": "流光羽",         "itemType": "material",   "effect": {},                                    "maxStack": 99, "sellPrice": 4,   "description": "飞灵掉落的发光羽毛，未来可用于打造。" },
+  { "id": "scroll_recall",       "name": "回城符",         "itemType": "consumable", "effect": { "teleportMapId": "map_maincity" },   "maxStack": 99, "sellPrice": 12,  "description": "使用后传送回霄垠城。" }
+]

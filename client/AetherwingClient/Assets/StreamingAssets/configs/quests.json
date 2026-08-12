@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q_starter_01", "name": "觉醒之日", "questType": "talk",
+    "description": "村长苏望让你去找驯灵人阿芽，领取属于你的第一只飞灵。",
+    "mapId": "map_starter", "giverNpcId": "npc_elder", "turnInNpcId": "npc_petkeeper",
+    "target": { "npcId": "npc_petkeeper" },
+    "reward": { "exp": 50, "gold": 20, "items": [] },
+    "prereqQuestId": null, "minLevel": 1,
+    "dialogue": {
+      "offer": ["你体内的星羽之力醒了。", "去找阿芽吧，她会替你挑一只合适的飞灵。"],
+      "complete": ["你就是苏望说的新契约者？", "来得正好，这只风羽雏鸟跟你有缘。"]
+    }
+  },
+  {
+    "id": "q_starter_02", "name": "初次缔约", "questType": "talk",
+    "description": "与阿芽对话，完成飞灵缔约仪式。",
+    "mapId": "map_starter", "giverNpcId": "npc_petkeeper", "turnInNpcId": "npc_petkeeper",
+    "target": { "npcId": "npc_petkeeper" },
+    "reward": { "exp": 80, "gold": 30, "items": [ { "id": "potion_hp_small", "n": 3 } ], "pets": ["pet_windchick"] },
+    "prereqQuestId": "q_starter_01", "minLevel": 1,
+    "dialogue": {
+      "offer": ["把手放在它的额头上，闭上眼。"],
+      "complete": ["缔约完成了！从今天起，它就是你的伙伴。", "带它去村外试试身手吧。"]
+    }
+  },
+  {
+    "id": "q_starter_03", "name": "村外的麻烦", "questType": "kill",
+    "description": "卫兵铁岩请你清理村东小径上的翼滑螟，击败 3 组。",
+    "mapId": "map_starter", "giverNpcId": "npc_guard", "turnInNpcId": "npc_guard",
+    "target": { "monsterId": "mob_slimewing", "count": 3 },
+    "reward": { "exp": 150, "gold": 60, "items": [ { "id": "potion_hp_small", "n": 2 }, { "id": "potion_mp_small", "n": 2 } ] },
+    "prereqQuestId": "q_starter_02", "minLevel": 2,
+    "dialogue": {
+      "offer": ["这些翼滑螟最近疯了一样往村里钻。", "替我清掉几只，别让它们靠近粮仓。"],
+      "complete": ["干得漂亮！这下村里能睡个安稳觉了。"]
+    }
+  },
+  {
+    "id": "q_starter_04", "name": "灵晶之谜", "questType": "collect",
+    "description": "阿芽需要 3 份灵晶尘研究飞灵的异常躁动。",
+    "mapId": "map_starter", "giverNpcId": "npc_petkeeper", "turnInNpcId": "npc_petkeeper",
+    "target": { "itemId": "mat_spirit_dust", "count": 3 },
+    "reward": { "exp": 200, "gold": 80, "items": [ { "id": "pet_food_basic", "n": 3 } ] },
+    "prereqQuestId": "q_starter_03", "minLevel": 3,
+    "dialogue": {
+      "offer": ["村外的灵晶尘最近泛着奇怪的暗色。", "帮我收集几份样本，从翼滑螟身上能找到。"],
+      "complete": ["果然……灵力被什么东西污染了。", "这件事得告诉村长。"]
+    }
+  },
+  {
+    "id": "q_starter_05", "name": "前往原野", "questType": "talk",
+    "description": "村长请你将灵晶样本带给风语原野的游侠风岚。",
+    "mapId": "map_starter", "giverNpcId": "npc_elder", "turnInNpcId": "npc_ranger",
+    "target": { "npcId": "npc_ranger" },
+    "reward": { "exp": 250, "gold": 100, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_starter_04", "minLevel": 4,
+    "dialogue": {
+      "offer": ["风岚常年在原野巡视，她见多识广。", "把样本带给她，路上小心。"],
+      "complete": ["这暗色……是蚀影的痕迹。", "看来原野的异变比我想的更严重。"]
+    }
+  },
+  {
+    "id": "q_wild_01", "name": "原野巡猎", "questType": "kill",
+    "description": "协助风岚控制棘背幼兔的数量，击败 5 组。",
+    "mapId": "map_wildfield", "giverNpcId": "npc_ranger", "turnInNpcId": "npc_ranger",
+    "target": { "monsterId": "mob_thornrabbit", "count": 5 },
+    "reward": { "exp": 400, "gold": 150, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_starter_05", "minLevel": 4,
+    "dialogue": {
+      "offer": ["棘兔受了蚀影惊扰，繁殖得失控了。", "再不控制，整片原野的草根都要被啃光。"],
+      "complete": ["效率不错。你的飞灵也成长了不少。"]
+    }
+  },
+  {
+    "id": "q_wild_02", "name": "蚀影现身", "questType": "kill",
+    "description": "击败原野深处的蚀影斥候 3 组，探明蚀影的动向。",
+    "mapId": "map_wildfield", "giverNpcId": "npc_ranger", "turnInNpcId": "npc_ranger",
+    "target": { "monsterId": "mob_shadow_scout", "count": 3 },
+    "reward": { "exp": 600, "gold": 220, "items": [ { "id": "morph_card_flamefox", "n": 1 } ] },
+    "prereqQuestId": "q_wild_01", "minLevel": 6,
+    "dialogue": {
+      "offer": ["看到东边那些影子了吗？那就是蚀影。", "它们在侦察什么。打散它们，带回线索。"],
+      "complete": ["斥候出现意味着大部队不远了。", "这张变身卡给你——借灵狐之形，你会更强。"]
+    }
+  },
+  {
+    "id": "q_wild_03", "name": "残片的去向", "questType": "collect",
+    "description": "收集 4 片蚀影残片，交给霄垠城的卫队长凌霜。",
+    "mapId": "map_wildfield", "giverNpcId": "npc_ranger", "turnInNpcId": "npc_captain",
+    "target": { "itemId": "mat_shadow_shard", "count": 4 },
+    "reward": { "exp": 800, "gold": 300, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_wild_02", "minLevel": 7,
+    "dialogue": {
+      "offer": ["残片是证据。霄垠城的人只认证据。", "收集够了就去找卫队长凌霜，她说话管用。"],
+      "complete": ["风岚让你来的？这些残片……", "情况比军部预估的严重，跟我来。"]
+    }
+  },
+  {
+    "id": "q_city_01", "name": "学者的推演", "questType": "talk",
+    "description": "凌霜请你向星羽学者白珩请教蚀影残片的来历。",
+    "mapId": "map_maincity", "giverNpcId": "npc_captain", "turnInNpcId": "npc_scholar",
+    "target": { "npcId": "npc_scholar" },
+    "reward": { "exp": 500, "gold": 200, "items": [ { "id": "potion_mp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_wild_03", "minLevel": 8,
+    "dialogue": {
+      "offer": ["军队能挡住蚀影，但弄不懂它。", "白珩是这座城里最懂灵力的人，去问他。"],
+      "complete": ["有意思……残片里的灵力结构是『倒置』的。", "如果我的推演没错，原野上还有一个源头。"]
+    }
+  },
+  {
+    "id": "q_city_02", "name": "戍卫之主", "questType": "kill",
+    "description": "按白珩的推演，击败盘踞原野深处的蚀影戍卫，摧毁侵蚀源头。",
+    "mapId": "map_maincity", "giverNpcId": "npc_scholar", "turnInNpcId": "npc_scholar",
+    "target": { "monsterId": "mob_shadow_warden", "count": 1 },
+    "reward": { "exp": 1500, "gold": 600, "items": [ { "id": "soulbead", "n": 1 }, { "id": "morph_card_galehawk", "n": 1 }, { "id": "pet_growth_fruit", "n": 2 } ] },
+    "prereqQuestId": "q_city_01", "minLevel": 9,
+    "dialogue": {
+      "offer": ["源头会以『戍卫』的形态自我保护。", "击碎它，原野的侵蚀就会暂时退去。注意——它不会独自出现。"],
+      "complete": ["侵蚀的浓度在下降，你做到了。", "但这只是开始……霄垠的天空之上，还有更深的影子。"]
+    }
+  }
+]

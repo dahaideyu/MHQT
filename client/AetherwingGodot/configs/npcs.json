@@ -1,0 +1,159 @@
+[
+  {
+    "id": "npc_elder", "name": "村长·苏望", "mapId": "map_starter",
+    "position": { "x": 2, "y": 0, "z": 3 },
+    "appearanceId": "app_npc_elder",
+    "defaultDialogue": ["孩子，命星空白不是诅咒，是自由。", "去吧，九州需要新的逆命者。"]
+  },
+  {
+    "id": "npc_petkeeper", "name": "驯灵人·阿芽", "mapId": "map_starter",
+    "position": { "x": -4, "y": 0, "z": 6 },
+    "appearanceId": "app_npc_petkeeper",
+    "defaultDialogue": ["每一只飞灵都是独一无二的伙伴。", "对它们好一点，它们会用生命回报你。"]
+  },
+  {
+    "id": "npc_guard", "name": "村口卫兵·铁岩", "mapId": "map_starter",
+    "position": { "x": 18, "y": 0, "z": 1 },
+    "appearanceId": "app_npc_guard",
+    "defaultDialogue": ["最近村外的翼滑螟多得反常……", "没点本事别往东边跑。"]
+  },
+  {
+    "id": "npc_ranger", "name": "游侠·风岚", "mapId": "map_wildfield",
+    "position": { "x": -14, "y": 0, "z": 2 },
+    "appearanceId": "app_npc_ranger",
+    "defaultDialogue": ["风告诉我，蚀影正在原野深处聚集。", "想活着穿过原野？跟紧我的标记。"]
+  },
+  {
+    "id": "npc_captain", "name": "卫队长·凌霜", "mapId": "map_maincity",
+    "position": { "x": 3, "y": 0, "z": -8 },
+    "appearanceId": "app_npc_captain",
+    "defaultDialogue": ["承天城的城墙后是十万平民，我们退无可退。", "有蚀影的线索就交给我。"]
+  },
+  {
+    "id": "npc_merchant", "name": "行商·钱小满", "mapId": "map_maincity",
+    "position": { "x": -6, "y": 0, "z": -5 },
+    "appearanceId": "app_npc_merchant",
+    "defaultDialogue": ["回元露、凝灵露、变身卡，应有尽有！", "童叟无欺，概不赊账！"],
+    "shopItems": ["potion_hp_small", "potion_hp_medium", "potion_mp_small", "potion_mp_medium", "pet_food_basic", "scroll_recall"]
+  },
+  {
+    "id": "npc_scholar", "name": "星羽学者·白珩", "mapId": "map_maincity",
+    "position": { "x": 8, "y": 0, "z": 2 },
+    "appearanceId": "app_npc_scholar",
+    "defaultDialogue": ["变身术的本质，是借用飞灵记忆中的形态。", "蚀影并非生物，而是被侵蚀的灵力本身……"]
+  },
+
+  {
+    "id": "npc_qingwu_elder", "name": "青梧城主·梧老", "mapId": "map_qingwu",
+    "position": { "x": 2, "y": 0, "z": 6 },
+    "appearanceId": "app_npc_elder",
+    "defaultDialogue": ["青梧城以木为魂，草木有灵，人亦有灵。", "东边的灵田养着全九州最好的飞灵。"]
+  },
+  {
+    "id": "npc_qingwu_keeper", "name": "灵田驯灵师·芷萝", "mapId": "map_qingwu",
+    "position": { "x": -6, "y": 0, "z": -4 },
+    "appearanceId": "app_npc_petkeeper",
+    "defaultDialogue": ["想让飞灵长得好？多喂灵果脯，少喂脾气。", "翠春林的师父们常来这里挑苗子。"],
+    "shopItems": ["pet_food_basic", "pet_growth_fruit", "potion_hp_small", "potion_mp_small"]
+  },
+  {
+    "id": "npc_yanming_master", "name": "试炼官·关横", "mapId": "map_yanming",
+    "position": { "x": 3, "y": 0, "z": -6 },
+    "appearanceId": "app_npc_captain",
+    "defaultDialogue": ["焱明城不问出身，只问你敢不敢打。", "想进深焚渊？先过我这关。"]
+  },
+  {
+    "id": "npc_yanming_merchant", "name": "火器商·赤婆婆", "mapId": "map_yanming",
+    "position": { "x": -6, "y": 0, "z": -3 },
+    "appearanceId": "app_npc_merchant",
+    "defaultDialogue": ["南来北往的药，没有比我家更烈的！"],
+    "shopItems": ["potion_hp_medium", "potion_hp_large", "potion_mp_medium", "scroll_recall"]
+  },
+  {
+    "id": "npc_baitie_smith", "name": "锻造大师·欧冶残", "mapId": "map_baitie",
+    "position": { "x": 4, "y": 0, "z": -5 },
+    "appearanceId": "app_npc_guard",
+    "defaultDialogue": ["白铁城的炉火三百年没熄过。", "断剑岭的剑魄灵，是老祖宗铸废的剑成了精。"]
+  },
+  {
+    "id": "npc_baitie_merchant", "name": "铁行掌柜·金算盘", "mapId": "map_baitie",
+    "position": { "x": -5, "y": 0, "z": -3 },
+    "appearanceId": "app_npc_merchant",
+    "defaultDialogue": ["西域的矿、东海的珠，白铁城里都换得到。"],
+    "shopItems": ["potion_hp_large", "potion_mp_medium", "scroll_recall", "pet_food_basic"]
+  },
+  {
+    "id": "npc_nimingge", "name": "逆命阁主·拾命人", "mapId": "map_xuanshui",
+    "position": { "x": 4, "y": 0, "z": 5 },
+    "appearanceId": "app_npc_scholar",
+    "defaultDialogue": ["每一枚逆命点，都是从天机手里抢回来的命数。", "攒够了，就来换点改写命运的东西。"]
+  },
+  {
+    "id": "npc_daoren", "name": "云游道人", "mapId": "map_xuanshui",
+    "position": { "x": -6, "y": 0, "z": 4 },
+    "appearanceId": "app_npc_elder",
+    "defaultDialogue": ["贫道云游四海，只为在命盘的缝隙里捡点道缘。", "有药施药，有缘讲缘。"]
+  },
+  {
+    "id": "npc_xuanshui_guard", "name": "玄水卫·墨鳞", "mapId": "map_xuanshui",
+    "position": { "x": 0, "y": 0, "z": -8 },
+    "appearanceId": "app_npc_guard",
+    "defaultDialogue": ["北海之下镇着东西，别问，问就是水太深。"]
+  },
+
+  {
+    "id": "npc_sect_metal", "name": "黑铁钥掌门·铁重楼", "mapId": "map_sect_metal",
+    "position": { "x": 0, "y": 0, "z": 6 },
+    "appearanceId": "app_npc_guard",
+    "defaultDialogue": ["天下无不可开之锁，无不可断之命。", "把你的钝，磨成锋。"]
+  },
+  {
+    "id": "npc_jinwujing", "name": "二长老·金无竟", "mapId": "map_sect_metal",
+    "position": { "x": 3, "y": 0, "z": -3 },
+    "appearanceId": "app_npc_jinwujing",
+    "defaultDialogue": ["黑铁钥的日常事务，老祖不出，皆是老夫主持。", "打铁这行当，练的是手上功夫，磨的是心里的锋。"]
+  },
+  {
+    "id": "npc_sect_wood", "name": "翠春林长老·春满衣", "mapId": "map_sect_wood",
+    "position": { "x": 0, "y": 0, "z": 6 },
+    "appearanceId": "app_npc_petkeeper",
+    "defaultDialogue": ["枯木都能逢春，何况人。", "记住：续命先续心。"]
+  },
+  {
+    "id": "npc_sect_water", "name": "浩瀚海阁主·沧一苇", "mapId": "map_sect_water",
+    "position": { "x": 0, "y": 0, "z": 6 },
+    "appearanceId": "app_npc_scholar",
+    "defaultDialogue": ["洪流挡不住，就把它引去别处。", "以柔化命，不是认输，是换个赢法。"]
+  },
+  {
+    "id": "npc_sect_fire", "name": "深焚渊主·炉不熄", "mapId": "map_sect_fire",
+    "position": { "x": 0, "y": 0, "z": 6 },
+    "appearanceId": "app_npc_captain",
+    "defaultDialogue": ["命格烧不掉？那是火候不够。", "深渊的火，专炼不认命的人。"]
+  },
+  {
+    "id": "npc_sect_earth", "name": "巨岩堡主·磐千仞", "mapId": "map_sect_earth",
+    "position": { "x": 0, "y": 0, "z": 6 },
+    "appearanceId": "app_npc_guard",
+    "defaultDialogue": ["天塌下来，堡里的人先站好。", "扛得住，命就是你的。"]
+  },
+  {
+    "id": "npc_sect_none", "name": "天机门主·衍先生", "mapId": "map_sect_none",
+    "position": { "x": 0, "y": 0, "z": 6 },
+    "appearanceId": "app_npc_scholar",
+    "defaultDialogue": ["星盘之上皆定数，星盘之外——才是你。", "算尽天机，不如改写天机。"]
+  },
+
+  {
+    "id": "npc_sanqian", "name": "黑铁少年·三钱", "mapId": "map_chengnan",
+    "position": { "x": 0, "y": 0, "z": 8 },
+    "appearanceId": "app_npc_sanqian",
+    "defaultDialogue": ["满12岁才能出镇历练，我盼了整整一年。", "命是自己写的——我爷爷说的，我信。"]
+  },
+  {
+    "id": "npc_qingluo", "name": "翠衣少女·叶青萝", "mapId": "map_chengnan",
+    "position": { "x": 4, "y": 0, "z": 11 },
+    "appearanceId": "app_npc_qingluo",
+    "defaultDialogue": ["神魔索全系精灵都能捕捉，命中百分之百，可惜太贵。", "崽崽，别咬人——它其实很乖的。"]
+  }
+]

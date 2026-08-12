@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sect_metal", "name": "黑铁钥", "element": "metal",
+    "description": "以锋断命。世人说命如铁铸，黑铁钥偏要做开锁的那把钥——物理爆发、破甲与连击之道。",
+    "homeMapId": "map_sect_metal", "emblemAppearanceId": "app_sect_metal"
+  },
+  {
+    "id": "sect_wood", "name": "翠春林", "element": "wood",
+    "description": "以生续命。命书写定的寿数，翠春林以草木生息一寸寸续回来——治疗、藤蔓与枯荣之道。",
+    "homeMapId": "map_sect_wood", "emblemAppearanceId": "app_sect_wood"
+  },
+  {
+    "id": "sect_water", "name": "浩瀚海", "element": "water",
+    "description": "以柔化命。命运如洪流不可挡？浩瀚海教你把洪流冻住、引开、化开——控制、减速与封技之道。",
+    "homeMapId": "map_sect_water", "emblemAppearanceId": "app_sect_water"
+  },
+  {
+    "id": "sect_fire", "name": "深焚渊", "element": "fire",
+    "description": "以焚炼命。命格烧不掉，那就烧得更旺，直到命盘重铸——法术爆发与灼烧之道。",
+    "homeMapId": "map_sect_fire", "emblemAppearanceId": "app_sect_fire"
+  },
+  {
+    "id": "sect_earth", "name": "巨岩堡", "element": "earth",
+    "description": "以坚抗命。天要压下来，巨岩堡就把自己站成山——护盾、反伤与坚守之道。",
+    "homeMapId": "map_sect_earth", "emblemAppearanceId": "app_sect_earth"
+  },
+  {
+    "id": "sect_none", "name": "天机门", "element": "none",
+    "description": "算改天机。命数刻在周天星盘上？天机门算尽天机，窃改命签——召唤傀儡与奇门辅助之道。",
+    "homeMapId": "map_sect_none", "emblemAppearanceId": "app_sect_none"
+  }
+]

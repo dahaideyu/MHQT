@@ -1,0 +1,47 @@
+[
+  {
+    "id": "pet_windchick", "name": "风羽雏鸟",
+    "description": "霄垠大陆最常见的契约飞灵，羽翼带着微风的纹路。",
+    "baseHp": 90, "baseMp": 40, "baseAttack": 18, "baseDefense": 10, "baseSpeed": 16,
+    "isFlying": true,
+    "skillPool": ["pskill_peck", "pskill_gale", "pskill_dustwing"],
+    "captureMaps": ["map_wildfield"],
+    "appearanceId": "app_pet_windchick"
+  },
+  {
+    "id": "pet_flamefox_cub", "name": "焰尾狐崽",
+    "description": "尾尖燃着不灼人的灵火，性格傲娇。",
+    "baseHp": 85, "baseMp": 50, "baseAttack": 22, "baseDefense": 9, "baseSpeed": 14,
+    "isFlying": false,
+    "skillPool": ["pskill_peck", "pskill_firebreath"],
+    "captureMaps": ["map_wildfield"],
+    "appearanceId": "app_pet_flamefox"
+  },
+  {
+    "id": "pet_rockpup", "name": "岩壳幼兽",
+    "description": "背甲如山岩，是天生的小坦克。",
+    "baseHp": 140, "baseMp": 30, "baseAttack": 14, "baseDefense": 20, "baseSpeed": 7,
+    "isFlying": false,
+    "skillPool": ["pskill_peck", "pskill_harden"],
+    "captureMaps": ["map_wildfield"],
+    "appearanceId": "app_pet_rockpup"
+  },
+  {
+    "id": "pet_cloudserpent", "name": "云纹小蛇",
+    "description": "身覆云纹，可乘风而行的稀有飞灵。",
+    "baseHp": 100, "baseMp": 60, "baseAttack": 20, "baseDefense": 11, "baseSpeed": 19,
+    "isFlying": true,
+    "skillPool": ["pskill_peck", "pskill_coil", "pskill_gale"],
+    "captureMaps": ["map_wildfield"],
+    "appearanceId": "app_pet_cloudserpent"
+  },
+  {
+    "id": "pet_glowmoth", "name": "萤翅蛾",
+    "description": "翅膀洒落微光鳞粉，夜里像一盏小灯。",
+    "baseHp": 80, "baseMp": 70, "baseAttack": 16, "baseDefense": 8, "baseSpeed": 21,
+    "isFlying": true,
+    "skillPool": ["pskill_peck", "pskill_dustwing"],
+    "captureMaps": ["map_wildfield"],
+    "appearanceId": "app_pet_glowmoth"
+  }
+]

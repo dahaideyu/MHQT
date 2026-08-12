@@ -1,0 +1,3710 @@
+[
+  {
+    "id": "bug-001",
+    "timestamp": "2026-06-12T06:30:00Z",
+    "error_message": "NuGet 下载超时: 'The operation has timed out' / 'Received an unexpected EOF or 0 bytes from the transport stream'，dotnet new/add package 反复失败",
+    "file": "server/*.csproj",
+    "root_cause": "公司网络需走代理 rb-proxy-na.bosch.com:8080，但 HTTP_PROXY/HTTPS_PROXY 环境变量未设置；且大体积原生包(sqlitepclraw)在代理下下载极不稳定",
+    "fix": "1) 每次 dotnet 命令前设置 $env:HTTP_PROXY/$env:HTTPS_PROXY=http://rb-proxy-na.bosch.com:8080  2) 改用本机 NuGet 缓存已有的版本(EF Core Sqlite 9.0.0 / JwtBearer 8.0.18)并手工写入 csproj，避免 dotnet add package 的在线解析  3) dotnet new 用 --no-restore 离线创建",
+    "tags": [
+      "nuget",
+      "proxy",
+      "network",
+      "dotnet",
+      "corporate-firewall"
+    ],
+    "related_bugs": [],
+    "occurrences": 3,
+    "last_seen": "2026-06-12T06:30:00Z"
+  },
+  {
+    "id": "bug-002",
+    "timestamp": "2026-06-12T07:50:00Z",
+    "error_message": "dotnet test 无法运行: Microsoft.CodeCoverage 17.8.0 / xunit.v3 等测试框架包经代理下载反复失败 (EOF / timeout)",
+    "file": "server/Aetherwing.Tests/Aetherwing.Tests.csproj",
+    "root_cause": "公司代理对 api.nuget.org 大文件下载极不稳定，VSTest 体系(Microsoft.NET.Test.Sdk→CodeCoverage ~15MB)和 xunit.v3 均拉不下来，且这些包不在本机缓存",
+    "fix": "弃用外部测试框架：Tests 项目内置 TestFramework.cs（兼容 xunit 的 [Fact]+Assert API 子集）+ Program.cs 反射运行器，OutputType=Exe，dotnet run 直接执行，零 NuGet 依赖。21 个测试全部通过。未来网络可用时换回真 xunit 只需删这两个文件+恢复包引用",
+    "tags": [
+      "nuget",
+      "proxy",
+      "xunit",
+      "test-framework",
+      "offline"
+    ],
+    "related_bugs": [
+      "bug-001"
+    ],
+    "occurrences": 2,
+    "last_seen": "2026-06-12T07:50:00Z"
+  },
+  {
+    "id": "bug-003",
+    "timestamp": "2026-06-12T09:45:31.551Z",
+    "error_message": "Wrong reference: Data should be Core",
+    "file": "server/Aetherwing.Api/Services/SeedData.cs",
+    "root_cause": "Used \"Data\" instead of \"Core\"",
+    "fix": "Changed Data → Core",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-12T09:45:31.552Z"
+  },
+  {
+    "id": "bug-004",
+    "timestamp": "2026-06-12T09:45:42.717Z",
+    "error_message": "Missing await",
+    "file": "server/Aetherwing.Api/Program.cs",
+    "root_cause": "Async call without await — returned Promise instead of value",
+    "fix": "Added await to async call",
+    "tags": [
+      "auto-detected",
+      "async-fix",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-12T09:45:42.717Z"
+  },
+  {
+    "id": "bug-005",
+    "timestamp": "2026-06-12T09:47:30.407Z",
+    "error_message": "SQLite Error 19: 'UNIQUE constraint failed: InventoryItems.CharacterId, InventoryItems.SlotIndex'（SeedData 启动时崩溃）",
+    "file": "server/Aetherwing.Api/Services/InventoryLogic.cs",
+    "root_cause": "AddItemAsync 用 ToListAsync 查数据库槽位，看不到同一 DbContext 里前一次调用 Add 但尚未 SaveChanges 的新增槽位，连续发放多种道具时全部分到 SlotIndex 0",
+    "fix": "改为先 LoadAsync 把该角色槽位载入跟踪器，再从 db.InventoryItems.Local 取槽位列表（含未落库实体）。SeedData 一次性发 5 种道具与战斗多掉落均受益。已验证：种子落库 slot0~4 + 冒烟测试 19/19",
+    "tags": [
+      "ef-core",
+      "sqlite",
+      "unique-constraint",
+      "change-tracker",
+      "local-view",
+      "inventory"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-12T09:47:30.407Z"
+  },
+  {
+    "id": "bug-006",
+    "timestamp": "2026-06-12T09:51:23.328Z",
+    "error_message": "Wrong reference: 5238 should be 5000",
+    "file": "server/Aetherwing.Api/Properties/launchSettings.json",
+    "root_cause": "Used \"5238\" instead of \"5000\"",
+    "fix": "Changed 5238 → 5000",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "json"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-12T09:51:23.328Z"
+  },
+  {
+    "id": "bug-007",
+    "timestamp": "2026-06-12T10:11:00Z",
+    "error_message": "git diff -- docs/Codex-Art-Prompts.md failed: Not a git repository",
+    "file": "D:\\Projects\\MHQT",
+    "root_cause": "Current workspace root has no .git directory, so git validation commands are unavailable here.",
+    "fix": "Verified the rewritten document by reading the file content directly and recorded the environment constraint in cerebrum.",
+    "tags": [
+      "git",
+      "workspace",
+      "validation"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-12T10:11:00Z"
+  },
+  {
+    "id": "bug-008",
+    "timestamp": "2026-06-15T10:24:00+08:00",
+    "error_message": "用户反馈：每次生成图片都不行 / 为什么要停下来？",
+    "file": "client/AetherwingClient/Assets/Art",
+    "root_cause": "built-in image_gen 不是真正批处理工具，每次只生成一张到 C:\\Users\\slu5szh\\.codex\\generated_images，需要逐张后处理；前一轮中途发了 final 状态导致批量任务暂停在 25/58。",
+    "fix": "继续逐张生成剩余资源，使用 .wolf/process_generated_art.py 复制、抠色/转 JPG/保黑底、规整尺寸并落盘；最终 manifest 缺失 0，总数 58，分类数量匹配。",
+    "tags": [
+      "imagegen",
+      "batch",
+      "workflow",
+      "user-reported"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T10:24:00+08:00"
+  },
+  {
+    "id": "bug-009",
+    "timestamp": "2026-06-15T10:24:00+08:00",
+    "error_message": "Remove-Item failed: Access to the path 'D:\\Projects\\MHQT\\client\\AetherwingClient\\Assets\\Art\\app_class_warrior.tmp.png' is denied.",
+    "file": "client/AetherwingClient/Assets/Art/app_class_warrior.tmp.png",
+    "root_cause": "早期透明后处理中间文件留在 Assets/Art 根目录，普通 sandbox 删除返回 Access denied。",
+    "fix": "用针对该临时文件的提升权限 Remove-Item 删除，最终 Assets/Art 总数恢复为 58。",
+    "tags": [
+      "filesystem",
+      "cleanup",
+      "permission"
+    ],
+    "related_bugs": [
+      "bug-008"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T10:24:00+08:00"
+  },
+  {
+    "id": "bug-010",
+    "timestamp": "2026-06-15T10:24:00+08:00",
+    "error_message": "Python validation command failed: SyntaxError: '[' was never closed",
+    "file": ".wolf/process_generated_art.py",
+    "root_cause": "一次性 python -c 尺寸核对命令里的 f-string 和 PowerShell/JSON 转义冲突。",
+    "fix": "改用不含嵌套 f-string 的简单 python -c 命令重新核对，结果 dimension_mismatch=0、checked=58。",
+    "tags": [
+      "validation",
+      "python",
+      "quoting"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T10:24:00+08:00"
+  },
+  {
+    "id": "bug-011",
+    "timestamp": "2026-06-15T02:44:54.591Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingClient/Assets/Scripts/Battle/BattleUnitView.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T02:44:54.591Z"
+  },
+  {
+    "id": "bug-012",
+    "timestamp": "2026-06-15T02:45:14.609Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingClient/Assets/Scripts/Map/MapBootstrap.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T02:45:14.609Z"
+  },
+  {
+    "id": "bug-013",
+    "timestamp": "2026-06-15T02:45:23.984Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingClient/Assets/Scripts/Map/MapBootstrap.cs",
+    "root_cause": "4 lines replaced/restructured",
+    "fix": "Rewrote 6→13 lines (4 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T02:45:23.984Z"
+  },
+  {
+    "id": "bug-014",
+    "timestamp": "2026-06-15T02:45:46.635Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingClient/Assets/Scripts/UI/InventoryPanel.cs",
+    "root_cause": "2 lines replaced/restructured",
+    "fix": "Rewrote 8→10 lines (2 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T02:45:46.635Z"
+  },
+  {
+    "id": "bug-015",
+    "timestamp": "2026-06-15T02:48:26.806Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingClient/Assets/Scripts/Battle/BattleUnitView.cs",
+    "root_cause": "2 lines replaced/restructured",
+    "fix": "Rewrote 4→4 lines (2 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T02:48:26.806Z"
+  },
+  {
+    "id": "bug-016",
+    "timestamp": "2026-06-15T03:12:17.517Z",
+    "error_message": "Missing guard clause",
+    "file": "client/AetherwingClient/Assets/Scripts/Data/SpriteLoader.cs",
+    "root_cause": "No early return/throw for edge case: _cam == null",
+    "fix": "Added guard clause: if (_cam == null)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T03:12:17.517Z"
+  },
+  {
+    "id": "bug-017",
+    "timestamp": "2026-06-15T03:12:53.203Z",
+    "error_message": "Wrong condition in logic",
+    "file": "client/AetherwingClient/Assets/Scripts/Battle/BattleDirector.cs",
+    "root_cause": "Condition was: if (action.skillId != null && Data.ConfigLoader.Skills)",
+    "fix": "Changed to: if (action.skillId != null)",
+    "tags": [
+      "auto-detected",
+      "logic-fix",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T03:12:53.203Z"
+  },
+  {
+    "id": "bug-018",
+    "timestamp": "2026-06-15T03:13:08.869Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingClient/Assets/Scripts/Battle/BattleDirector.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T03:13:08.869Z"
+  },
+  {
+    "id": "bug-019",
+    "timestamp": "2026-06-15T03:13:27.035Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingClient/Assets/Scripts/Map/PlayerController.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T03:13:27.035Z"
+  },
+  {
+    "id": "bug-020",
+    "timestamp": "2026-06-15T11:30:00+08:00",
+    "error_message": "技能特效大量显示占位灰块：skill.vfx 指向的贴图在 Assets/Art/Vfx 不存在",
+    "file": "client/AetherwingClient/Assets/Scripts/Battle/VfxPlayer.cs",
+    "root_cause": "skills.json 的 vfx 字段有 30+ 种命名(vfx_whirlwind/vfx_sparkbolt/vfx_venom/...)，但实际美术只有 6 张特效贴图(vfx_slash/meteor/holylight/poison/summon/morph_burst)，直接用 skill.vfx 当文件名绝大多数找不到，落到占位灰块。",
+    "fix": "VfxPlayer.ResolveVfx 按 skillType + 关键词把任意 skill.vfx 归类到这 6 张之一(heal/buff→holylight, debuff→poison, summon→summon, attack 含法术词→meteor 否则 slash, 普攻→slash, MorphTrigger→morph_burst)。另注意：黑底 additive 贴图需 additive 材质(Legacy Shaders/Particles/Additive)，打包时若被裁剪会显示黑框，需加入 Graphics>Always Included Shaders。",
+    "tags": [
+      "vfx",
+      "art-mismatch",
+      "battle",
+      "client",
+      "mapping",
+      "additive-shader"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-15T11:30:00+08:00"
+  },
+  {
+    "id": "bug-021",
+    "timestamp": "2026-06-17T00:00:00+08:00",
+    "error_message": "Godot mono 工程 --build-solutions 卡住超时(>180s)，无任何输出",
+    "file": "client/AetherwingGodot/nuget.config",
+    "root_cause": "Godot C# 工程缺 nuget.config，dotnet restore 不知道 Godot.NET.Sdk/GodotSharp 在 Godot 自带的本地 nupkgs 源(D:\\tools\\Godot\\Godot_v4.6.3\\GodotSharp\\Tools\\nupkgs)，转而联网解析；叠加公司代理拖慢导致首次还原卡死。",
+    "fix": "在工程根写 nuget.config，把 GodotLocal 本地源(Godot 的 Tools\\nupkgs)列在最前 + 保留 nuget.org。之后 dotnet restore 288ms 命中本地源、零联网。验证用 dotnet build 直接编译 .csproj 比 godot --build-solutions 更快更可控。",
+    "tags": [
+      "godot",
+      "nuget",
+      "mono",
+      "csharp",
+      "build-solutions",
+      "offline",
+      "local-source"
+    ],
+    "related_bugs": [
+      "bug-001"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T00:00:00+08:00"
+  },
+  {
+    "id": "bug-022",
+    "timestamp": "2026-06-17T00:00:00+08:00",
+    "error_message": "CS0104: “HttpClient”是“Godot.HttpClient”和“System.Net.Http.HttpClient”之间的不明确的引用",
+    "file": "client/AetherwingGodot/scripts/Network/ApiClient.cs",
+    "root_cause": "Godot 命名空间自带 Godot.HttpClient/HttpMethod 等类型，与 System.Net.Http 同名；同时 using Godot 和 using System.Net.Http 时产生歧义。",
+    "fix": "用 using 别名显式指定 .NET 标准库类型：using HttpClient = System.Net.Http.HttpClient; (同理 HttpRequestMessage/HttpMethod/StringContent)，去掉 using System.Net.Http。Godot C# 写网络/IO 代码时的通用注意点。",
+    "tags": [
+      "godot",
+      "csharp",
+      "namespace-conflict",
+      "httpclient",
+      "network"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T00:00:00+08:00"
+  },
+  {
+    "id": "bug-023",
+    "timestamp": "2026-06-17T12:08:53.435Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/MIGRATION_PROGRESS.md",
+    "root_cause": "3 lines replaced/restructured",
+    "fix": "Rewrote 3→5 lines (3 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T12:08:53.435Z"
+  },
+  {
+    "id": "bug-024",
+    "timestamp": "2026-06-17T12:13:34.387Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Data/SpriteLoader.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T12:13:34.387Z"
+  },
+  {
+    "id": "bug-025",
+    "timestamp": "2026-06-17T12:19:55.285Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Core/GameManager.cs",
+    "root_cause": "7 lines replaced/restructured",
+    "fix": "Rewrote 18→35 lines (7 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T12:19:55.285Z"
+  },
+  {
+    "id": "bug-026",
+    "timestamp": "2026-06-17T20:10:00+08:00",
+    "error_message": "CS0234: 命名空间“Aetherwing.Godot”中不存在类型或命名空间名“Environment”",
+    "file": "client/AetherwingGodot/scripts/Map/MapBootstrap.cs",
+    "root_cause": "工程根命名空间是 Aetherwing.Godot，在其下写 Godot.Environment 时 C# 把前缀 Godot 解析为 Aetherwing.Godot（嵌套命名空间遮蔽），于是去找 Aetherwing.Godot.Environment 而非引擎的 Godot.Environment。同名引擎类型(Environment 等)都会中招。",
+    "fix": "用 global:: 强制根命名空间：new global::Godot.Environment{ BackgroundMode = global::Godot.Environment.BGMode.Color }。凡是 RootNamespace 含 Godot 段的工程，引用引擎里与 .NET/自身同名的类型都要加 global::。",
+    "tags": [
+      "godot",
+      "csharp",
+      "namespace-conflict",
+      "global-qualifier",
+      "environment"
+    ],
+    "related_bugs": [
+      "bug-022"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T20:10:00+08:00"
+  },
+  {
+    "id": "bug-027",
+    "timestamp": "2026-06-17T12:46:02.571Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Core/GameManager.cs",
+    "root_cause": "5 lines replaced/restructured",
+    "fix": "Rewrote 9→21 lines (5 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T12:46:02.571Z"
+  },
+  {
+    "id": "bug-028",
+    "timestamp": "2026-06-17T12:48:16.879Z",
+    "error_message": "Wrong reference: Billboard should be BillboardMode",
+    "file": "client/AetherwingGodot/scripts/Battle/VfxPlayer.cs",
+    "root_cause": "Used \"Billboard\" instead of \"BillboardMode\"",
+    "fix": "Changed Billboard → BillboardMode",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T12:48:16.879Z"
+  },
+  {
+    "id": "bug-029",
+    "timestamp": "2026-06-17T12:48:31.257Z",
+    "error_message": "Wrong reference: BillboardKeepScale should be NoDepthTest",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleUnitView.cs",
+    "root_cause": "Used \"BillboardKeepScale\" instead of \"NoDepthTest\"",
+    "fix": "Changed BillboardKeepScale → NoDepthTest",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T12:48:31.257Z"
+  },
+  {
+    "id": "bug-030",
+    "timestamp": "2026-06-17T12:57:37.851Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/MIGRATION_PROGRESS.md",
+    "root_cause": "4 lines replaced/restructured",
+    "fix": "Rewrote 4→7 lines (4 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T12:57:37.851Z"
+  },
+  {
+    "id": "bug-031",
+    "timestamp": "2026-06-17T13:16:02.251Z",
+    "error_message": "Missing guard clause",
+    "file": "client/AetherwingGodot/scripts/UI/WorldHud.cs",
+    "root_cause": "No early return/throw for edge case: s != null",
+    "fix": "Added guard clause: if (s != null)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T13:16:02.251Z"
+  },
+  {
+    "id": "bug-032",
+    "timestamp": "2026-06-17T13:24:39.777Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/MIGRATION_PROGRESS.md",
+    "root_cause": "4 lines replaced/restructured",
+    "fix": "Rewrote 4→6 lines (4 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T13:24:39.777Z"
+  },
+  {
+    "id": "bug-033",
+    "timestamp": "2026-06-17T22:05:00+08:00",
+    "error_message": "Cannot export project ... 指定路径不存在导出模板: .../4.6.3.stable.mono/windows_debug_x86_64.exe (release 同)",
+    "file": "client/AetherwingGodot/export_presets.cfg",
+    "root_cause": "Godot 导出独立可执行需要对应版本/风味的「导出模板」二进制；本机 %APPDATA%\\Godot\\export_templates\\4.6.3.stable.mono\\ 为空(从未下载)。导出模板与编辑器分发，是单独大文件，无 CLI 一键下载(需编辑器「管理导出模板」联网，或手动放 .tpz 内容)。",
+    "fix": "export_presets.cfg 本身正确(Godot 已识别 Windows Desktop 预设、只卡在模板检查)。解决：Godot 编辑器「项目>管理导出模板」联网下载 4.6.3 mono 模板，或下载 Godot_v4.6.3-stable_mono_export_templates.tpz 解压到该目录，再跑 export-demo.ps1。Demo 运行不依赖模板——用 run-demo.ps1 经 Godot 可执行文件直接跑工程即可。",
+    "tags": [
+      "godot",
+      "export",
+      "export-templates",
+      "mono",
+      "packaging",
+      "offline"
+    ],
+    "related_bugs": [
+      "bug-001"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T22:05:00+08:00"
+  },
+  {
+    "id": "bug-034",
+    "timestamp": "2026-06-18T06:08:00+08:00",
+    "error_message": "导出时 System.InvalidOperationException: res://scripts/UI/WorldHud.cs is a C# file but no solution file exists. (导出仍生成exe但C#程序集没打进去, 运行会缺程序集)",
+    "file": "client/AetherwingGodot/AetherwingGodot.sln",
+    "root_cause": "工程一直只用 dotnet build 直接编 .csproj, 从未生成 .sln(Godot 编辑器首次构建才会生成)。Godot mono 导出的 C# 打包步骤(GodotTools ExportPlugin)需要 .sln 来 dotnet publish; 没有 .sln 时它跳过 C# 程序集打包——exe 照样产出(130MB, 仅引擎+PCK), 但跑起来缺游戏程序集。",
+    "fix": "手写 AetherwingGodot.sln 引用 csproj, 含 Godot 三配置 Debug/ExportDebug/ExportRelease(项目类型GUID FAE04EC0-301F-11D3-BF4B-00C04F79EFBC)。补后重导 exe 涨到 210MB(含嵌入.NET运行时+程序集), headless 跑独立exe打印[GameManager]/[Main]/[Config]日志=C#确实执行。验证标志: exe大小(有无C#差~80MB) + 独立exe headless能否打印C#日志。",
+    "tags": [
+      "godot",
+      "export",
+      "mono",
+      "csharp",
+      "solution-file",
+      "sln",
+      "packaging"
+    ],
+    "related_bugs": [
+      "bug-033"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-06-18T06:08:00+08:00"
+  },
+  {
+    "id": "bug-035",
+    "timestamp": "2026-06-17T22:20:30.176Z",
+    "error_message": "Incorrect value in code",
+    "file": "client/AetherwingGodot/MIGRATION_PROGRESS.md",
+    "root_cause": "Had `--export-debug`",
+    "fix": "Changed to `AetherwingGodot.sln`",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-17T22:20:30.176Z"
+  },
+  {
+    "id": "bug-036",
+    "timestamp": "2026-06-19T09:01:00+08:00",
+    "error_message": "别人电脑双击 dist/Aetherwing-Demo/启动游戏.bat 报一堆 \"'乱码字符' 不是内部或外部命令\"、\"'cho' 不是内部或外部命令\"，echo/title 被拆断（图 docs/youxi.jpg）",
+    "file": "dist/Aetherwing-Demo/启动游戏.bat",
+    "root_cause": "启动器是 UTF-8【无 BOM】+ LF 行尾，且第2行才 chcp 65001。在默认代码页为 GBK(936) 的中文 Windows 上，cmd.exe 先按 936 读文件，执行到 chcp 65001 切码页后按字节偏移续读会错位，把多字节中文从中间截断 → echo 被切成 'cho'、中文片段被当成命令。作者机器(可能已是 65001/不同 Windows 构建)碰巧不触发，所以\"自己能跑、给别人就崩\"。",
+    "fix": "把 .bat 重存为 UTF-8【带 BOM】(EF BB BF) + CRLF 行尾，内容不变、保留 chcp 65001。cmd.exe 见 UTF-8 BOM 会主动按 UTF-8 解析、绕开切码页读取错位；chcp 65001 负责中文显示。已校验：has_bom True / 46 CRLF / 0 孤立 LF。通则：分发给别人的、含中文的 .bat 一律存 UTF-8+BOM+CRLF+chcp 65001，别用 UTF-8 无 BOM。",
+    "tags": [
+      "batch",
+      "cmd",
+      "encoding",
+      "utf-8-bom",
+      "chcp",
+      "gbk",
+      "codepage",
+      "distribution",
+      "user-reported"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-19T09:01:00+08:00"
+  },
+  {
+    "id": "bug-037",
+    "timestamp": "2026-06-26T11:25:00+08:00",
+    "error_message": "Codex SQLite feedback logs can write excessive data to ~/.codex/logs_2.sqlite and WAL; local files were logs_2.sqlite=560,685,056 bytes and logs_2.sqlite-wal=530,173,992 bytes.",
+    "file": "C:\\Users\\slu5szh\\.codex\\logs_2.sqlite",
+    "root_cause": "Codex Desktop persistent SQLite log sink was retaining mostly TRACE/DEBUG/INFO rows; local sample showed recent 1000 rows dominated by TRACE and max(id) at 10,129,700, matching insert-and-prune write amplification described in upstream issue #28224.",
+    "fix": "Set [analytics] enabled=false in ~/.codex/config.toml, installed SQLite trigger codex_block_low_value_logs to RAISE(IGNORE) for TRACE/DEBUG/INFO inserts while preserving WARN/ERROR, then ran PRAGMA wal_checkpoint(TRUNCATE). WAL shrank to 70,072 bytes and 30-second validation showed delta_id=0, delta_count=0, delta_wal=0.",
+    "tags": [
+      "codex",
+      "sqlite",
+      "logs",
+      "ssd-wear",
+      "performance",
+      "user-reported"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-26T11:25:00+08:00"
+  },
+  {
+    "id": "bug-038",
+    "timestamp": "2026-06-26T11:25:00+08:00",
+    "error_message": "Python sqlite inspection command failed with SyntaxError: '(' was never closed.",
+    "file": "PowerShell inline python -c command",
+    "root_cause": "Nested quoting across JSON, PowerShell, and Python string literals broke the inline command.",
+    "fix": "Switched to writing a temporary Python script under $env:TEMP and executing it with the bundled Python runtime.",
+    "tags": [
+      "powershell",
+      "python",
+      "quoting",
+      "validation"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-06-26T11:25:00+08:00"
+  },
+  {
+    "id": "bug-039",
+    "timestamp": "2026-07-03T05:17:09.409Z",
+    "error_message": "Wrong condition in logic",
+    "file": "server/Aetherwing.Core/Config/ConfigDatabase.cs",
+    "root_cause": "Condition was: if (errors.Count > 0)",
+    "fix": "Changed to: if (ch.Stages.Count == 0)",
+    "tags": [
+      "auto-detected",
+      "logic-fix",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T05:17:09.409Z"
+  },
+  {
+    "id": "bug-040",
+    "timestamp": "2026-07-03T05:17:32.074Z",
+    "error_message": "Missing guard clause",
+    "file": "server/Aetherwing.Core/Formulas/GameFormulas.cs",
+    "root_cause": "No early return/throw for edge case: !victory",
+    "fix": "Added guard clause: if (!victory)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T05:17:32.074Z"
+  },
+  {
+    "id": "bug-041",
+    "timestamp": "2026-07-03T05:25:49.26Z",
+    "error_message": "Wrong reference: 560 should be 680",
+    "file": "client/AetherwingGodot/scripts/UI/WorldHud.cs",
+    "root_cause": "Used \"560\" instead of \"680\"",
+    "fix": "Changed 560 → 680",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T05:25:49.26Z"
+  },
+  {
+    "id": "bug-042",
+    "timestamp": "2026-07-03T05:57:41.075Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Map/MapBootstrap.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T05:57:41.075Z"
+  },
+  {
+    "id": "bug-043",
+    "timestamp": "2026-07-03T05:57:45.8Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleSceneBootstrap.cs",
+    "root_cause": "3 lines replaced/restructured",
+    "fix": "Rewrote 11→18 lines (3 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T05:57:45.8Z"
+  },
+  {
+    "id": "bug-044",
+    "timestamp": "2026-07-03T05:59:18.733Z",
+    "error_message": "Wrong condition in logic",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "Condition was: if (aabb.Size.Y < 0.0001f)",
+    "fix": "Changed to: if (maxDim < 0.0001f)",
+    "tags": [
+      "auto-detected",
+      "logic-fix",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T05:59:18.733Z"
+  },
+  {
+    "id": "bug-045",
+    "timestamp": "2026-07-03T06:02:27.769Z",
+    "error_message": "Incorrect value in code",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "Had \"shangpu\"",
+    "fix": "Changed to \"putongminju\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 6,
+    "last_seen": "2026-07-03T06:02:47.182Z"
+  },
+  {
+    "id": "bug-046",
+    "timestamp": "2026-07-03T07:40:00Z",
+    "error_message": "占位 FBX 装饰按 AABB 高度归一化后，扁平模型(祭坛/摊位/石盘)横向放大成巨物盖住整张地图；另有 3 个模型渲染破碎/白模(gonggaopai 线框、shitou_01 无贴图、shangpu 缺 PSD 贴图白片)",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "scale=目标高度/AABB.Size.Y，扁平模型 Y 极小导致 XZ 爆炸；部分老 FBX 引用美术机 PSD 源文件(不随包)或根本没有贴图引用",
+    "fix": "归一化改为 scale=目标尺寸/max(X,Y,Z)；用 PropShowcaseTest 网格陈列截图逐一质检，删除 3 个废模型并从布局表移除；caoditext2 实为石板贴图，改用 caodi12 做旷野草地",
+    "tags": [
+      "godot",
+      "fbx",
+      "ufbx",
+      "tsm_placeholder",
+      "aabb",
+      "scale",
+      "asset-qa"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T07:40:00Z"
+  },
+  {
+    "id": "bug-046",
+    "timestamp": "2026-07-03T07:40:00Z",
+    "error_message": "占位 FBX 装饰按 AABB 高度归一化后，扁平模型(祭坛/摊位/石盘)横向放大成巨物盖住整张地图；另有 3 个模型渲染破碎/白模(gonggaopai 线框、shitou_01 无贴图、shangpu 缺 PSD 贴图白片)",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "scale=目标高度/AABB.Size.Y，扁平模型 Y 极小导致 XZ 爆炸；部分老 FBX 引用美术机 PSD 源文件(不随包)或根本没有贴图引用",
+    "fix": "归一化改为 scale=目标尺寸/max(X,Y,Z)；用 PropShowcaseTest 网格陈列截图逐一质检，删除 3 个废模型并从布局表移除；caoditext2 实为石板贴图，改用 caodi12 做旷野草地",
+    "tags": [
+      "godot",
+      "fbx",
+      "ufbx",
+      "tsm_placeholder",
+      "aabb",
+      "scale",
+      "asset-qa"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T07:40:00Z"
+  },
+  {
+    "id": "bug-048",
+    "timestamp": "2026-07-03T06:45:12.893Z",
+    "error_message": "Missing guard clause",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "No early return/throw for edge case: !NormalizeAndGround(inst, x, z, height",
+    "fix": "Added guard clause: if (!NormalizeAndGround(inst, x, z, height)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-03T06:48:15.766Z"
+  },
+  {
+    "id": "bug-049",
+    "timestamp": "2026-07-03T06:45:31.404Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "21 lines replaced/restructured",
+    "fix": "Rewrote 25→30 lines (21 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T06:45:31.404Z"
+  },
+  {
+    "id": "bug-050",
+    "timestamp": "2026-07-03T06:51:58.436Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Tests/MapScreenshotTest.cs",
+    "root_cause": "2 lines replaced/restructured",
+    "fix": "Rewrote 3→6 lines (2 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T06:51:58.436Z"
+  },
+  {
+    "id": "bug-047",
+    "timestamp": "2026-07-03T09:30:00Z",
+    "error_message": "主城城门(chengmen_zhucheng_01)屋顶渲染为白模；补贴图+touch重导入后依旧白",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "该 FBX 的屋顶表面在材质里根本没挂贴图引用(不是找不到，是没有)，ufbx 无从自动链接；另有 9 个贴图引用是源项目美术改名/删除(tongyongminju→tongyouminju 错别字)",
+    "fix": "MapDecorator 增加 AlbedoFallback 表(道具名→回填贴图)，Place 后对无贴图表面 ApplyAlbedo；改名的贴图做别名副本。角色贴图回填时必须 Transparency=Disabled(alpha是遮罩非镂空，AlphaScissor 会剪碎)",
+    "tags": [
+      "godot",
+      "fbx",
+      "ufbx",
+      "material",
+      "tsm_placeholder",
+      "albedo-fallback"
+    ],
+    "related_bugs": [
+      "bug-046"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T09:30:00Z"
+  },
+  {
+    "id": "bug-048",
+    "timestamp": "2026-07-03T09:35:00Z",
+    "error_message": "循环跑多个截图测试时，拷走的 props_shot.png 是上一轮的旧内容(滞后一轮)",
+    "file": "scripts/Tests/PropShowcaseTest.cs",
+    "root_cause": "复用同名输出文件，Godot 某轮未写出/写出时机与拷贝竞态时拿到 stale 文件，且无从察觉",
+    "fix": "循环里先 Remove-Item 删旧图，跑完 Test-Path 确认新图存在再 Copy-Item；批量截图一律照此模式",
+    "tags": [
+      "screenshot",
+      "test",
+      "race-condition",
+      "powershell"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T09:35:00Z"
+  },
+  {
+    "id": "bug-053",
+    "timestamp": "2026-07-03T07:09:26.544Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/UI/UiFactory.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check) | Also: /// <summary>面板标题色：羊皮纸皮肤用深棕，无皮肤回退白色。</summary>; public static Color TitleColor",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-03T07:13:36.236Z"
+  },
+  {
+    "id": "bug-054",
+    "timestamp": "2026-07-03T07:10:04.334Z",
+    "error_message": "Wrong reference: CreatePanel should be CreateFramedPanel",
+    "file": "client/AetherwingGodot/scripts/UI/DungeonPanel.cs",
+    "root_cause": "Used \"CreatePanel\" instead of \"CreateFramedPanel\"",
+    "fix": "Changed CreatePanel → CreateFramedPanel",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T07:10:04.334Z"
+  },
+  {
+    "id": "bug-055",
+    "timestamp": "2026-07-03T07:10:11.417Z",
+    "error_message": "Wrong reference: CreatePanel should be CreateFramedPanel",
+    "file": "client/AetherwingGodot/scripts/UI/QuestPanel.cs",
+    "root_cause": "Used \"CreatePanel\" instead of \"CreateFramedPanel\"",
+    "fix": "Changed CreatePanel → CreateFramedPanel",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T07:10:11.417Z"
+  },
+  {
+    "id": "bug-056",
+    "timestamp": "2026-07-03T07:10:53.463Z",
+    "error_message": "Wrong reference: CreatePanel should be CreateFramedPanel",
+    "file": "client/AetherwingGodot/scripts/UI/InventoryPanel.cs",
+    "root_cause": "Used \"CreatePanel\" instead of \"CreateFramedPanel\"",
+    "fix": "Changed CreatePanel → CreateFramedPanel",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T07:10:53.463Z"
+  },
+  {
+    "id": "bug-057",
+    "timestamp": "2026-07-03T07:10:55.753Z",
+    "error_message": "Wrong reference: CreatePanel should be CreateFramedPanel",
+    "file": "client/AetherwingGodot/scripts/UI/MorphPanel.cs",
+    "root_cause": "Used \"CreatePanel\" instead of \"CreateFramedPanel\"",
+    "fix": "Changed CreatePanel → CreateFramedPanel",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T07:10:55.753Z"
+  },
+  {
+    "id": "bug-058",
+    "timestamp": "2026-07-03T07:10:56.623Z",
+    "error_message": "Wrong reference: CreatePanel should be CreateFramedPanel",
+    "file": "client/AetherwingGodot/scripts/UI/PetPanel.cs",
+    "root_cause": "Used \"CreatePanel\" instead of \"CreateFramedPanel\"",
+    "fix": "Changed CreatePanel → CreateFramedPanel",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T07:10:56.623Z"
+  },
+  {
+    "id": "bug-059",
+    "timestamp": "2026-07-03T07:11:32.895Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/UI/DungeonPanel.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T07:11:32.895Z"
+  },
+  {
+    "id": "bug-060",
+    "timestamp": "2026-07-03T07:12:15.145Z",
+    "error_message": "Wrong reference: CreatePanel should be CreateFramedPanel",
+    "file": "client/AetherwingGodot/scripts/UI/LoginPanel.cs",
+    "root_cause": "Used \"CreatePanel\" instead of \"CreateFramedPanel\"",
+    "fix": "Changed CreatePanel → CreateFramedPanel",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T07:12:15.145Z"
+  },
+  {
+    "id": "bug-061",
+    "timestamp": "2026-07-03T07:12:16.768Z",
+    "error_message": "Wrong reference: CreatePanel should be CreateFramedPanel",
+    "file": "client/AetherwingGodot/scripts/UI/CharacterSelectPanel.cs",
+    "root_cause": "Used \"CreatePanel\" instead of \"CreateFramedPanel\"",
+    "fix": "Changed CreatePanel → CreateFramedPanel",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-03T07:12:16.768Z"
+  },
+  {
+    "id": "bug-062",
+    "timestamp": "2026-07-05T00:20:07.076Z",
+    "error_message": "Null/undefined access in ",
+    "file": "server/Aetherwing.Api/Services/CharacterLogic.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check) | Also: private static int ApplyPct(int value, double pct) => (int)M; /// <summary>基础外观：时装 > 职业（不含变身覆盖）。</summary>",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-05T00:20:25.123Z"
+  },
+  {
+    "id": "bug-063",
+    "timestamp": "2026-07-05T00:20:18.833Z",
+    "error_message": "Wrong reference: Formulas should be Config",
+    "file": "server/Aetherwing.Api/Services/CharacterLogic.cs",
+    "root_cause": "Used \"Formulas\" instead of \"Config\"",
+    "fix": "Changed Formulas → Config",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T00:20:18.833Z"
+  },
+  {
+    "id": "bug-064",
+    "timestamp": "2026-07-05T00:20:28.555Z",
+    "error_message": "Significant refactor of ",
+    "file": "server/Aetherwing.Api/Services/CharacterLogic.cs",
+    "root_cause": "7 lines replaced/restructured",
+    "fix": "Rewrote 12→8 lines (7 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T00:20:28.555Z"
+  },
+  {
+    "id": "bug-065",
+    "timestamp": "2026-07-05T00:22:06.564Z",
+    "error_message": "Wrong return value",
+    "file": "server/Aetherwing.Api/Controllers/InventoryController.cs",
+    "root_cause": "Was returning: ApiResponse<UseItemResult>.Fail(ErrorCodes.ItemNot",
+    "fix": "Now returns: ApiResponse<UseItemResult>.Fail(ErrorCodes.Fashion",
+    "tags": [
+      "auto-detected",
+      "return-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T00:22:06.564Z"
+  },
+  {
+    "id": "bug-066",
+    "timestamp": "2026-07-05T00:26:44.372Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Data/SpriteLoader.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T00:26:44.372Z"
+  },
+  {
+    "id": "bug-067",
+    "timestamp": "2026-07-05T00:27:09.735Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleUnitView.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T00:27:09.735Z"
+  },
+  {
+    "id": "bug-068",
+    "timestamp": "2026-07-05T00:27:11.457Z",
+    "error_message": "Wrong reference: 680 should be 790",
+    "file": "client/AetherwingGodot/scripts/UI/WorldHud.cs",
+    "root_cause": "Used \"680\" instead of \"790\"",
+    "fix": "Changed 680 → 790",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T00:27:11.457Z"
+  },
+  {
+    "id": "bug-069",
+    "timestamp": "2026-07-05T00:30:57.944Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/configs/dungeons.json",
+    "root_cause": "Had \": 2 } ] },\n        \"",
+    "fix": "Changed to \": 2 }, { \"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "json"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T00:30:57.944Z"
+  },
+  {
+    "id": "bug-070",
+    "timestamp": "2026-07-05T00:52:24.933Z",
+    "error_message": "Missing guard clause",
+    "file": "client/AetherwingGodot/scripts/Map/MapBootstrap.cs",
+    "root_cause": "No early return/throw for edge case: ch == null || _player == null || !IsInstanceValid(_player",
+    "fix": "Added guard clause: if (ch == null || _player == null || !IsInst)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-05T00:52:34.144Z"
+  },
+  {
+    "id": "bug-071",
+    "timestamp": "2026-07-05T00:52:40.242Z",
+    "error_message": "Incorrect value in code",
+    "file": "client/AetherwingGodot/scripts/UI/FashionPanel.cs",
+    "root_cause": "Had \"提示：使用背包中的时装礼盒可解锁时装；外观在进入战斗或切换地图后生效\"",
+    "fix": "Changed to \"提示：使用背包中的时装礼盒可解锁时装，穿戴后外观与属性立即生效\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T00:52:40.242Z"
+  },
+  {
+    "id": "bug-070",
+    "timestamp": "2026-07-05T12:10:00Z",
+    "error_message": "PlayerController._body 始终为 null：_Ready 在 MapBootstrap 挂 Body 子节点之前执行，导致骑乘时立绘不抬高（静默无效）",
+    "file": "client/AetherwingGodot/scripts/Map/PlayerController.cs",
+    "root_cause": "Godot 中 AddChild(player) 时若父节点已在树内，player._Ready 立即执行；而 Body 子节点是 MapBootstrap 在这之后才创建的，_Ready 里 GetNodeOrNull(\"Body\") 查不到",
+    "fix": "SetMounted 中 _body ??= GetNodeOrNull<Node3D>(\"Body\") 惰性补查；依赖兄弟/子节点创建顺序的引用都应惰性获取而非在 _Ready 缓存",
+    "tags": [
+      "godot",
+      "node-lifecycle",
+      "ready-order",
+      "mount"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T12:10:00Z"
+  },
+  {
+    "id": "bug-072",
+    "timestamp": "2026-07-05T09:10:00+08:00",
+    "error_message": "ParserError: Missing file specification after redirection operator when running `python - <<'PY'` in PowerShell",
+    "file": "temporary validation command",
+    "root_cause": "PowerShell does not support Bash-style heredoc redirection; the validation command reused a shell pattern that only works in Bash.",
+    "fix": "Wrote the validation Python code to a temporary .py file under %TEMP% and executed `python <temp.py>` instead.",
+    "tags": [
+      "powershell",
+      "python",
+      "validation",
+      "quoting"
+    ],
+    "related_bugs": [
+      "bug-010"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T09:10:00+08:00"
+  },
+  {
+    "id": "bug-073",
+    "timestamp": "2026-07-05T09:12:00+08:00",
+    "error_message": "remove_chroma_key.py reported: Output already exists (use --force to overwrite)",
+    "file": "client/AetherwingGodot/art/Fashions/*.png",
+    "root_cause": "The imagegen chroma-key helper refuses to overwrite existing output files unless `--force` is supplied; the first despill pass printed errors and left the previous PNGs untouched.",
+    "fix": "Reran the helper with `--force`, plus `--despill --edge-contract 1`, then visually rechecked the transparent PNGs.",
+    "tags": [
+      "imagegen",
+      "chroma-key",
+      "transparency",
+      "asset-pipeline"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T09:12:00+08:00"
+  },
+  {
+    "id": "bug-074",
+    "timestamp": "2026-07-05T09:16:00+08:00",
+    "error_message": "UnicodeEncodeError: 'charmap' codec can't encode Chinese label text when printing manifest validation output",
+    "file": "temporary validation command",
+    "root_cause": "Python 3.14 console output used a non-UTF-8 Windows code page, so Chinese labels from docs/art-manifest.json could not be encoded.",
+    "fix": "Set `PYTHONIOENCODING=utf-8` before rerunning the validation script; the manifest/file check then completed successfully.",
+    "tags": [
+      "windows",
+      "python",
+      "encoding",
+      "validation"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T09:16:00+08:00"
+  },
+  {
+    "id": "bug-076",
+    "timestamp": "2026-07-05T01:10:24.573Z",
+    "error_message": "Missing guard clause",
+    "file": "client/AetherwingGodot/scripts/Map/PlayerController.cs",
+    "root_cause": "No early return/throw for edge case: _anim == null",
+    "fix": "Added guard clause: if (_anim == null)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T01:10:24.573Z"
+  },
+  {
+    "id": "bug-077",
+    "timestamp": "2026-07-05T01:10:27.973Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Map/PlayerController.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T01:10:27.973Z"
+  },
+  {
+    "id": "bug-078",
+    "timestamp": "2026-07-05T01:10:53.168Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Map/MapBootstrap.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T01:10:53.168Z"
+  },
+  {
+    "id": "bug-079",
+    "timestamp": "2026-07-05T01:18:09.922Z",
+    "error_message": "Wrong return value",
+    "file": "client/AetherwingGodot/scripts/UI/UiFactory.cs",
+    "root_cause": "Was returning: ResourceLoader.Exists(path) ? ResourceLoader.Load<",
+    "fix": "Now returns: ResourceLoader.Load<Texture2D>(p);",
+    "tags": [
+      "auto-detected",
+      "return-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T01:18:09.922Z"
+  },
+  {
+    "id": "bug-080",
+    "timestamp": "2026-07-05T17:46:00+08:00",
+    "error_message": "用户反馈：9 张 manifest 图一张都没落到项目里；art/ui_skin/ 和 art/ground/ 目录存在但为空，全项目搜不到目标文件名",
+    "file": "client/AetherwingGodot/art/ui_skin, client/AetherwingGodot/art/ground",
+    "root_cause": "之前只确认了目标目录/计划，未逐张定位 Codex 默认输出并复制后处理到项目目录；生成结果仍留在 C:\\Users\\slu5szh\\.codex\\generated_images 或未完成落盘。",
+    "fix": "重跑 9 次 image_gen，按生成时间取最新 9 张源图，处理为 manifest 指定尺寸和文件名；UI 按钮/页签抠透明，地面转 512x512 PNG；最终验证 9/9 存在且尺寸匹配。",
+    "tags": [
+      "imagegen",
+      "asset-pipeline",
+      "missing-files",
+      "ui-skin",
+      "ground"
+    ],
+    "related_bugs": [
+      "bug-008"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-05T17:46:00+08:00"
+  },
+  {
+    "id": "bug-081",
+    "timestamp": "2026-07-06T01:19:17.665Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "7 lines replaced/restructured",
+    "fix": "Rewrote 7→3 lines (7 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-06T01:19:17.665Z"
+  },
+  {
+    "id": "bug-082",
+    "timestamp": "2026-07-06T01:32:43.238Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Data/CharacterModels.cs",
+    "root_cause": "11 lines replaced/restructured",
+    "fix": "Rewrote 41→114 lines (11 removed) | Also: if (aabb.Size.Y > 0.0001f); float s = targetHeight / aabb.Size.Y;",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-06T01:34:54.318Z"
+  },
+  {
+    "id": "bug-083",
+    "timestamp": "2026-07-06T01:33:07.028Z",
+    "error_message": "Wrong reference: Map should be KayMap",
+    "file": "client/AetherwingGodot/scripts/Data/CharacterModels.cs",
+    "root_cause": "Used \"Map\" instead of \"KayMap\"",
+    "fix": "Changed Map → KayMap",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 3,
+    "last_seen": "2026-07-06T01:33:13.133Z"
+  },
+  {
+    "id": "bug-084",
+    "timestamp": "2026-07-06T01:33:26.674Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Map/PlayerController.cs",
+    "root_cause": "3 lines replaced/restructured",
+    "fix": "Rewrote 4→4 lines (3 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-06T01:33:26.674Z"
+  },
+  {
+    "id": "bug-085",
+    "timestamp": "2026-07-06T01:36:08.024Z",
+    "error_message": "Incorrect value in code",
+    "file": "client/AetherwingGodot/scripts/Tests/TsmCharTest.cs",
+    "root_cause": "Had \"chars/zhanchi/zhanchi.fbm/zhanchi\"",
+    "fix": "Changed to \"chars/{cn}/{cn}.fbm/{cn}\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-06T01:36:09.508Z"
+  },
+  {
+    "id": "bug-086",
+    "timestamp": "2026-07-06T01:37:28.731Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Map/MapBootstrap.cs",
+    "root_cause": "5 lines replaced/restructured",
+    "fix": "Rewrote 7→3 lines (5 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-06T01:37:28.731Z"
+  },
+  {
+    "id": "bug-087",
+    "timestamp": "2026-07-06T02:14:36.915Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Data/CharacterModels.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-06T02:14:36.915Z"
+  },
+  {
+    "id": "bug-088",
+    "timestamp": "2026-07-06T02:14:59.041Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleUnitView.cs",
+    "root_cause": "3 lines replaced/restructured",
+    "fix": "Rewrote 13→18 lines (3 removed) | Also: _body = SpriteLoader.CreateWorldSprite(this, tex, ; _body.Name = \"Body\";",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-06T02:15:08.824Z"
+  },
+  {
+    "id": "bug-089",
+    "timestamp": "2026-07-06T02:15:13.732Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleUnitView.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check) | Also: if (_anim != null && _deadClip != null && IsInstanceValid(_a; _anim.Play(_deadClip, customBlend: 0.1); // 死亡动画停在末帧（不接待机）",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-06T02:15:20.468Z"
+  },
+  {
+    "id": "bug-090",
+    "timestamp": "2026-07-06T02:16:09.051Z",
+    "error_message": "Wrong reference: Length should be Count",
+    "file": "client/AetherwingGodot/scripts/Data/CharacterModels.cs",
+    "root_cause": "Used \"Length\" instead of \"Count\"",
+    "fix": "Changed Length → Count",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-06T02:16:09.051Z"
+  },
+  {
+    "id": "bug-071",
+    "timestamp": "2026-07-06T11:30:00Z",
+    "error_message": "战斗场景中 tsm 3D 单位渲染为纯黑剪影（地图场景正常）",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleSceneBootstrap.cs",
+    "root_cause": "Godot 4 Environment.AmbientLightSource 默认=Background：BGMode.Color 时环境光取背景色。战斗背景是深紫(0.08,0.05,0.12)≈黑，设置 AmbientLightColor=White 完全不生效；地图之前\"看起来正常\"只是因为背景天蓝较亮",
+    "fix": "显式设 AmbientLightSource=AmbientSource.Color 让 AmbientLightColor 生效，并补 DirectionalLight3D；凡是场景里有受光材质（tsm/KayKit 模型），环境光源必须显式指定",
+    "tags": [
+      "godot",
+      "lighting",
+      "environment",
+      "ambient",
+      "battle"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-06T11:30:00Z"
+  },
+  {
+    "id": "bug-092",
+    "timestamp": "2026-07-06T07:02:38.011Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Data/CharacterModels.cs",
+    "root_cause": "4 lines replaced/restructured",
+    "fix": "Rewrote 7→13 lines (4 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-06T07:02:38.011Z"
+  },
+  {
+    "id": "bug-093",
+    "timestamp": "2026-07-06T07:04:23.695Z",
+    "error_message": "Incorrect value in code",
+    "file": "client/AetherwingGodot/scripts/Data/CharacterModels.cs",
+    "root_cause": "Had \"shiniu\"",
+    "fix": "Changed to \"huanxiong\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-06T07:04:23.695Z"
+  },
+  {
+    "id": "bug-094",
+    "timestamp": "2026-07-06T07:05:37.59Z",
+    "error_message": "Incorrect value in code",
+    "file": "client/AetherwingGodot/scripts/Tests/MonsterShowcaseTest.cs",
+    "root_cause": "Had \"app_mob_thornrabbit\"",
+    "fix": "Changed to \"app_mob_windsprite\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-06T07:05:37.59Z"
+  },
+  {
+    "id": "bug-095",
+    "timestamp": "2026-07-06T07:51:56.915Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Data/CharacterModels.cs",
+    "root_cause": "6 lines replaced/restructured",
+    "fix": "Rewrote 24→38 lines (6 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-06T07:51:56.915Z"
+  },
+  {
+    "id": "bug-096",
+    "timestamp": "2026-07-06T07:52:10.749Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Map/MapBootstrap.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-06T07:52:10.749Z"
+  },
+  {
+    "id": "bug-097",
+    "timestamp": "2026-07-10T01:17:09.084Z",
+    "error_message": "Missing error handling in void",
+    "file": "C:/Users/slu5szh/.claude/plans/godot-3d-q-1-20-5-6-0-5-0-5-2-3-2-5-3-q-moonlit-crayon.md",
+    "root_cause": "Code path had no error handling — exceptions would propagate uncaught",
+    "fix": "Added try/catch block",
+    "tags": [
+      "auto-detected",
+      "error-handling",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T01:17:09.084Z"
+  },
+  {
+    "id": "bug-098",
+    "timestamp": "2026-07-10T05:40:29.225Z",
+    "error_message": "Significant refactor of ",
+    "file": "server/Aetherwing.Core/Battle/DamageCalculator.cs",
+    "root_cause": "2 lines replaced/restructured",
+    "fix": "Rewrote 10→13 lines (2 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T05:40:29.225Z"
+  },
+  {
+    "id": "bug-099",
+    "timestamp": "2026-07-10T05:40:41.222Z",
+    "error_message": "Wrong return value",
+    "file": "server/Aetherwing.Core/Battle/DamageCalculator.cs",
+    "root_cause": "Was returning: new DamageResult(Math.Max(1, (int)Math.Round(raw))",
+    "fix": "Now returns: new DamageResult(Math.Max(1, (int)Math.Round(raw))",
+    "tags": [
+      "auto-detected",
+      "return-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T05:40:41.222Z"
+  },
+  {
+    "id": "bug-100",
+    "timestamp": "2026-07-10T05:42:53.604Z",
+    "error_message": "Wrong condition in logic",
+    "file": "server/Aetherwing.Core/Config/ConfigDatabase.cs",
+    "root_cause": "Condition was: if (!Skills.ContainsKey(s)",
+    "fix": "Changed to: if (!Battle.ElementSystem.ValidNames.Contains(sect.Ele)",
+    "tags": [
+      "auto-detected",
+      "logic-fix",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-10T05:43:55.768Z"
+  },
+  {
+    "id": "bug-101",
+    "timestamp": "2026-07-10T05:43:04.647Z",
+    "error_message": "Null/undefined access in ",
+    "file": "server/Aetherwing.Core/Config/ConfigDatabase.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check) | Also: if (map.MapType is not (\"field\" or \"city\" or \"sect\")); errors.Add($\"地图 {map.Id} 的 mapType 非法: {map.MapType}（field|c | Also: bool isAdventure = q.Trigger == \"adventure\";; // 奇遇任务系统直发，无 giver NPC；提交 NPC 可留空（自动结算）",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 3,
+    "last_seen": "2026-07-10T05:43:37.15Z"
+  },
+  {
+    "id": "bug-102",
+    "timestamp": "2026-07-10T05:44:15.079Z",
+    "error_message": "Null/undefined access in ",
+    "file": "server/Aetherwing.Core/Formulas/GameFormulas.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T05:44:15.079Z"
+  },
+  {
+    "id": "bug-103",
+    "timestamp": "2026-07-10T05:47:12.1Z",
+    "error_message": "Missing guard clause",
+    "file": "server/Aetherwing.Api/Services/QuestLogic.cs",
+    "root_cause": "No early return/throw for edge case: character.Level < def.MinLevel",
+    "fix": "Added guard clause: if (character.Level < def.MinLevel)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T05:47:12.1Z"
+  },
+  {
+    "id": "bug-104",
+    "timestamp": "2026-07-10T05:47:21.203Z",
+    "error_message": "Wrong condition in logic",
+    "file": "server/Aetherwing.Api/Services/QuestLogic.cs",
+    "root_cause": "Condition was: if (mine.ContainsKey(def.Id)",
+    "fix": "Changed to: if (def.Trigger == \"adventure\")",
+    "tags": [
+      "auto-detected",
+      "logic-fix",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T05:47:21.203Z"
+  },
+  {
+    "id": "bug-105",
+    "timestamp": "2026-07-10T05:48:11.282Z",
+    "error_message": "Null/undefined access in ",
+    "file": "server/Aetherwing.Api/Controllers/BattleController.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T05:48:11.282Z"
+  },
+  {
+    "id": "bug-106",
+    "timestamp": "2026-07-10T05:54:54.497Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/configs/pets.json",
+    "root_cause": "Had \"description\"",
+    "fix": "Changed to \"element\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "json"
+    ],
+    "related_bugs": [],
+    "occurrences": 5,
+    "last_seen": "2026-07-10T05:55:07.173Z"
+  },
+  {
+    "id": "bug-107",
+    "timestamp": "2026-07-10T05:55:08.044Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/Aetherwing.Api/Services/SeedData.cs",
+    "root_cause": "Had \"warrior\"",
+    "fix": "Changed to \"char_metal_m\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T05:55:08.044Z"
+  },
+  {
+    "id": "bug-108",
+    "timestamp": "2026-07-10T05:55:49.306Z",
+    "error_message": "Wrong reference: sin_triplestab should be yao_wansuo",
+    "file": "server/Aetherwing.Tests/BattleEngineTests.cs",
+    "root_cause": "Used \"sin_triplestab\" instead of \"yao_wansuo\"",
+    "fix": "Changed sin_triplestab → yao_wansuo",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 6,
+    "last_seen": "2026-07-10T05:55:55.466Z"
+  },
+  {
+    "id": "bug-109",
+    "timestamp": "2026-07-10T05:58:16.389Z",
+    "error_message": "Significant refactor of ",
+    "file": "server/Aetherwing.Api/Services/BattleService.cs",
+    "root_cause": "62 lines replaced/restructured",
+    "fix": "Rewrote 88→11 lines (62 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T05:58:16.389Z"
+  },
+  {
+    "id": "bug-110",
+    "timestamp": "2026-07-10T06:02:27.729Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/smoke-test.ps1",
+    "root_cause": "Had \"warrior\"",
+    "fix": "Changed to \"char_metal_m\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "ps1"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T06:02:27.729Z"
+  },
+  {
+    "id": "bug-111",
+    "timestamp": "2026-07-10T06:02:41.387Z",
+    "error_message": "Wrong condition in logic",
+    "file": "server/smoke-test.ps1",
+    "root_cause": "Condition was: if ($failed -eq 0)",
+    "fix": "Changed to: if ($step.data.triggered)",
+    "tags": [
+      "auto-detected",
+      "logic-fix",
+      "ps1"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T06:02:41.387Z"
+  },
+  {
+    "id": "bug-112",
+    "timestamp": "2026-07-10T06:06:57.225Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Data/CharacterModels.cs",
+    "root_cause": "5 lines replaced/restructured",
+    "fix": "Rewrote 5→13 lines (5 removed) | Also: [\"app_class_warrior\"] = \"Knight\",; [\"app_class_mage\"] = \"Mage\",",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-10T06:07:01.286Z"
+  },
+  {
+    "id": "bug-113",
+    "timestamp": "2026-07-10T06:07:38.121Z",
+    "error_message": "Incorrect value in code",
+    "file": "client/AetherwingGodot/scripts/Data/ConfigLoader.cs",
+    "root_cause": "Had \"classes.json\"",
+    "fix": "Changed to \"sects.json\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T06:07:38.121Z"
+  },
+  {
+    "id": "bug-114",
+    "timestamp": "2026-07-10T06:07:45.727Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Data/ConfigLoader.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T06:07:45.727Z"
+  },
+  {
+    "id": "bug-115",
+    "timestamp": "2026-07-10T06:09:28.518Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Map/MapBootstrap.cs",
+    "root_cause": "12 lines replaced/restructured",
+    "fix": "Rewrote 32→20 lines (12 removed) | Also: string bgName = MapId switch; {",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-10T06:09:38.168Z"
+  },
+  {
+    "id": "bug-116",
+    "timestamp": "2026-07-10T06:10:08.258Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T06:10:08.258Z"
+  },
+  {
+    "id": "bug-117",
+    "timestamp": "2026-07-10T06:11:06.981Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleUnitView.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check) | Also: /// <summary>变异染色：把模型全部表面材质乘上五行色（tsm 材质是 Unshaded + 贴图，乘色即变调; private static void TintMeshes(Node root, Color tint)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-10T06:11:17.975Z"
+  },
+  {
+    "id": "bug-118",
+    "timestamp": "2026-07-10T06:11:41.657Z",
+    "error_message": "Missing error handling in void",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleDirector.cs",
+    "root_cause": "Code path had no error handling — exceptions would propagate uncaught",
+    "fix": "Added try/catch block",
+    "tags": [
+      "auto-detected",
+      "error-handling",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T06:11:41.657Z"
+  },
+  {
+    "id": "bug-119",
+    "timestamp": "2026-07-10T06:17:38.357Z",
+    "error_message": "Missing guard clause",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "No early return/throw for edge case: len2 < 0.0001f",
+    "fix": "Added guard clause: if (len2 < 0.0001f)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T06:17:38.357Z"
+  },
+  {
+    "id": "bug-120",
+    "timestamp": "2026-07-10T13:54:08.062Z",
+    "error_message": "Wrong condition in logic",
+    "file": "client/AetherwingGodot/scripts/Tests/BattleScreenshotTest.cs",
+    "root_cause": "Condition was: if (string.IsNullOrEmpty(groupId)",
+    "fix": "Changed to: if (map.monsterSpawns == null || map.monsterSpawns.Cou)",
+    "tags": [
+      "auto-detected",
+      "logic-fix",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T13:54:08.062Z"
+  },
+  {
+    "id": "bug-121",
+    "timestamp": "2026-07-10T13:57:54.055Z",
+    "error_message": "Significant refactor of ",
+    "file": "docs/GDD-NiMing-Plan.md",
+    "root_cause": "16 lines replaced/restructured",
+    "fix": "Rewrote 17→17 lines (16 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T13:57:54.055Z"
+  },
+  {
+    "id": "bug-122",
+    "timestamp": "2026-07-10T13:59:26.05Z",
+    "error_message": "BattleScreenshotTest: System.ArgumentOutOfRangeException: Index was out of range (monsterSpawns[0])",
+    "file": "client/AetherwingGodot/scripts/Tests/BattleScreenshotTest.cs",
+    "root_cause": "EncounterScreenshotTest 把 demo 角色 Move 到暗雷图 map_chengnan（monsterSpawns 为空数组），BattleScreenshotTest 无条件取 monsterSpawns[0] 越界——截图测试之间通过服务端角色状态隐式耦合",
+    "fix": "测试自愈：当前地图无明雷怪点时先 GameApi.Move 回 map_starter 再取怪点；凡依赖 demo 角色所在图的测试都应自带前置搬运",
+    "tags": [
+      "test-fragility",
+      "godot",
+      "encounter"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T13:59:26.05Z"
+  },
+  {
+    "id": "bug-123",
+    "timestamp": "2026-07-10T13:59:26.05Z",
+    "error_message": "生态模板散布把大树压在出生点/行走走廊上，玩家立绘被树冠完全遮挡",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "点位避让只用固定 3m 半径判到\"点\"，没考虑模型自身尺寸（9-13m 树冠半径远超 3m），也没保护出生点↔传送门的实际行走路径",
+    "fix": "避让半径改为 3m + size×0.45（按模型尺寸放大）；新增走廊避让：出生点↔各传送门连线段两侧 clearance 内不落装饰（DistToSegment 点到线段距离）",
+    "tags": [
+      "map-decorator",
+      "scatter",
+      "godot"
+    ],
+    "related_bugs": [
+      "bug-046"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T13:59:26.05Z"
+  },
+  {
+    "id": "bug-124",
+    "timestamp": "2026-07-10T14:22:54.175Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/configs/quests.json",
+    "root_cause": "Had \"收集 4 片蚀影残片，交给霄垠城的卫队长凌霜。\"",
+    "fix": "Changed to \"收集 4 片蚀影残片，交给承天城的卫队长凌霜。\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "json"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-10T14:23:03.062Z"
+  },
+  {
+    "id": "bug-125",
+    "timestamp": "2026-07-10T14:23:50.31Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/configs/items.json",
+    "root_cause": "Had \"使用后传送回霄垠城。\"",
+    "fix": "Changed to \"使用后传送回承天城。\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "json"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T14:23:50.31Z"
+  },
+  {
+    "id": "bug-126",
+    "timestamp": "2026-07-10T14:23:56.702Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/configs/npcs.json",
+    "root_cause": "Had \"孩子，星羽契约既是天赋，也是责任。\"",
+    "fix": "Changed to \"孩子，命星空白不是诅咒，是自由。\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "json"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-10T14:24:04.003Z"
+  },
+  {
+    "id": "bug-127",
+    "timestamp": "2026-07-10T14:26:51.487Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Map/BiomeLibrary.cs",
+    "root_cause": "3 lines replaced/restructured",
+    "fix": "Rewrote 26→31 lines (3 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T14:26:51.487Z"
+  },
+  {
+    "id": "bug-128",
+    "timestamp": "2026-07-10T14:26:56.294Z",
+    "error_message": "Missing guard clause",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "No early return/throw for edge case: name == null",
+    "fix": "Added guard clause: if (name == null)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T14:26:56.294Z"
+  },
+  {
+    "id": "bug-129",
+    "timestamp": "2026-07-10T14:27:40.37Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Map/MapBootstrap.cs",
+    "root_cause": "2 lines replaced/restructured",
+    "fix": "Rewrote 16→25 lines (2 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T14:27:40.37Z"
+  },
+  {
+    "id": "bug-130",
+    "timestamp": "2026-07-10T14:28:20.632Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Map/MapBootstrap.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T14:28:20.632Z"
+  },
+  {
+    "id": "bug-131",
+    "timestamp": "2026-07-10T14:50:23.361Z",
+    "error_message": "Significant refactor of ",
+    "file": "docs/GDD-NiMing-Plan.md",
+    "root_cause": "6 lines replaced/restructured",
+    "fix": "Rewrote 6→6 lines (6 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T14:50:23.361Z"
+  },
+  {
+    "id": "bug-132",
+    "timestamp": "2026-07-10T14:50:54.910Z",
+    "error_message": "desert 生态部分 tsm 模型渲染为纯黑剪影（shanshi_desert_02/042/045/047、longgu_desert_*、shu_desert_01）",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs; server/configs/decor_templates.json",
+    "root_cause": "这些 FBX 引用的 tga 贴图内容本身是黑色（疑为夜景/发光通道贴图错位），Unshaded 材质直接显示贴图=黑块；FixMaterials 的 albedoColor 亮度兜底无效（黑来自贴图内容非材质颜色）",
+    "fix": "从 decor_templates desert 模板剔除黑贴图模型，只保留 DecorLineupTest 陈列确认正常的（shanshi_desert_01/10/11/041 + huacao 全系 + maowu/fengche/yuanpan/tuiche）；新增 DecorLineupTest（TSM_DIR 环境变量传子目录）作为新素材入库前的强制认脸质检",
+    "tags": [
+      "tsm-assets",
+      "black-texture",
+      "decor",
+      "godot"
+    ],
+    "related_bugs": [
+      "bug-047",
+      "bug-046"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T14:50:54.910Z"
+  },
+  {
+    "id": "bug-133",
+    "timestamp": "2026-07-10T23:35:22.909Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/configs/classes.json",
+    "root_cause": "Had \"tie_duanyue\"",
+    "fix": "Changed to \"tie_duanjin\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "json"
+    ],
+    "related_bugs": [],
+    "occurrences": 12,
+    "last_seen": "2026-07-10T23:36:09.603Z"
+  },
+  {
+    "id": "bug-134",
+    "timestamp": "2026-07-10T23:36:48.210Z",
+    "error_message": "Wrong reference: hai_binghai should be hai_bingfeng",
+    "file": "server/Aetherwing.Tests/BattleEngineTests.cs",
+    "root_cause": "Used \"hai_binghai\" instead of \"hai_bingfeng\"",
+    "fix": "Changed hai_binghai → hai_bingfeng",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 3,
+    "last_seen": "2026-07-10T23:36:56.436Z"
+  },
+  {
+    "id": "bug-135",
+    "timestamp": "2026-07-10T23:37:00.957Z",
+    "error_message": "Significant refactor of ",
+    "file": "server/smoke-test.ps1",
+    "root_cause": "2 lines replaced/restructured",
+    "fix": "Rewrote 3→5 lines (2 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "ps1"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T23:37:00.957Z"
+  },
+  {
+    "id": "bug-136",
+    "timestamp": "2026-07-10T23:40:08.180Z",
+    "error_message": "Wrong reference: 790 should be 900",
+    "file": "client/AetherwingGodot/scripts/UI/WorldHud.cs",
+    "root_cause": "Used \"790\" instead of \"900\"",
+    "fix": "Changed 790 → 900",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T23:40:08.180Z"
+  },
+  {
+    "id": "bug-137",
+    "timestamp": "2026-07-10T23:40:12.647Z",
+    "error_message": "Incorrect value in code",
+    "file": "client/AetherwingGodot/scripts/UI/WorldHud.cs",
+    "root_cause": "Had \"宠物\"",
+    "fix": "Changed to \"技能\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-10T23:40:12.647Z"
+  },
+  {
+    "id": "bug-138",
+    "timestamp": "2026-07-11T13:25:22.155Z",
+    "error_message": "Significant refactor of ",
+    "file": "docs/GDD-NiMing-Plan.md",
+    "root_cause": "3 lines replaced/restructured",
+    "fix": "Rewrote 5→5 lines (3 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-11T13:25:22.155Z"
+  },
+  {
+    "id": "bug-072",
+    "timestamp": "2026-07-12T19:48:00+08:00",
+    "error_message": "并行生图后处理时 process_generated_art.py 从共享 generated_images 目录选择最新文件，可能把别的生成结果写入当前 output",
+    "file": ".wolf/process_generated_art.py",
+    "root_cause": "并行任务共用 generated-root，而脚本按修改时间选择最新图片，源图与 manifest 条目之间没有隔离",
+    "fix": "停止并行队列，作废受影响输出；后续按 output_hint 将每张源图复制到独立临时目录后再调用后处理脚本",
+    "tags": [
+      "imagegen",
+      "parallel",
+      "race-condition",
+      "art-pipeline"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-12"
+  },
+  {
+    "id": "bug-073",
+    "timestamp": "2026-07-13T10:03:00+08:00",
+    "error_message": "lineup 首次使用 --headless 时 dummy renderer 无法读取 viewport texture，截图抛 NullReferenceException",
+    "file": "client/AetherwingGodot/scripts/Tests/MonsterShowcaseTest.cs",
+    "root_cause": "Godot headless dummy renderer 不创建可读的 viewport texture",
+    "fix": "改用正常 Vulkan 渲染运行同一测试场景，12/12 资源加载并成功保存截图",
+    "tags": [
+      "godot",
+      "lineup",
+      "screenshot",
+      "headless"
+    ],
+    "related_bugs": [
+      "bug-048"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-13"
+  },
+  {
+    "id": "bug-141",
+    "timestamp": "2026-07-14T04:58:37.879Z",
+    "error_message": "5新主城+2新野外的场景概念图(scene_chengnan/luoxia/qingwu/yanming/baitie/xuanshui)已按manifest v2生成落盘, 但地图背景仍显示旧的通用图",
+    "file": "client/AetherwingGodot/scripts/Map/BiomeLibrary.cs",
+    "root_cause": "BiomeLibrary.Backdrop(biome) 只按生态大类(village/city/cave/其他)返回幕布图名, 不感知具体mapId; 阶段2为消灭mapId硬编码做的生态模板重构, 副作用是阶段3新生成的地图专属场景图完全没有引用入口, 落盘即死资产",
+    "fix": "Backdrop 加 mapId 参数, 先查 MapBackdropOverrides 字典(6个新地图id→专属scene图), 未命中再回退原biome默认表; MapBootstrap.BuildCamera 调用处传入 MapId; AllMapsScreenshotTest 截图确认 map_chengnan/xuanshui 等背景已替换为专属图",
+    "tags": [
+      "art-pipeline",
+      "dead-asset",
+      "biome",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T04:58:37.879Z"
+  },
+  {
+    "id": "bug-142",
+    "timestamp": "2026-07-14T05:01:02.617Z",
+    "error_message": "Significant refactor of ",
+    "file": "docs/GDD-NiMing-Plan.md",
+    "root_cause": "2 lines replaced/restructured",
+    "fix": "Rewrote 3→3 lines (2 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T05:01:02.617Z"
+  },
+  {
+    "id": "bug-143",
+    "timestamp": "2026-07-14T05:15:24.366Z",
+    "error_message": "Significant refactor of ",
+    "file": "docs/GDD-NiMing-Plan.md",
+    "root_cause": "2 lines replaced/restructured",
+    "fix": "Rewrote 3→3 lines (2 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T05:15:24.366Z"
+  },
+  {
+    "id": "bug-144",
+    "timestamp": "2026-07-14T06:45:12.502Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/Aetherwing.Tests/BalanceSimTests.cs",
+    "root_cause": "Had \"  …другие {outliers.Count - 30} 条略\"",
+    "fix": "Changed to \"  …其余 {outliers.Count - 30} 条略\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T06:45:12.502Z"
+  },
+  {
+    "id": "bug-145",
+    "timestamp": "2026-07-14T07:38:58.224Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/configs/skills.json",
+    "root_cause": "Had \"debuff_speed_down_25\"",
+    "fix": "Changed to \"debuff_vine_bind\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "json"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-14T07:39:04.381Z"
+  },
+  {
+    "id": "bug-146",
+    "timestamp": "2026-07-14T07:59:09.965Z",
+    "error_message": "Incorrect value in code",
+    "file": "docs/GDD-NiMing-Plan.md",
+    "root_cause": "Had \"辅助向角色离不开队友\"",
+    "fix": "Changed to \"小幅提升power值\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T07:59:09.965Z"
+  },
+  {
+    "id": "bug-147",
+    "timestamp": "2026-07-14T12:06:49.054Z",
+    "error_message": "Significant refactor of ",
+    "file": "server/Aetherwing.Api/Services/EncounterService.cs",
+    "root_cause": "4 lines replaced/restructured",
+    "fix": "Rewrote 36→45 lines (4 removed) | Also: // 节流：判定间隔过短 / 免战窗口内 → 不判定（不计 miss）; if ((now - state.LastCheckAt).TotalSeconds < cfg.M",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-14T12:07:35.927Z"
+  },
+  {
+    "id": "bug-148",
+    "timestamp": "2026-07-14T12:08:19.742Z",
+    "error_message": "Wrong reference: state should be posState",
+    "file": "server/Aetherwing.Api/Services/EncounterService.cs",
+    "root_cause": "Used \"state\" instead of \"posState\"",
+    "fix": "Changed state → posState",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T12:08:19.742Z"
+  },
+  {
+    "id": "bug-149",
+    "timestamp": "2026-07-14T12:21:15.079Z",
+    "error_message": "Incorrect value in code",
+    "file": "docs/GDD-NiMing-Plan.md",
+    "root_cause": "Had \"触发次数\"",
+    "fix": "Changed to `encounters.json`",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T12:21:15.079Z"
+  },
+  {
+    "id": "bug-150",
+    "timestamp": "2026-07-14T14:10:09.854Z",
+    "error_message": "Null/undefined access in ",
+    "file": "server/Aetherwing.Core/Config/ConfigDatabase.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T14:10:09.854Z"
+  },
+  {
+    "id": "bug-151",
+    "timestamp": "2026-07-14T14:12:35.077Z",
+    "error_message": "Missing guard clause",
+    "file": "server/Aetherwing.Api/Services/PetLogic.cs",
+    "root_cause": "No early return/throw for edge case: def.EvolvesToId == null",
+    "fix": "Added guard clause: if (def.EvolvesToId == null)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T14:12:35.077Z"
+  },
+  {
+    "id": "bug-152",
+    "timestamp": "2026-07-14T14:12:55.010Z",
+    "error_message": "Null/undefined access in ",
+    "file": "server/Aetherwing.Api/Services/PetLogic.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T14:12:55.010Z"
+  },
+  {
+    "id": "bug-153",
+    "timestamp": "2026-07-14T14:14:12.467Z",
+    "error_message": "Missing guard clause",
+    "file": "server/Aetherwing.Api/Controllers/PetController.cs",
+    "root_cause": "No early return/throw for edge case: slot.Quantity == 0",
+    "fix": "Added guard clause: if (slot.Quantity == 0)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T14:14:12.467Z"
+  },
+  {
+    "id": "bug-154",
+    "timestamp": "2026-07-14T14:31:11.630Z",
+    "error_message": "Missing await",
+    "file": "client/AetherwingGodot/scripts/UI/PetPanel.cs",
+    "root_cause": "Async call without await — returned Promise instead of value",
+    "fix": "Added await to async call",
+    "tags": [
+      "auto-detected",
+      "async-fix",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T14:31:11.630Z"
+  },
+  {
+    "id": "bug-155",
+    "timestamp": "2026-07-14T23:52:40.738Z",
+    "error_message": "Significant refactor of ",
+    "file": "dist/Aetherwing-Demo/说明-README.txt",
+    "root_cause": "3 lines replaced/restructured",
+    "fix": "Rewrote 6→13 lines (3 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "txt"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-14T23:52:40.738Z"
+  },
+  {
+    "id": "bug-156",
+    "timestamp": "2026-07-15T01:27:05.702Z",
+    "error_message": "Incorrect value in code",
+    "file": "client/AetherwingGodot/scripts/Tests/EmptyStateShotTest.cs",
+    "root_cause": "Had \"http://localhost:5000\"",
+    "fix": "Changed to \"http://localhost:5099\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-15T01:28:29.162Z"
+  },
+  {
+    "id": "bug-157",
+    "timestamp": "2026-07-15T05:38:14.412Z",
+    "error_message": "Incorrect value in code",
+    "file": "client/AetherwingGodot/scripts/Tests/EmptyStateShotTest.cs",
+    "root_cause": "Had \"http://localhost:5000\"",
+    "fix": "Changed to \"http://localhost:5099\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 2,
+    "last_seen": "2026-07-15T05:39:46.911Z"
+  },
+  {
+    "id": "bug-158",
+    "timestamp": "2026-07-17T00:20:34.950Z",
+    "error_message": "Wrong condition in logic",
+    "file": "client/AetherwingGodot/scripts/Data/CharacterModels.cs",
+    "root_cause": "Condition was: if (appearanceId == null)",
+    "fix": "Changed to: if (appearanceId == null || Prefer2D)",
+    "tags": [
+      "auto-detected",
+      "logic-fix",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-17T00:20:34.950Z"
+  },
+  {
+    "id": "bug-159",
+    "timestamp": "2026-07-17T00:20:40.995Z",
+    "error_message": "Missing guard clause",
+    "file": "client/AetherwingGodot/scripts/Data/CharacterModels.cs",
+    "root_cause": "No early return/throw for edge case: Prefer2D",
+    "fix": "Added guard clause: if (Prefer2D)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-17T00:20:40.995Z"
+  },
+  {
+    "id": "bug-160",
+    "timestamp": "2026-07-17T00:00:00.000Z",
+    "error_message": "接通 PREFER_2D_ART 截图对比后发现：地图上 NPC 的 2D billboard 严重扭曲/挤扁到看不清，玩家角色用同一份 SpriteLoader.CreateWorldSprite 却渲染正常",
+    "file": "client/AetherwingGodot/scripts/Map/MapBootstrap.cs, scripts/Data/SpriteLoader.cs",
+    "root_cause": "未完全坐实，怀疑：NPC 用的是正方形半身像(1024x1024，实际落盘512x512)，CreateWorldSprite 按 height=2.2 等比缩放后宽度也是2.2m(=height*texW/texH)，比玩家用的 1024x1536 竖版立绘(宽约1.47m)宽得多；CameraRig 45度俯视相机始终对准玩家(玩家永远在画面正中，off-axis误差最小)，而 NPC 分布在场景各处、相对相机视线是偏轴的——偏轴+宽幅方形 billboard 叠加 FixedY 只补偿相机方位角、不补偿俯仰角，透视错切被放大，读出来就像整张脸被拍扁/转向。玩家立绘因为窄(竖版)且永远居中，同样的机制下畸变不明显。",
+    "fix": "已修复(2026-07-20)：①NPC 全部重出为 1024×1536 竖版全身站姿（chibi2 批次）；②SpriteLoader.CreateWorldSprite 公告板从 FixedY 改为 Enabled(全朝向相机)——FixedY 直立版在 45° 俯视相机画面近处/边缘会被垂直透视压扁，全 billboard 任何屏幕位置不变形。MapScreenshotTest 验证玩家/村长/驯灵人三处位置均无畸变。",
+    "tags": [
+      "2.5d",
+      "billboard",
+      "sprite3d",
+      "npc",
+      "camera-perspective",
+      "art-pipeline"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T02:30:00Z"
+  },
+  {
+    "id": "bug-161",
+    "timestamp": "2026-07-20T00:30:25.804Z",
+    "error_message": "Significant refactor of ",
+    "file": "server/Aetherwing.Core/Battle/SkillExecutor.cs",
+    "root_cause": "4 lines replaced/restructured",
+    "fix": "Rewrote 12→14 lines (4 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:30:25.804Z"
+  },
+  {
+    "id": "bug-162",
+    "timestamp": "2026-07-20T00:33:15.351Z",
+    "error_message": "Null/undefined access in ",
+    "file": "server/Aetherwing.Api/Services/BattleService.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:33:15.351Z"
+  },
+  {
+    "id": "bug-163",
+    "timestamp": "2026-07-20T00:33:28.055Z",
+    "error_message": "Null/undefined access in ",
+    "file": "server/Aetherwing.Api/Controllers/BattleController.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:33:28.055Z"
+  },
+  {
+    "id": "bug-164",
+    "timestamp": "2026-07-20T00:34:18.079Z",
+    "error_message": "Missing guard clause",
+    "file": "server/Aetherwing.Api/Controllers/BattleController.cs",
+    "root_cause": "No early return/throw for edge case: code != 0",
+    "fix": "Added guard clause: if (code != 0)",
+    "tags": [
+      "auto-detected",
+      "guard-clause",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:34:18.079Z"
+  },
+  {
+    "id": "bug-165",
+    "timestamp": "2026-07-20T00:44:34.977Z",
+    "error_message": "Significant refactor of ",
+    "file": "docs/art-style-bible.md",
+    "root_cause": "3 lines replaced/restructured",
+    "fix": "Rewrote 12→28 lines (3 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "md"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:44:34.977Z"
+  },
+  {
+    "id": "bug-166",
+    "timestamp": "2026-07-20T00:47:22.645Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Core/GameManager.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:47:22.645Z"
+  },
+  {
+    "id": "bug-167",
+    "timestamp": "2026-07-20T00:47:43.137Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Map/EncounterTracker.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:47:43.137Z"
+  },
+  {
+    "id": "bug-168",
+    "timestamp": "2026-07-20T00:49:19.049Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleHud.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:49:19.049Z"
+  },
+  {
+    "id": "bug-169",
+    "timestamp": "2026-07-20T00:49:59.130Z",
+    "error_message": "Missing error handling in void",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleDirector.cs",
+    "root_cause": "Code path had no error handling — exceptions would propagate uncaught",
+    "fix": "Added try/catch block",
+    "tags": [
+      "auto-detected",
+      "error-handling",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:49:59.130Z"
+  },
+  {
+    "id": "bug-170",
+    "timestamp": "2026-07-20T00:51:35.300Z",
+    "error_message": "Significant refactor of ",
+    "file": "server/smoke-test.ps1",
+    "root_cause": "8 lines replaced/restructured",
+    "fix": "Rewrote 14→25 lines (8 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "ps1"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:51:35.300Z"
+  },
+  {
+    "id": "bug-171",
+    "timestamp": "2026-07-20T00:52:45.204Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleDirector.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:52:45.204Z"
+  },
+  {
+    "id": "bug-172",
+    "timestamp": "2026-07-20T00:55:16.996Z",
+    "error_message": "Wrong reference: Label3D should be MeshInstance3D",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleDirector.cs",
+    "root_cause": "Used \"Label3D\" instead of \"MeshInstance3D\"",
+    "fix": "Changed Label3D → MeshInstance3D",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:55:16.996Z"
+  },
+  {
+    "id": "bug-173",
+    "timestamp": "2026-07-20T00:57:15.306Z",
+    "error_message": "Wrong operator: == should be !=",
+    "file": "client/AetherwingGodot/scripts/Data/CharacterModels.cs",
+    "root_cause": "Used \"==\" instead of \"!=\"",
+    "fix": "Changed operator == → !=",
+    "tags": [
+      "auto-detected",
+      "operator-fix",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T00:57:15.306Z"
+  },
+  {
+    "id": "bug-174",
+    "timestamp": "2026-07-20T01:00:00Z",
+    "error_message": "codex exec 挂起零输出：trivial 提示词 180 秒无任何 stdout/stderr",
+    "file": "(环境) codex CLI 0.144.6",
+    "root_cause": "codex exec 检测到 stdin 是管道（非TTY）就阻塞等待 stdin EOF；工具环境 stdin 永不关闭 → 永久挂起",
+    "fix": "必须显式关闭/重定向 stdin：cmd /c \"codex exec ... < NUL\" 或 codex exec - < promptfile；npm CLI 与 Desktop 共享 ~/.codex/auth.json 登录态；公司网络需设 HTTP(S)_PROXY=10.8.136.209:3128",
+    "tags": [
+      "codex",
+      "cli",
+      "stdin",
+      "hang",
+      "proxy"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T01:00:00Z"
+  },
+  {
+    "id": "bug-175",
+    "timestamp": "2026-07-20T01:05:00Z",
+    "error_message": "交互战斗目标标记 Label3D ▼ 不渲染（截图中完全不可见）",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleDirector.cs",
+    "root_cause": "Godot 默认字体缺 U+25BC(▼) 字形，Label3D 静默渲染为空；中文字形正常所以名字标签无恙",
+    "fix": "改用 MeshInstance3D(TorusMesh 压扁) 红色 Unshaded 地面选中环，截图验证可见",
+    "tags": [
+      "godot",
+      "label3d",
+      "glyph",
+      "ui"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T01:05:00Z"
+  },
+  {
+    "id": "bug-176",
+    "timestamp": "2026-07-20T01:06:00Z",
+    "error_message": "codex CLI 刷 ERROR: failed to load models cache: missing field supports_reasoning_summaries",
+    "file": "(环境) ~/.codex/models_cache.json",
+    "root_cause": "Codex Desktop 写的 models_cache.json 与 npm CLI 0.144.6 schema 不兼容",
+    "fix": "无害噪音，功能不受影响；读日志时过滤 ERROR codex_models 行即可，勿误判为批次失败",
+    "tags": [
+      "codex",
+      "cli",
+      "noise"
+    ],
+    "related_bugs": [
+      "bug-174"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T01:06:00Z"
+  },
+  {
+    "id": "bug-177",
+    "timestamp": "2026-07-20T02:20:00Z",
+    "error_message": "image_gen 生成的'透明背景'PNG 实为画上去的假棋盘格（角落 alpha=255），普通抠底/泛洪处理会残留碎渣或打穿浅色元素",
+    "file": ".wolf/process_generated_art.py (流程性问题)",
+    "root_cause": "生图模型把 transparent background 理解成画一个透明棋盘格图案；14/22 张如此。棋盘格双灰阶与角色白衣/白花色域重叠：边界泛洪会穿透浅色花瓣，配对检测会误杀格纹提花衣物（海观澜中衣），封闭口袋（手臂与武器之间）泛洪够不到",
+    "fix": "三层管线：①边界多点泛洪(thresh95)处理大部分；②棋盘格 A/B 双色带错位配对检测清封闭口袋（对格纹衣物有误杀风险，慎用）；③浅色细节多的图直接用 Codex 重生成并把提示词改为 plain solid medium-gray background(#808080) 再小阈值(52)泛洪——纯灰实底与白色元素拉得开，一次干净。**以后所有透明底出图提示词应直接要求纯灰实底而非 transparent background**",
+    "tags": [
+      "imagegen",
+      "chroma-key",
+      "checkerboard",
+      "postprocess",
+      "codex"
+    ],
+    "related_bugs": [
+      "bug-160"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T02:20:00Z"
+  },
+  {
+    "id": "bug-178",
+    "timestamp": "2026-07-20T03:10:00Z",
+    "error_message": "dotnet publish 自包含发布到 dist/server 报 MSB3027/MSB3021 文件被占用，重试10次后失败",
+    "file": "dist/Aetherwing-Demo/server/*.dll",
+    "root_cause": "早前用 dist 包做端到端验证时启动过自包含独立 exe（进程名 Aetherwing.Api.exe，不是 dotnet.exe）；会话中途『停掉后端』只 Stop-Process 了进程名匹配 dotnet 的进程，遗漏了这个独立 exe，导致它一直占着 dist/server 下的 dll 文件锁",
+    "fix": "Stop-Process -Id <pid>（按路径匹配 dist\\Aetherwing-Demo\\server\\Aetherwing.Api.exe 定位到 PID）后重新 publish 成功。以后清理『起来验证过的后端』要同时检查 dotnet.exe 和自包含发布出的 <ProjectName>.exe 两类进程，不能只按进程名 dotnet 过滤",
+    "tags": [
+      "dotnet",
+      "publish",
+      "process-lock",
+      "dist"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T03:10:00Z"
+  },
+  {
+    "id": "bug-179",
+    "timestamp": "2026-07-20T04:05:00Z",
+    "error_message": "dist 打包前『清理db→验证→再清理』的顺序里，db 残留还是混进了第一次压的 zip",
+    "file": "dist/Aetherwing-Demo/server/aetherwing.db*",
+    "root_cause": "Bash 里 `exe &` 加 `pkill -f` 组合对 Git Bash 下启动的 Windows .exe 不总是同步生效（可能是子进程/父进程 PID 映射问题），pkill 返回后 WAL 文件仍在被写（时间戳晚于 pkill 调用），后续『清理+headless验证+压包』这组命令虽顺序执行，但清理时机仍早于 db 文件的最终落盘时间点",
+    "fix": "在启动/停止 dist 自包含后端做验证后，压包前必须用 Get-Process 按进程名/路径二次确认『真的没有 Aetherwing.Api.exe 在跑』，而不是只信任 pkill/Stop-Process 的返回状态；确认无进程后再 Remove-Item db* 才安全；压包后用 zipfile.testzip()+namelist() 过滤 .db/.db-wal/.db-shm 兜底校验，本次靠这层校验才发现并二次清理修正",
+    "tags": [
+      "dist",
+      "process",
+      "git-bash",
+      "pkill",
+      "db-residue"
+    ],
+    "related_bugs": [
+      "bug-178"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T04:05:00Z"
+  },
+  {
+    "id": "bug-180",
+    "timestamp": "2026-07-20T08:14:06.140Z",
+    "error_message": "Significant refactor of ",
+    "file": "dist/Aetherwing-Demo/说明-README.txt",
+    "root_cause": "2 lines replaced/restructured",
+    "fix": "Rewrote 10→13 lines (2 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "txt"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T08:14:06.140Z"
+  },
+  {
+    "id": "bug-180",
+    "timestamp": "2026-07-20T05:00:00Z",
+    "error_message": "（非bug，记录一次有效的质检方法）23张怪物图里12张风格跑偏成写实/暗黑厚涂（岩壳幼兽画成写实猛兽、蚀影戍卫画成写实暗黑BOSS），与Q版定位完全不符，但manifest字段/落盘校验全部通过",
+    "file": "docs/art-manifest.json (Monsters 分类)",
+    "root_cause": "同一套 chibi 前缀模板对不同主体描述的服从度差异很大——'旧怪重生成'批次(阶段3早期)服从度差，'新怪'批次(阶段2新增，taoyajing等)服从度好；纯靠 schema/落盘校验测不出'风格是否跑偏'这种语义问题，必须人工过一遍图",
+    "fix": "① 用 PIL 拼质检大图(中灰底+文件名标签，5列网格)一次性过全部23张，比逐张Read快得多，一眼能看出哪些跑偏；② 定点重出：只重写跑偏的12张，主体描述改为具体化的'toy-like plush/blob silhouette'而非抽象形容词，negative加'realistic fur/scale texture, dark fantasy splash art, dramatic cinematic lighting, menacing realistic creature design'；③ 沿用纯灰实底(bug-177教训)一次到位。此方法论对人物chibi2批次同样适用，是通用的美术质检流程",
+    "tags": [
+      "imagegen",
+      "qa",
+      "manifest",
+      "style-consistency",
+      "contact-sheet"
+    ],
+    "related_bugs": [
+      "bug-177"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-20T05:00:00Z"
+  },
+  {
+    "id": "bug-182",
+    "timestamp": "2026-07-21T01:18:48.501Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Map/ToonStyle.cs",
+    "root_cause": "13 lines replaced/restructured",
+    "fix": "Rewrote 37→44 lines (13 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T01:18:48.501Z"
+  },
+  {
+    "id": "bug-183",
+    "timestamp": "2026-07-21T01:25:04.874Z",
+    "error_message": "Wrong reference: 006 should be 0018",
+    "file": "client/AetherwingGodot/shaders/toon_outline.gdshader",
+    "root_cause": "Used \"006\" instead of \"0018\"",
+    "fix": "Changed 006 → 0018",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "gdshader"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T01:25:04.874Z"
+  },
+  {
+    "id": "bug-181",
+    "timestamp": "2026-07-21T00:00:00Z",
+    "error_message": "用户反馈'怎么还是3D的场景'——角色/NPC/怪物已经2.5D化，但地图地面/树木/建筑/石头这些环境装饰从未被2.5D改造覆盖，整体观感依然是写实3D场景+Q版纸片人的混搭",
+    "file": "client/AetherwingGodot/scripts/Map/MapBootstrap.cs, MapDecorator.cs",
+    "root_cause": "此前几轮'2.5D进度'的讨论和实施范围被窄化成了'角色贴图化'，没把地图环境（KayKit hex/tsm装饰模型这批3D场景资产）算进用户的'3D效果差'诉求里。地面是Unshaded纯色/贴图不算太违和，真正违和的是受光的3D装饰模型（树木/建筑/石头）",
+    "fix": "不重新出图（工作量太大），改用'3D模型加卡通渲染'：①WorldEnvironment.Adjustment* 全局提饱和度/对比度贴近Q版色调；②给场景装饰物材质挂背面挤出描边(Inverted Hull Outline, NextPass)。MapDecorator.Place()是所有装饰物入场景的唯一入口，在此处统一调用ToonStyle.ApplyOutline，无需改动任何坐标表/调用方代码",
+    "tags": [
+      "godot",
+      "toon-shading",
+      "outline",
+      "environment",
+      "scope"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T00:00:00Z"
+  },
+  {
+    "id": "bug-182",
+    "timestamp": "2026-07-21T00:30:00Z",
+    "error_message": "背面挤出描边(Inverted Hull Outline)在项目实际装饰素材上连续踩了两个坑：①树叶/花草类矩形面片被涂成大片黑色矩形；②树冠/树根这类复杂碎面片几何体上出现锯齿状破碎黑斑",
+    "file": "client/AetherwingGodot/shaders/toon_outline.gdshader, scripts/Map/ToonStyle.cs",
+    "root_cause": "①项目里几乎所有tsm装饰材质被MapDecorator.FixMaterials统一设成AlphaScissor+双面渲染（历史遗留，连石头/建筑这类实心物体也不例外），描边pass若不做同样的alpha裁剪，会把整个矩形面片背面涂黑；②这批装饰模型（尤其树木）由大量朝向各异的独立小面片拼成，不是连续光滑的closed mesh，背面挤出在面片交界处天然会产生穿插/锯齿，不是深度冲突（一度误判为z-fighting，加深度偏移无效）",
+    "fix": "①outline shader加use_alpha_test+albedo_tex+alpha_threshold三个uniform，按原材质同款贴图/阈值做透明裁剪，AlbedoTexture为null(纯色)的材质直接跳过描边；②不是深度问题，是outline_width/dist_scale过大放大了面片穿插——把outline_width从0.006降到0.0018、dist_scale上限从25降到8，锯齿收敛为可接受的干净轮廓线。**教训：inverted-hull描边对复杂碎面片几何体（树木/灌木）效果天然有限，参数要往小调，不要指望能做到像素级干净——如果要更好效果需要换成屏幕空间后处理描边(CompositorEffect)，但那个技术栈更重（compute shader+RenderingDevice底层API），本次评估后判定性价比不够未采用**",
+    "tags": [
+      "godot",
+      "toon-shading",
+      "outline",
+      "shader",
+      "alpha-test",
+      "z-fighting-false-positive"
+    ],
+    "related_bugs": [
+      "bug-181"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T00:30:00Z"
+  },
+  {
+    "id": "bug-186",
+    "timestamp": "2026-07-21T01:54:32.058Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "5 lines replaced/restructured",
+    "fix": "Rewrote 11→14 lines (5 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T01:54:32.058Z"
+  },
+  {
+    "id": "bug-187",
+    "timestamp": "2026-07-21T01:54:47.633Z",
+    "error_message": "Wrong condition in logic",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "Condition was: if (!cache.TryGetValue(model, out var scene)",
+    "fix": "Changed to: if (ResourceLoader.Exists(q2dPath)",
+    "tags": [
+      "auto-detected",
+      "logic-fix",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T01:54:47.633Z"
+  },
+  {
+    "id": "bug-183",
+    "timestamp": "2026-07-21T06:00:00Z",
+    "error_message": "5批次并行出图时，desert批次重复完整跑了一遍(16张全部OK两次)，zhucheng批次因WebSocket连接被本机软件中止(os error 10053)提前退出但实际文件已全部生成，dongxue批次因Codex自身单轮执行时长限制只跑完7/22就主动退出",
+    "file": "(流程性问题) Codex CLI 并行批次执行",
+    "root_cause": "①desert重复执行原因不明(可能是Agent规划阶段重复列了任务)，但因输出文件名固定、后写覆盖前写，不影响最终产出，只是浪费一倍算力；②zhucheng的WebSocket断连是本机网络/安全软件行为，与批次内容无关；③dongxue的'执行时间不足'是Codex Agent自评估的单轮长度上限，22张较多的批次容易触发",
+    "fix": "①不要用log里的'OK行数'判断批次是否完成，必须用实际staging目录的文件名去重计数(见scratchpad中Monitor脚本用 ls|grep|wc -l 而非grep行数)；②批次未完成时直接重跑同一个.cmd即可安全续跑——出图脚本设计了staging文件已存在则SKIP的逻辑，天然支持断点续传，不需要额外写增量清单；③大批次(20+张)优先预期可能需要重跑1-2次才能完整，不要以为一次启动就必然一次性跑完",
+    "tags": [
+      "codex",
+      "cli",
+      "batch",
+      "parallel",
+      "resume",
+      "websocket"
+    ],
+    "related_bugs": [
+      "bug-174"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T06:00:00Z"
+  },
+  {
+    "id": "bug-189",
+    "timestamp": "2026-07-21T11:36:24.390Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/configs/monsters.json",
+    "root_cause": "Had \"id\"",
+    "fix": "Changed to \"itemId\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "json"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T11:36:24.390Z"
+  },
+  {
+    "id": "bug-190",
+    "timestamp": "2026-07-21T11:59:34.348Z",
+    "error_message": "Incorrect value in code",
+    "file": "server/wuxingmen-quest-test.ps1",
+    "root_cause": "Had \"exp+$($t1.data.reward.exp)\"",
+    "fix": "Changed to \"exp+$($t1.data.exp)\"",
+    "tags": [
+      "auto-detected",
+      "wrong-value",
+      "ps1"
+    ],
+    "related_bugs": [],
+    "occurrences": 3,
+    "last_seen": "2026-07-21T12:00:07.748Z"
+  },
+  {
+    "id": "bug-191",
+    "timestamp": "2026-07-21T12:00:45.860Z",
+    "error_message": "Wrong reference: itemId should be itemDefId",
+    "file": "server/wuxingmen-quest-test.ps1",
+    "root_cause": "Used \"itemId\" instead of \"itemDefId\"",
+    "fix": "Changed itemId → itemDefId",
+    "tags": [
+      "auto-detected",
+      "wrong-reference",
+      "ps1"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T12:00:45.860Z"
+  },
+  {
+    "id": "bug-192",
+    "timestamp": "2026-07-21T12:10:58.347Z",
+    "error_message": "Significant refactor of ",
+    "file": "server/Aetherwing.Api/Services/QuestLogic.cs",
+    "root_cause": "2 lines replaced/restructured",
+    "fix": "Rewrote 13→20 lines (2 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T12:10:58.347Z"
+  },
+  {
+    "id": "bug-184",
+    "timestamp": "2026-07-21T07:00:00Z",
+    "error_message": "collect类型任务turn-in成功后，若提交后玩家背包里该材料被精确清零(库存=0<target)，任务会被服务端自己的逻辑错误打回Status=1(进行中)，即使奖励已经正确发放——五行门支线测试(mat_woodsprig等精确1份材料turn-in)首次触发暴露，此前无任何测试覆盖过这条真实路径",
+    "file": "server/Aetherwing.Api/Controllers/QuestController.cs, server/Aetherwing.Api/Services/QuestLogic.cs",
+    "root_cause": "TurnIn() 先把 cq.Status=3(内存对象)，再调用 RemoveByDefIdAsync 扣光库存，最后调用 RefreshCollectQuestsAsync 且未 SaveChanges——此时数据库里 cq.Status 仍是旧值(1/2)，RefreshCollectQuestsAsync 的 SQL WHERE Status==1||2 会选中这条记录(因为查的是DB当前值)；因 EF Core identity map 返回的是同一个内存实体(Status已是3)，但该方法内部用刚扣空的库存重新计算 newProgress=0<target → newStatus=1，直接覆盖了内存里的 Status=3，最终 SaveChangesAsync 持久化的就是错误的 Status=1。玩家实际拿到了奖励但任务记录显示未完成",
+    "fix": "RefreshCollectQuestsAsync 新增可选参数 excludeQuestId，TurnIn() 调用时传入 req.QuestId 跳过本次刚完成的任务，不让其被库存重算逻辑回退状态。其余4处调用点(战斗结算/秘境结算/道具使用丢弃/quest accept)不涉及'刚设置Status=3还未落盘'的场景，不受影响不用改",
+    "tags": [
+      "ef-core",
+      "identity-map",
+      "race-condition",
+      "quest",
+      "collect-type",
+      "never-tested-path"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T07:00:00Z"
+  },
+  {
+    "id": "bug-194",
+    "timestamp": "2026-07-21T12:23:51.753Z",
+    "error_message": "Null/undefined access in ",
+    "file": "client/AetherwingGodot/scripts/Tests/MapScreenshotTest.cs",
+    "root_cause": "Property access on potentially null/undefined value",
+    "fix": "Added null safety (optional chaining or null check)",
+    "tags": [
+      "auto-detected",
+      "null-safety",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-21T12:23:51.753Z"
+  },
+  {
+    "id": "bug-195",
+    "timestamp": "2026-07-23T03:53:54.582Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Map/BiomeLibrary.cs",
+    "root_cause": "5 lines replaced/restructured",
+    "fix": "Rewrote 11→17 lines (5 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-23T03:53:54.582Z"
+  },
+  {
+    "id": "bug-196",
+    "timestamp": "2026-07-23T03:54:18.375Z",
+    "error_message": "Significant refactor of ",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "4 lines replaced/restructured",
+    "fix": "Rewrote 9→18 lines (4 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "cs"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-23T03:54:18.375Z"
+  },
+  {
+    "id": "bug-185",
+    "timestamp": "2026-07-23T03:53:00Z",
+    "error_message": "地图地面贴图从未真正显示过：village/forest/city 一直是 tsm 写实草地/石板(caodi11 等)，snow/cave/desert 虽然 BiomeLibrary.GroundTexture 已填了原创 ground_xxx 名字，但地面视觉上从生成起就没变过，静默回退成纯色/旧贴图",
+    "file": "client/AetherwingGodot/scripts/Map/MapDecorator.cs",
+    "root_cause": "MapDecorator.LoadTexture(name) 只按老 tsm 路径拼 `{Dir}{name}.tga` 去找，从不检查 `res://art/ground/{name}.png`；BiomeLibrary.GroundTexture 传入的已经是原创贴图名(ground_grass/ground_grass2/ground_stone/ground_snow/ground_cave/ground_desert)，在 tsm 路径下必然找不到，找不到就静默回退纯色，视觉上和一直没修一样，且没有测试覆盖地面贴图是否真的加载成功",
+    "fix": "LoadTexture 改为优先直接检查 `res://art/ground/{name}.png` 命中即返回，其次查 TexReplacements 老名字重定向表，最后才回退 tsm `.tga` 路径。用 MapScreenshotTest(TSM_MAP=map_starter/map_wildfield/map_maincity/map_hantan/map_tiesha/map_duanjian) 逐个截图核对 6 种 biome，PIL 比对截图与 art/ground/*.png 源图案确认像素级一致(草地花纹/沙纹/雪花/岩纹)，非纯色回退。冒烟 58/58 回归通过",
+    "tags": [
+      "godot",
+      "texture-loading",
+      "silent-fallback",
+      "map-decorator",
+      "biome",
+      "never-tested-path",
+      "asset-qa"
+    ],
+    "related_bugs": [
+      "bug-195",
+      "bug-196"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-23T03:53:00Z"
+  },
+  {
+    "id": "bug-198",
+    "timestamp": "2026-07-24T02:58:21.408Z",
+    "error_message": "Significant refactor of ",
+    "file": "dist/Aetherwing-Demo/说明-README.txt",
+    "root_cause": "2 lines replaced/restructured",
+    "fix": "Rewrote 4→5 lines (2 removed)",
+    "tags": [
+      "auto-detected",
+      "refactor",
+      "txt"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-24T02:58:21.408Z"
+  },
+  {
+    "id": "bug-199",
+    "timestamp": "2026-07-25T02:20:00Z",
+    "error_message": "道具图标(icon_mat_dulliron/waterpearl/woodsprig)用纯灰实底(#808080)出图后，chroma_to_alpha抠底把物体自身的灰色/浅蓝灰阴影区域也判成半透明甚至全透明——钝铁锭几乎整个主体被打穿，水之灵珠大片灰蓝阴影镂空，嫩枝背光面轻微漏底",
+    "file": ".wolf/process_generated_art.py, docs/art-batch-items-wuxingmen.json",
+    "root_cause": "此前\"纯灰实底(bug-177教训)\"约定是为了避开模型自己画假棋盘格，但没考虑主体本身配色若含中性灰/浅灰蓝调（金属锭、水晶珠这类），会被border-key的欧氏距离阈值误判成背景——纯灰底只对\"配色鲜明不含灰\"的主体安全，金属/宝石类道具必须避开",
+    "fix": "换成与主体撞色风险低的高饱和单色底：灰色/浅色调主体(钝铁锭/水之灵珠)用#00ff00纯绿底，含绿色主体(带生嫩枝有绿叶)用#ff00ff纯品红底；抠底脚本逻辑不用改(仍是border采样+欧氏距离)，只改生图提示词里的背景色指定",
+    "tags": [
+      "imagegen",
+      "chroma-key",
+      "alpha",
+      "items",
+      "gray-background"
+    ],
+    "related_bugs": [
+      "bug-177"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-25T02:20:00Z"
+  },
+  {
+    "id": "bug-200",
+    "timestamp": "2026-07-25T03:15:00Z",
+    "error_message": "sqlite3.IntegrityError: NOT NULL constraint failed: CharacterQuests.AcceptedAt — 在 tianji-quest-test.ps1 里直接 INSERT 一条 Status=3 的前置任务记录(跳过整条主线链路)时炸掉",
+    "file": "server/tianji-quest-test.ps1",
+    "root_cause": "CharacterQuests 表除 CharacterId/QuestDefId/Status/Progress 外还有 NOT NULL 的 AcceptedAt(以及可空的CompletedAt)；参照 wuxingmen-quest-test.ps1 的 Set-QuestReady/Add-InventoryItem 两个helper时漏抄了这两个时间戳字段",
+    "fix": "新增的 Complete-PrereqQuest helper 在 INSERT 时一并写入 AcceptedAt/CompletedAt(datetime.datetime.utcnow().isoformat())，两次一起补上就不再报错",
+    "tags": [
+      "test",
+      "sqlite",
+      "quest",
+      "not-null",
+      "tianji"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-25T03:15:00Z"
+  },
+  {
+    "id": "bug-201",
+    "timestamp": "2026-07-27T01:10:00Z",
+    "error_message": "地图美化 Phase4 想用 Godot Environment.GlowEnabled + TonemapMode.Filmic 让场景更\"精致\"，实测反而把整张截图压成发白发雾、地面石板细节被冲淡",
+    "file": "client/AetherwingGodot/scripts/Map/ToonStyle.cs",
+    "root_cause": "项目里地面/2D装饰/老FBX回退全部是 Unshaded 材质（LDR，颜色本来就贴近1.0），Filmic tonemap是为HDR场景设计的曲线，套在这种本来就偏亮的Unshaded画面上会整体拉灰拉白；Glow的HDR阈值调到0.8时，浅灰石材/白色天空背景板大片区域luminance本来就超过0.8，导致大范围起雾而不是只让灯笼高光发光——不给灯笼材质单独加Emission，Glow阈值怎么调都是\"要么没效果要么全图起雾\"两个极端",
+    "fix": "通过截图对比逐一排除(先关Glow看效果没恢复，再关Filmic确认问题真正来源)，最终两个都不用；只保留全局生效且实测安全的 Environment.Adjustment(Brightness/Contrast/Saturation) 按生态分组调参，city用更暖更有冲击力的一组数值。Glow若以后要做对，需要先给灯笼类材质加真正的Emission再重新试阈值",
+    "tags": [
+      "godot",
+      "environment",
+      "glow",
+      "tonemap",
+      "visual-regression",
+      "map-beautify"
+    ],
+    "related_bugs": [
+      "bug-199"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-27T01:10:00Z"
+  },
+  {
+    "id": "bug-202",
+    "timestamp": "2026-07-27T01:40:00Z",
+    "error_message": "新增月亮门/石桥两张 environment_q 贴图后，decor_templates.json 的 hero 摆放规则死活不生效——排查时改了jitter半径、重试次数、坐标全都无效，占比稳定卡在 37/39",
+    "file": "client/AetherwingGodot/art/environment_q/zhucheng_yueliangmen_zhucheng_01.png, zhucheng_shiqiao_zhucheng_01.png",
+    "root_cause": "这两张是全新文件（不是覆盖已有资源），Godot只有在完整的 filesystem import scan 时才会给新文件生成 .import 元数据；普通 `godot --path . scenes/X.tscn` 直接跑某个场景不会主动触发这个扫描，导致 ResourceLoader.Exists() 对这两张新图返回 false，MapDecorator.Place() 静默回退到3D路径(找不到对应FBX→彻底放置失败)——现象长得像\"避让碰撞失败\"，实际跟坐标/尺寸/重试次数毫无关系，纯粹是资源没被编辑器发现。同批的 ground_stone.png 因为是覆盖已存在文件（原本已有.import），不受影响。export-demo.ps1 的 --export-debug 会做完整导入所以打包不受影响，只有\"编辑器/截图测试里跑新加的美术资源\"这个场景会踩到",
+    "fix": "手动跑一次 `godot --path <proj> --headless --import` 强制做完整 filesystem 扫描+重新导入，生成缺失的 .import 文件后问题立即消失。**以后每次往 environment_q/Items/ground 等目录新增（而非覆盖）美术文件后，跑截图验收前必须先跑一次这个 --import 命令**，否则会误判成摆放算法/坐标的bug去瞎调参数",
+    "tags": [
+      "godot",
+      "import",
+      "environment_q",
+      "resource-loader",
+      "false-positive"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-27T01:40:00Z"
+  },
+  {
+    "id": "bug-203",
+    "timestamp": "2026-07-27T19:40:00Z",
+    "error_message": "平衡打磨排查中发现算九章(sect_none召唤流)长期垫底(40%)，即使基础属性/技能构成看起来正常",
+    "file": "server/Aetherwing.Core/Battle/SkillExecutor.cs, server/Aetherwing.Core/Formulas/GameFormulas.cs",
+    "root_cause": "SkillExecutor.SummonUnit() 召唤单位时直接套用 monsters.json \"summons\" 块里的固定数值(sum_rockgolem hp:300/attack:26/defense:24/speed:6)，全程没有任何按召唤者等级缩放的逻辑——这批数值是照着约11级怪物校准的。对照同项目 GameFormulas.PetAttack/PetMaxHp 等宠物公式全部按 level+aptitude+growth 缩放，\"召唤物数值不随等级增长\"属于配置/机制存在但实现没做完整的典型模式（同类见 bug-141/185）。BalanceSimTests 横跨1~98级全部野外图测试，高等级图召唤出的还是11级强度的岩偶，纯粹陪跑甚至倒贴（BattleAI 召唤物死亡后冷却好会重新召唤，白扣MP+占用行动）。",
+    "fix": "新增 GameFormulas.SummonStats(SummonDef def, int level)，以 SummonBaselineLevel=11 为基准做等比缩放（hp/攻击/防御满速缩放，速度按半速缩放避免召唤物永远最先手或最后手）；SkillExecutor.SummonUnit 改用该公式产出的数值，并设置 unit.Level = actor.Level。验证：BalanceSimTests 算九章 40%→51-53%(单人/带宠)，从全场垫底冲到中游。",
+    "tags": [
+      "battle",
+      "summon",
+      "scaling",
+      "balance",
+      "GameFormulas"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-27T19:40:00Z"
+  },
+  {
+    "id": "bug-204",
+    "timestamp": "2026-07-29T08:10:00Z",
+    "error_message": "BattleEngineTests.Stun_BlocksAction: Assert.Contains 失败: 没有元素满足条件（BattleAI 重构后不再随机放控制技，测试撞不到 Stunned 事件）",
+    "file": "server/Aetherwing.Tests/BattleEngineTests.cs",
+    "root_cause": "该用例靠旧 BattleAI 的『30% 概率随机放 buff/debuff 技』来触发眩晕，用一场完整模拟去撞一个概率事件。新 AI 去随机化并按期望收益选技能后，算出『15MP 换挡下 1 回合(24 伤害当量) 不如免费普攻(24 伤害)』而拒绝放 pskill_coil——AI 判断正确，是测试在依赖旧 AI 的随机性。",
+    "fix": "改测试不改 AI：该用例被测对象是引擎的眩晕机制而非 AI 策略，改成直接 SkillExecutor.ApplyBuff 施加 debuff_stun 后跑一回合，断言该单位产生 Stunned 事件且无 Damage 事件（与同文件 Poison_TicksDamage 的确定性写法一致）；同时删掉用例里一个从未使用的 engine 死变量。",
+    "tags": [
+      "battle-ai",
+      "test",
+      "determinism",
+      "stun",
+      "refactor"
+    ],
+    "related_bugs": [
+      "bug-203"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-29T08:10:00Z"
+  },
+  {
+    "id": "bug-205",
+    "timestamp": "2026-07-29T08:20:00Z",
+    "error_message": "BattleAiTests.ChooseSkill_FallsBackToBasicAttackWhenSkillIsWeakerThanIt: Assert.Null 失败（拿 yao_lianpo 当『弱于普攻』的例子，AI 却选了它）",
+    "file": "server/Aetherwing.Tests/BattleAiTests.cs",
+    "root_cause": "yao_lianpo 的 power 是 0.8 但 comboHits=2，一次行动实际打两段总收益 148，远高于普攻 94——AI 判断正确，是用例举错了例子。技能 power 数字单独看没有意义，必须乘 comboHits 才是本次行动的实际威力。",
+    "fix": "换成 hai_hanchao（power 0.8 且 comboHits=1，单敌时确实不如普攻），并补一条对照用例『同一个 AOE 在敌人变多后就应该被选用』。",
+    "tags": [
+      "battle-ai",
+      "test",
+      "skill-config",
+      "combo-hits"
+    ],
+    "related_bugs": [
+      "bug-204"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-29T08:20:00Z"
+  },
+  {
+    "id": "bug-206",
+    "timestamp": "2026-07-30T14:05:00+08:00",
+    "error_message": "难度曲线倒挂：BalanceSimTests 单人模式 Lv7~47 中段地图均胜率仅 48~54%，而 Lv52~92 后段是 63~66%、新手图 70~76%——玩家在早中期遇到的是全程最难的内容，越往后越轻松（带宠模式同形：中段 62~66% vs 后段 73~78%）",
+    "file": "server/configs/monsters.json",
+    "root_cause": "怪物属性按等级平滑连续增长（每张野外图的怪按本图等级逐级配数值），但角色战力是阶梯式跳变——12 个职业的技能 learnLevel 全部是 1/5/10/15/25/40/50 七档，L15→L25 空 10 级、L25→L50 空 25 级没有任何新增攻击上限（L40 那档有 6/12 个职业是 buff/debuff/heal 非输出技）。攻击面板威力上限 L15~24 停在 1.52、L25~49 停在 1.92，直到 L50 觉醒技才跳到 2.90。于是每次技能断档期怪物都在继续变强而玩家原地踏步，断档最深的 L15~25 段（map_wuyin/map_tiesha）跌到 48%，而 L50 觉醒技一解锁就永久跑赢后续 50 级的怪物曲线，后段反而最轻松。纯属性比值算不出这个坑（按 atk/def/hp 算后段 ratio 0.62 比中段 0.90 更差），必须把技能可用性一起算进去才看得出来。",
+    "fix": "不动 AI 也不动技能表（改 learnLevel 属于重做成长节奏，超出本轮范围），只把断档期覆盖的 9 张野外图（map_luoxia/qingzhu/wuyin/tiesha/jiaomu/hantan/chiyan/yunmeng/duanjian）共 19 只怪的 hp×0.92、attack×0.90 下调（技能断档最深的 wuyin/tiesha 加深到 hp×0.89/atk×0.87，hantan ×0.91/×0.89），defense 不动以保留手感。效果（各取多次运行均值消噪）：单人中段 51.5%→62.8%、后段未调仍 63.6%→62.9%（两段拉平）；带宠中段 66.1%→75.5%、后段 76.3%→75.8%。单人异常格 42~48→16~23，带宠 4~5→0~2。未调的 12 张图全部在 ±2.7 噪声带内，确认改动没有外溢。map_xingzhui(Lv97,49~52%) 保持不动——终局图最难是有意设计，不属于这次的倒挂问题。",
+    "tags": [
+      "balance",
+      "difficulty-curve",
+      "monsters",
+      "skill-progression",
+      "config",
+      "BalanceSimTests",
+      "level-scaling"
+    ],
+    "related_bugs": [
+      "bug-205"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-30T14:05:00+08:00"
+  },
+  {
+    "id": "bug-207",
+    "timestamp": "2026-07-31T13:30:00+08:00",
+    "error_message": "钥青锁(char_metal_f)在 BalanceSimTests 单人模式常年垫底 56%，同门派同为『输出』定位的铁无锋是 77%，差 21 点；她在 21 张野外图里独占 5 个异常格(最低 32%)",
+    "file": "server/configs/classes.json",
+    "root_cause": "不是技能组问题——A/B 实测把她的属性面板整体换成铁无锋的、技能组一字不动，胜率立刻 56%→76% 单人 / 76%→82% 带宠，直接冲到榜首，证明根因 100% 在面板。她的面板是『脆皮高速高暴击』(HP180/18 per lv, DEF14/1.5, SPD20/1.8, crit 0.15/1.8)，用 60 基础HP + 8 基础防御 + 每级 6HP/0.9防 换来 8 基础速度 + 每级 0.8速 + 暴击。但 BattleEngine.BuildTurnOrder 只把 EffectiveSpeed 用于**排本回合行动顺序**，每个单位每回合恰好行动一次，速度不产生任何额外行动——所以这笔交易换来的东西几乎没有价值，纯亏生存力。这是设计与引擎机制的错配：『高速脆皮刺客』这个原型在当前战斗系统里根本无法成立。",
+    "fix": "按『保留人设、补生存力』的原则改面板：baseHp 180→210、hpPerLevel 18→21、baseDefense 14→19、defPerLevel 1.5→2.0；速度/暴击/攻击(SPD20/1.8, crit0.15/1.8, ATK32/3.4)一律不动以保留她的角色识别度。效果：单人 57.0%→71.0%(3次运行均值)、带宠 76%→84%，最低格 33%→48%，异常格从 5 个降到 0 个。没有照抄铁无锋的面板(那会抹掉人设，且实测会到 76% 反超他)。",
+    "tags": [
+      "balance",
+      "classes",
+      "钥青锁",
+      "speed-dump-stat",
+      "panel",
+      "ab-test"
+    ],
+    "related_bugs": [
+      "bug-206"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-31T13:30:00+08:00"
+  },
+  {
+    "id": "bug-208",
+    "timestamp": "2026-07-31T13:35:00+08:00",
+    "error_message": "炎小离(char_fire_f) 56% vs 焚天烬(char_fire_m) 72%，两人属性面板逐字相同、同为 sect_fire、同为『输出』定位，却差 16 点；炎小离独占 6 个异常格(最低 30%)",
+    "file": "server/configs/skills.json",
+    "root_cause": "面板相同故差距 100% 来自技能组，但**不是**『AOE 直接伤害不够』这么简单——第一次假设是这个，把 li_baolian 改成群体直伤后复测胜率纹丝不动(56%→56%)，假设被证伪。写临时诊断统计真实战斗数据才找到真根因：**群体挂 DOT 才是野外内容里最大的输出倍增器**。焚天烬每行动输出 491.9，其中 34.1% 来自灼烧 DOT(826293)；炎小离每行动输出 352.5，DOT 只占 11.6%(222139)，差近 4 倍。原因是焚天烬有 3 个灼烧技能且其中 2 个是**群体**(fen_liaoyuan/fen_fenjin 都是 enemy_all + debuff_burn)，一次给全场敌人挂上 DOT，之后每回合白嫖伤害且不占行动；炎小离唯一的灼烧来源 li_zhuoshao 是单体。debuff_burn 可叠 2 层、每跳 0.4 威力、持续 3 回合，群体挂满等于每回合白嫖 0.8 威力 × 敌人数。",
+    "fix": "给 li_baolian(爆燃连击, L25) 补上群体灼烧：targetType enemy_single→enemy_all、buffId null→debuff_burn、power 0.9→0.5(群体化后降威力避免过强)、mpCost 30→32。『爆燃』本身就是爆炸扩散+留下灼烧，比原本的单体连击更贴技能名。她的招牌单体爆发(L10 离火点睛 crit / L50 觉醒·灾星逆焰 3.5)原样保留以维持人设。效果：单人 57.0%→61.0%、带宠 75%→79.3%，最低格 30%→39.3%，每行动输出 352.5→415.6、DOT 占比 11.6%→27.8%。",
+    "tags": [
+      "balance",
+      "skills",
+      "炎小离",
+      "dot",
+      "aoe",
+      "假设证伪"
+    ],
+    "related_bugs": [
+      "bug-207"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-31T13:35:00+08:00"
+  },
+  {
+    "id": "bug-209",
+    "timestamp": "2026-07-31T13:40:00+08:00",
+    "error_message": "suan_xinggui / xuan_xinggui(星轨逆推, L15) 是彻底的死技能——临时诊断统计 21 张野外图 × 50 场的全部行动，算九章和天璇玑对这个技能的使用次数都是 **0**，AI 一次都没选过",
+    "file": "server/configs/skills.json",
+    "root_cause": "该技能是 skillType=debuff / power=0 的纯群体减速(debuff_speed_down_20)。而速度在 BattleEngine 里只决定回合内行动顺序、不产生额外行动(BuildTurnOrder 按 EffectiveSpeed 排序，每单位每回合恰好行动一次)，所以『让敌人变慢』对新版期望收益 AI 来说几乎折算不出任何 HP 当量收益，永远打不过免费普攻——AI 的判断是对的，是技能设计与引擎机制错配。同根因于 bug-207(速度是废属性)。附带影响：算九章因此是全部 12 个角色里**唯一零 AOE 攻击**的角色。",
+    "fix": "沿用本项目已有先例(第三轮把海观澜 hai_bingleng/hai_zhenhai 两个零威力控制技改成『攻击+控制』组合)，把两个 xinggui 从纯 debuff 改成 attack：skillType debuff→attack、power 0→1.1、comboHits 0→1，保留 enemy_all + debuff_speed_down_20 + 22MP + cd3 不变。1.1 群体威力与同 L15 档位的 pan_dadi(1.15)/fen_yuanhuo(1.1)/tie_wanfeng(1.0) 对齐。效果：使用率 0%→11.6%(算九章)/12.7%(天璇玑)，算九章攻防比 1.09→1.21，两人最低格明显改善(天璇玑 32%→40.7%)，但均胜率变化在 ±4 噪声带内。",
+    "tags": [
+      "balance",
+      "skills",
+      "dead-skill",
+      "算九章",
+      "天璇玑",
+      "speed-dump-stat"
+    ],
+    "related_bugs": [
+      "bug-207",
+      "bug-208"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-07-31T13:40:00+08:00"
+  },
+  {
+    "id": "bug-210",
+    "timestamp": "2026-07-31T16:20:00+08:00",
+    "error_message": "InteractiveBattleShotTest 的第二张截图(应见结算面板)截到的是半截战斗——原本 7.5 秒够用，放宽到 16 秒仍然不够",
+    "file": "client/AetherwingGodot/scripts/Tests/InteractiveBattleShotTest.cs",
+    "root_cause": "两个叠加因素让整场战斗的墙钟时间从固定变成高度可变：①本轮把出战宠也设为 IsPlayerControlled 后，每回合的指令暂停点从 1 个变成 2 个，自动模式每个暂停点有 0.35 秒节奏停顿 + 一次网络往返，整场时间约翻倍；②敌方三型 roll 是随机的，roll 到精英(hp×1.25)/变异时血量翻倍、回合数显著变多。所以任何固定秒数都是在赌随机战斗长度，放宽到多少都可能再次失手(实测 7.5s 和 16s 都截到战斗中)。",
+    "fix": "改成等真实结束信号而不是赌时间：BattleDirector 加测试钩子 `public bool BattleOver { get; private set; }`(在 seg.over 分支置位，与既有 ForceAuto() 同类)，测试轮询到 BattleOver 后再等 0.8 秒让结算面板弹完才截图；另加 60 秒兜底，兜底触发时 PrintErr + Quit(1) 以便区分『真结束』和『超时』(正常结束 exit=0)。验证：重跑 exit=0，截图确认结算面板『胜利/经验+36 金币+16/宠物经验+21』。",
+    "tags": [
+      "test",
+      "screenshot",
+      "timing",
+      "flaky",
+      "interactive-battle",
+      "pet-control"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-07-31T16:20:00+08:00"
+  },
+  {
+    "id": "bug-211",
+    "timestamp": "2026-08-03T21:01:00+08:00",
+    "error_message": "dist 客户端导出流程里跑 `dotnet build -c Release` 报 MSB4126: 指定的解决方案配置“Release|Any CPU”无效",
+    "file": "client/AetherwingGodot/AetherwingGodot.sln",
+    "root_cause": "Godot mono 生成的 .sln 只定义 Debug / ExportDebug / ExportRelease 三种解决方案配置，根本没有 Release。历史 dist 流程里那一步一直是不带 -c 的 `dotnet build`(=Debug)，我按直觉补了 -c Release 才撞上。该错误发生在 --export-release 之前且不影响导出——Godot 导出会用 ExportRelease 配置自己再编译一遍 C#，所以产物仍然是新代码，容易误判成\"导出用了旧程序集\"。",
+    "fix": "dist 导出客户端只跑 `godot --headless --path . --import` + `dotnet build`(默认 Debug，仅用于本地跑测试场景) + `godot --headless --export-release \"Windows Desktop\" <out>`，不要给 .sln 传 -c Release。要确认导出包里确实是新代码，用二进制搜新增的 UI 字符串(UTF-16LE)，例如 python: data.find('使用道具（消耗本次行动）'.encode('utf-16-le'))。",
+    "tags": [
+      "godot",
+      "export",
+      "msbuild",
+      "dist",
+      "sln",
+      "release"
+    ],
+    "related_bugs": [
+      "bug-034"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-03T21:01:00+08:00"
+  },
+  {
+    "id": "bug-212",
+    "timestamp": "2026-08-04T06:10:00+08:00",
+    "error_message": "Godot 截图测试里刚把己方目标切到队友，截出来的图却还是切换前的状态（绿色标记留在原单位头上），一度误判成\"标记不跟随选中\"",
+    "file": "client/AetherwingGodot/scripts/Tests/InteractiveBattleShotTest.cs",
+    "root_cause": "`GetViewport().GetTexture().GetImage()` 拿的是**上一帧已经渲染完的画面**。在 _Process 里先改状态（移动 marker / 改 UI）再同帧 Save()，截到的必然是改动之前的那一帧。改动越\"只影响 3D 场景\"越容易中招——UI 那边因为是上一帧就创建好的反而看着正常，于是看起来像\"只有 3D 标记没生效\"。",
+    "fix": "把\"改状态\"和\"截图\"拆成两个时间点（本例 2.2s 切目标 / 2.5s 截图），中间隔若干帧。排查这类\"看起来没生效\"的问题时，别直接怀疑坐标计算——先用相机参数把目标点投影到屏幕坐标算一遍，再用 PIL 按颜色聚类量出标记的实际像素位置对照（本例算出角色@2.35m 应在 x=614、宠物在 x=582，实测 580 → 一眼确定标记在宠物身上，而不是坐标算错）。",
+    "tags": [
+      "godot",
+      "screenshot",
+      "test",
+      "viewport",
+      "frame-lag",
+      "误判"
+    ],
+    "related_bugs": [
+      "bug-210"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-04T06:10:00+08:00"
+  },
+  {
+    "id": "bug-213",
+    "timestamp": "2026-08-04T06:15:00+08:00",
+    "error_message": "新加的\"己方目标\"绿色地面环跟行动者青环糊成一团，看不出道具/治疗要给谁",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleDirector.cs",
+    "root_cause": "战斗站位里本体与出战宠只差 2.2m 深度(`BattleUnitView` slotIndex*2.2)，在战斗相机(pos 0,7.5,9.5 → look 0,1.5,0)下**两者脚底投影到屏幕上只差约 10~25px**，而地面环直径约 1.4m≈100px——环必然大面积重叠。人物看着明显靠上只是因为立绘更高(1024x1536 billboard)，不代表脚底位置分得开。缩小环半径也救不了。",
+    "fix": "把己方目标标记从脚下(y+0.1)移到**头顶光环**(y+2.35，名字条 2.95 的下方)。同一世界高度上两个单位的名字条本就明显分离(实测屏幕 x 差 32px、y 差 46px)，光环挂这里一眼看得出指的是谁。另外道具面板顶部同步显示\"对「XXX」使用\"，文字兜底不依赖 3D 标记。",
+    "tags": [
+      "godot",
+      "ui",
+      "battle",
+      "target-marker",
+      "可读性"
+    ],
+    "related_bugs": [
+      "bug-212"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-04T06:15:00+08:00"
+  },
+  {
+    "id": "bug-214",
+    "timestamp": "2026-08-05T06:40:00",
+    "error_message": "用户：那个绿色的草地和怪物打战实在太丑了",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleSceneBootstrap.cs",
+    "root_cause": "战斗地台是一张 25x15 的 PlaneMesh 直接贴 caodi12 草地纹理并且写死不随生态变化：①矩形硬边直接压在天空幕布上，远边一条死直线、四角出直角；②雪原/沙漠/洞窟的战斗全都在绿草地上打；③相机 (0,7.5,9.5)+fov75 让下半屏全是空地面，一只怪只有约 170px 高；④幕布(scene_battle_arena)与地台/立绘同样锐利同样高饱和，前后景糊成一片。",
+    "fix": "①新增 battle_ground.gdshader：平铺贴图 + 按 length(VERTEX) 的空气雾推向天色 + 椭圆 alpha 淡出，地台边界永远看不见（试过暗色渐隐，反而在浅色幕布上勒出更明显的暗边，必须用天色）；②地台贴图/雾色/幕布全部改由 BiomeLibrary + 当前地图 biome 驱动；③新增 backdrop_blur.gdshader 给幕布做 5x5 高斯 + 压暗去饱和伪造景深；④相机改 (0,4.5,6.6) LookAt(0,1.9,0) fov52，单位放大到 220~300px；⑤战斗档调色饱和度 1.35→1.15。",
+    "tags": [
+      "godot",
+      "battle",
+      "shader",
+      "visual",
+      "biome",
+      "camera",
+      "art"
+    ],
+    "related_bugs": [
+      "bug-215",
+      "bug-216",
+      "bug-217"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-05T06:40:00"
+  },
+  {
+    "id": "bug-215",
+    "timestamp": "2026-08-05T06:40:00",
+    "error_message": "战斗里后排单位（本体/首只怪）几乎完全躲在前排身后，名字条互相压住对方的身体",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleUnitView.cs",
+    "root_cause": "旧站位 x 恒定 ±4、z=(slot-1)*2.2：相机在正前方，透视把远处单位朝画面中心拉，后排与前排的屏幕 x 几乎重合，只有深度差；相机拉近后重合更严重。",
+    "fix": "改成站位表 Formation(slot) → (外扩距离, 纵深)，后排外扩 1.9m、前排内收 0.6m 并加大纵深，同队成员在屏幕上斜线排开；名字条 FontSize 56→46 收窄横向占位。",
+    "tags": [
+      "godot",
+      "battle",
+      "layout",
+      "perspective"
+    ],
+    "related_bugs": [
+      "bug-214"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-05T06:40:00"
+  },
+  {
+    "id": "bug-216",
+    "timestamp": "2026-08-05T06:40:00",
+    "error_message": "出战宠跟主角一样高、史莱姆跟人一般大；人物像浮在地台上方",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleUnitView.cs",
+    "root_cause": "①所有单位立绘一律 2.6m 高（美术图都是 1024x1536 满画布，按高度归一化就全一样高），尺度关系全乱；②立绘/地台都是 Unshaded，平行光投不出影子，没有任何接地线索。",
+    "fix": "①BaseHeight(kind)：角色 2.6 / 怪 2.35 / 召唤 2.05 / 宠物 1.85，再乘三型倍率得 BodyHeight，名字条(HeadY)/血条/飘字/特效挂点/地面环缩放/血条宽度全部由它推出，不再散落魔法数字；②每个单位脚下加一张径向渐变黑圆片（GradientTexture2D + 放平的 Sprite3D）当接触阴影，RenderPriority 排在地台(-2)与目标环(0)之间。",
+    "tags": [
+      "godot",
+      "battle",
+      "scale",
+      "shadow",
+      "art"
+    ],
+    "related_bugs": [
+      "bug-214"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-05T06:40:00"
+  },
+  {
+    "id": "bug-217",
+    "timestamp": "2026-08-05T06:40:00",
+    "error_message": "战斗结束后草地上飘着一排已阵亡单位的名字条和血条",
+    "file": "client/AetherwingGodot/scripts/Battle/BattleUnitView.cs",
+    "root_cause": "PlayDeath 只淡出立绘本体 _sprite，名字 Label3D / 五行徽标 / 血条这些附属节点从来没有参与淡出；补了脚下投影的淡出后这个老问题更显眼。",
+    "fix": "用 _overlays 收集全部附属节点，阵亡时逐个 tween modulate 到 alpha 0（血条靠 modulate 上色，只能改 A 不能整体置白）；Label3D 的 outline_modulate 是独立通道，必须一起淡，否则草地上留一圈黑色鬼影文字。",
+    "tags": [
+      "godot",
+      "battle",
+      "death",
+      "label"
+    ],
+    "related_bugs": [
+      "bug-216"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-05T06:40:00"
+  },
+  {
+    "id": "bug-218",
+    "timestamp": "2026-08-05T06:40:00",
+    "error_message": "ERROR: Invalid export preset name: Windows.（--export-release 'Windows Desktop'）",
+    "file": "client/AetherwingGodot/export_presets.cfg",
+    "root_cause": "PowerShell Start-Process -ArgumentList 传数组时不会给含空格的元素补引号，'Windows Desktop' 被拆成两个参数，Godot 只收到 Windows。",
+    "fix": "把该元素写成带内嵌引号的字符串 '\"Windows Desktop\"'（路径同理用 \"`\"$proj`\"\"）。导出成功后照例用 UTF-16LE 搜二进制确认新字符串在包里。",
+    "tags": [
+      "godot",
+      "export",
+      "powershell",
+      "tooling"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-08-05T06:40:00"
+  },
+  {
+    "id": "bug-219",
+    "timestamp": "2026-08-11T14:30:00",
+    "error_message": "CS1513: 应输入 } （在 BattleEngineTests.cs 末尾，编译失败）",
+    "file": "server/Aetherwing.Tests/BattleEngineTests.cs",
+    "root_cause": "用 edit 工具替换文件末尾最后一个测试方法时，oldText 含了『方法体 + 方法的`}` + 类的`}`』，但 newText 只写到方法的`}`就收尾，丢掉了类的闭合括号。",
+    "fix": "newText 末尾补回缩进归零的类闭合`}`。通用规则：替换任何处于文件末尾、其后紧跟外层闭合括号的方法时，newText 必须重新带上所有外层闭合括号；替换后读文件末尾确认缩进归零的`}`还在。",
+    "tags": ["edit-tool", "csharp", "compile-error"],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-08-11T14:30:00"
+  }
+]

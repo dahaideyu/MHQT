@@ -1,0 +1,26 @@
+[
+  {
+    "id": "fashion_starweave",
+    "name": "星纹羽衣",
+    "quality": 2,
+    "appearanceId": "app_fashion_starweave",
+    "bonus": { "hpPct": 0.06, "defensePct": 0.04 },
+    "description": "以星辉丝线织就的轻羽长衣，柔光流转，护佑周身。"
+  },
+  {
+    "id": "fashion_flameplume",
+    "name": "焰羽华裳",
+    "quality": 3,
+    "appearanceId": "app_fashion_flameplume",
+    "bonus": { "attackPct": 0.08, "speedPct": 0.02 },
+    "description": "缀满焰羽的华服，行走时若有火光曳尾，战意昂扬。"
+  },
+  {
+    "id": "fashion_moonshadow",
+    "name": "月影绫",
+    "quality": 2,
+    "appearanceId": "app_fashion_moonshadow",
+    "bonus": { "attackPct": 0.03, "defensePct": 0.03, "hpPct": 0.03 },
+    "description": "月下织就的暗纹绫衣，隐有清辉，攻守兼备。"
+  }
+]

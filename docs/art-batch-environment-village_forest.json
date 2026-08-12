@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "batch": "environment_q_village_forest",
+  "assets": [
+    {
+      "model": "denglong",
+      "file": "denglong.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-denglong",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cute red paper lantern hanging on a short wooden post.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/denglong.png",
+      "final": "client/AetherwingGodot/art/environment_q/denglong.png"
+    },
+    {
+      "model": "guanmu_cao_01",
+      "file": "guanmu_cao_01.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-guanmu_cao_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A round bushy shrub with small leaves.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/guanmu_cao_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/guanmu_cao_01.png"
+    },
+    {
+      "model": "guanmu_daguanshu",
+      "file": "guanmu_daguanshu.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-guanmu_daguanshu",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tall rounded fluffy bush.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/guanmu_daguanshu.png",
+      "final": "client/AetherwingGodot/art/environment_q/guanmu_daguanshu.png"
+    },
+    {
+      "model": "huacao11",
+      "file": "huacao11.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-huacao11",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small patch of colorful wildflowers and grass tufts.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/huacao11.png",
+      "final": "client/AetherwingGodot/art/environment_q/huacao11.png"
+    },
+    {
+      "model": "huacao12",
+      "file": "huacao12.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-huacao12",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small patch of grass with a few tiny flowers.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/huacao12.png",
+      "final": "client/AetherwingGodot/art/environment_q/huacao12.png"
+    },
+    {
+      "model": "jitan_01",
+      "file": "jitan_01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-jitan_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small round stone altar with a few offerings on top.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/jitan_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/jitan_01.png"
+    },
+    {
+      "model": "mudeng_Forest_Z01",
+      "file": "mudeng_Forest_Z01.png",
+      "category": "prop",
+      "size": "1024x1536",
+      "label": "场景装饰-mudeng_Forest_Z01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A wooden lantern post with a paper lamp on top.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/mudeng_Forest_Z01.png",
+      "final": "client/AetherwingGodot/art/environment_q/mudeng_Forest_Z01.png"
+    },
+    {
+      "model": "putongminju",
+      "file": "putongminju.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-putongminju",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A simple cozy village house with a tiled roof.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/putongminju.png",
+      "final": "client/AetherwingGodot/art/environment_q/putongminju.png"
+    },
+    {
+      "model": "shanshi_zhongxing01",
+      "file": "shanshi_zhongxing01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-shanshi_zhongxing01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A smooth mossy round boulder.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/shanshi_zhongxing01.png",
+      "final": "client/AetherwingGodot/art/environment_q/shanshi_zhongxing01.png"
+    },
+    {
+      "model": "shanshi_zhongxing02",
+      "file": "shanshi_zhongxing02.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-shanshi_zhongxing02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A jagged grey rock formation.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/shanshi_zhongxing02.png",
+      "final": "client/AetherwingGodot/art/environment_q/shanshi_zhongxing02.png"
+    },
+    {
+      "model": "shibei_Forest_D01",
+      "file": "shibei_Forest_D01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-shibei_Forest_D01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small stone tablet monument with carved text.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/shibei_Forest_D01.png",
+      "final": "client/AetherwingGodot/art/environment_q/shibei_Forest_D01.png"
+    },
+    {
+      "model": "shu_jiaowai_D01",
+      "file": "shu_jiaowai_D01.png",
+      "category": "tree",
+      "size": "1024x1536",
+      "label": "场景装饰-shu_jiaowai_D01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A leafy round-crowned tree.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/shu_jiaowai_D01.png",
+      "final": "client/AetherwingGodot/art/environment_q/shu_jiaowai_D01.png"
+    },
+    {
+      "model": "shu_jiaowai_D02",
+      "file": "shu_jiaowai_D02.png",
+      "category": "tree",
+      "size": "1024x1536",
+      "label": "场景装饰-shu_jiaowai_D02",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tall slender tree with full foliage.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/shu_jiaowai_D02.png",
+      "final": "client/AetherwingGodot/art/environment_q/shu_jiaowai_D02.png"
+    },
+    {
+      "model": "shu_jiaowai_D03",
+      "file": "shu_jiaowai_D03.png",
+      "category": "tree",
+      "size": "1024x1536",
+      "label": "场景装饰-shu_jiaowai_D03",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A tree with drooping willow-like branches.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/shu_jiaowai_D03.png",
+      "final": "client/AetherwingGodot/art/environment_q/shu_jiaowai_D03.png"
+    },
+    {
+      "model": "shuigang_Forest_X01",
+      "file": "shuigang_Forest_X01.png",
+      "category": "prop",
+      "size": "1024x1024",
+      "label": "场景装饰-shuigang_Forest_X01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like prop or structure, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified smooth shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A large ceramic water jar.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/shuigang_Forest_X01.png",
+      "final": "client/AetherwingGodot/art/environment_q/shuigang_Forest_X01.png"
+    },
+    {
+      "model": "tanwei_01",
+      "file": "tanwei_01.png",
+      "category": "building",
+      "size": "1024x1024",
+      "label": "场景装饰-tanwei_01",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small wooden roadside market stall with a cloth awning.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/tanwei_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/tanwei_01.png"
+    },
+    {
+      "model": "taohuashu_jiaowai_D01",
+      "file": "taohuashu_jiaowai_D01.png",
+      "category": "tree",
+      "size": "1024x1536",
+      "label": "场景装饰-taohuashu_jiaowai_D01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A peach blossom tree in full pink bloom.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/taohuashu_jiaowai_D01.png",
+      "final": "client/AetherwingGodot/art/environment_q/taohuashu_jiaowai_D01.png"
+    },
+    {
+      "model": "taoyuanjiaowai_maocaowu_01",
+      "file": "taoyuanjiaowai_maocaowu_01.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-taoyuanjiaowai_maocaowu_01",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A rustic thatched-roof cottage.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/taoyuanjiaowai_maocaowu_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/taoyuanjiaowai_maocaowu_01.png"
+    },
+    {
+      "model": "taoyuanjiaowai_shuiche_002",
+      "file": "taoyuanjiaowai_shuiche_002.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-taoyuanjiaowai_shuiche_002",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A wooden water wheel beside a small stream.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/taoyuanjiaowai_shuiche_002.png",
+      "final": "client/AetherwingGodot/art/environment_q/taoyuanjiaowai_shuiche_002.png"
+    },
+    {
+      "model": "taoyuanzhen_cunzhangzhai_01",
+      "file": "taoyuanzhen_cunzhangzhai_01.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-taoyuanzhen_cunzhangzhai_01",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). The village elder's house, a bit grander than common homes with blue tiled roof.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/taoyuanzhen_cunzhangzhai_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/taoyuanzhen_cunzhangzhai_01.png"
+    },
+    {
+      "model": "taoyuanzhen_paifang",
+      "file": "taoyuanzhen_paifang.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-taoyuanzhen_paifang",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A traditional chinese memorial archway gate at a village entrance.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/taoyuanzhen_paifang.png",
+      "final": "client/AetherwingGodot/art/environment_q/taoyuanzhen_paifang.png"
+    },
+    {
+      "model": "tys_dashu_01",
+      "file": "tys_dashu_01.png",
+      "category": "tree",
+      "size": "1024x1536",
+      "label": "场景装饰-tys_dashu_01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A huge ancient tree with a thick gnarled trunk.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/tys_dashu_01.png",
+      "final": "client/AetherwingGodot/art/environment_q/tys_dashu_01.png"
+    },
+    {
+      "model": "tyz_liushu",
+      "file": "tyz_liushu.png",
+      "category": "tree",
+      "size": "1024x1536",
+      "label": "场景装饰-tyz_liushu",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A graceful weeping willow tree.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/tyz_liushu.png",
+      "final": "client/AetherwingGodot/art/environment_q/tyz_liushu.png"
+    },
+    {
+      "model": "xiangrikui_Forest_X01",
+      "file": "xiangrikui_Forest_X01.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-xiangrikui_Forest_X01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small patch of cheerful sunflowers.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/xiangrikui_Forest_X01.png",
+      "final": "client/AetherwingGodot/art/environment_q/xiangrikui_Forest_X01.png"
+    },
+    {
+      "model": "xiaotingzi",
+      "file": "xiaotingzi.png",
+      "category": "building",
+      "size": "1024x1536",
+      "label": "场景装饰-xiaotingzi",
+      "prompt": "cute chibi cartoon game scenery art, miniature toy-like building, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, chinese xianxia architecture style, simplified rounded shapes, slight isometric 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small traditional chinese pavilion with a curved roof.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/xiaotingzi.png",
+      "final": "client/AetherwingGodot/art/environment_q/xiaotingzi.png"
+    },
+    {
+      "model": "zisexiaohua_jiaowai_X01",
+      "file": "zisexiaohua_jiaowai_X01.png",
+      "category": "tree",
+      "size": "1024x1024",
+      "label": "场景装饰-zisexiaohua_jiaowai_X01",
+      "prompt": "cute chibi cartoon game scenery art, rounded toy-like tree or plant, bold clean thick outlines, flat cel shading, bright candy-like pastel colors, simplified fluffy rounded foliage shapes, 3/4 front view, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A small patch of purple wildflowers.",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, excessive ornamentation, dark and gritty, dramatic cinematic lighting, gore, transparent checkerboard pattern, dated mobile game art style",
+      "staging": "client/AetherwingGodot/art/environment_q/_staging/zisexiaohua_jiaowai_X01.png",
+      "final": "client/AetherwingGodot/art/environment_q/zisexiaohua_jiaowai_X01.png"
+    }
+  ]
+}

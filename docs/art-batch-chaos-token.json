@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "batch": "chaos-token",
+  "note": "主线新章·天机：混沌印记道具图标。黑曜石底色+紫红裂纹，避开#00ff00绿键色撞色(bug-199教训)。",
+  "assets": [
+    {
+      "file": "icon_mat_chaos_token.png",
+      "dir": "Items",
+      "size": "512x512",
+      "label": "道具-混沌印记",
+      "prompt": "chibi cartoon game item icon, thick clean line art, soft cel shading, bright candy-like colors, rounded shapes, Chinese xianxia fantasy, centered composition, on a perfectly flat solid #00ff00 green chroma-key background for background removal, one uniform color with no shadows, gradients, texture, or lighting variation, do not use #00ff00 anywhere in the subject. A small ancient round black obsidian medallion with a carved spiral rune, hairline cracks glowing deep violet-red like inverted light leaking through the stone, ominous but simple coin-like shape with a hole near the top edge",
+      "negative": "realistic, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple objects, green anywhere on the subject, checkerboard pattern, cast shadow, reflection",
+      "staging": "client/AetherwingGodot/art/_staging/Items/icon_mat_chaos_token.png",
+      "final": "client/AetherwingGodot/art/Items/icon_mat_chaos_token.png"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://baetherallmaps00001"]
+
+[ext_resource type="Script" path="res://scripts/Tests/AllMapsScreenshotTest.cs" id="1_allmaps"]
+
+[node name="AllMapsScreenshotTest" type="Node3D"]
+script = ExtResource("1_allmaps")

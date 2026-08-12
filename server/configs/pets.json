@@ -1,0 +1,122 @@
+[
+  {
+    "id": "pet_windchick", "name": "风羽雏鸟", "element": "none",
+    "description": "霄垠大陆最常见的契约飞灵，羽翼带着微风的纹路。",
+    "baseHp": 90, "baseMp": 40, "baseAttack": 18, "baseDefense": 10, "baseSpeed": 16,
+    "isFlying": true,
+    "skillPool": ["pskill_peck", "pskill_gale", "pskill_dustwing"],
+    "captureMaps": ["map_wildfield"],
+    "appearanceId": "app_pet_windchick",
+    "evolvesToId": "pet_windroc", "evolveLevel": 20
+  },
+  {
+    "id": "pet_flamefox_cub", "name": "焰尾狐崽", "element": "fire",
+    "description": "尾尖燃着不灼人的灵火，性格傲娇。",
+    "baseHp": 85, "baseMp": 50, "baseAttack": 22, "baseDefense": 9, "baseSpeed": 14,
+    "isFlying": false,
+    "skillPool": ["pskill_peck", "pskill_firebreath"],
+    "captureMaps": ["map_wildfield"],
+    "appearanceId": "app_pet_flamefox",
+    "evolvesToId": "pet_flamefox_elder", "evolveLevel": 20
+  },
+  {
+    "id": "pet_rockpup", "name": "岩壳幼兽", "element": "earth",
+    "description": "背甲如山岩，是天生的小坦克。",
+    "baseHp": 140, "baseMp": 30, "baseAttack": 14, "baseDefense": 20, "baseSpeed": 7,
+    "isFlying": false,
+    "skillPool": ["pskill_peck", "pskill_harden"],
+    "captureMaps": ["map_wildfield"],
+    "appearanceId": "app_pet_rockpup",
+    "evolvesToId": "pet_stonebear", "evolveLevel": 20
+  },
+  {
+    "id": "pet_cloudserpent", "name": "云纹小蛇", "element": "water",
+    "description": "身覆云纹，可乘风而行的稀有飞灵。",
+    "baseHp": 100, "baseMp": 60, "baseAttack": 20, "baseDefense": 11, "baseSpeed": 19,
+    "isFlying": true,
+    "skillPool": ["pskill_peck", "pskill_coil", "pskill_gale"],
+    "captureMaps": ["map_wildfield"],
+    "appearanceId": "app_pet_cloudserpent",
+    "evolvesToId": "pet_cloudwyrm", "evolveLevel": 20
+  },
+  {
+    "id": "pet_glowmoth", "name": "萤翅蛾", "element": "wood",
+    "description": "翅膀洒落微光鳞粉，夜里像一盏小灯。",
+    "baseHp": 80, "baseMp": 70, "baseAttack": 16, "baseDefense": 8, "baseSpeed": 21,
+    "isFlying": true,
+    "skillPool": ["pskill_peck", "pskill_dustwing"],
+    "captureMaps": ["map_wildfield"],
+    "appearanceId": "app_pet_glowmoth",
+    "evolvesToId": "pet_lumimoth", "evolveLevel": 20
+  },
+  {
+    "id": "pet_redmist_sprite", "name": "红雾树灵", "element": "wood",
+    "description": "别的小树怪喷绿雾伤人，它喷的却是能化解毒气的红雾——性子怯懦，却愿意为认定的人拼命。",
+    "baseHp": 95, "baseMp": 65, "baseAttack": 19, "baseDefense": 12, "baseSpeed": 13,
+    "isFlying": false,
+    "skillPool": ["pskill_peck", "pskill_dustwing"],
+    "captureMaps": ["map_wildfield"],
+    "appearanceId": "app_pet_redmist",
+    "evolvesToId": "pet_redmist_guardian", "evolveLevel": 20
+  },
+  {
+    "id": "pet_windroc", "name": "风羽神鹰", "element": "none",
+    "description": "风羽雏鸟长成后的形态，双翼展开可裂开云层，是逆命者们最信赖的坐骑之一。",
+    "baseHp": 160, "baseMp": 70, "baseAttack": 32, "baseDefense": 18, "baseSpeed": 26,
+    "isFlying": true,
+    "skillPool": ["pskill_peck", "pskill_gale", "pskill_dustwing", "pskill_skyrend"],
+    "captureMaps": [],
+    "appearanceId": "app_pet_windchick",
+    "evolvesToId": null, "evolveLevel": 0
+  },
+  {
+    "id": "pet_flamefox_elder", "name": "焰尾狐仙", "element": "fire",
+    "description": "焰尾狐崽历经磨砺后的形态，尾焰化九，性子依旧傲娇却已通灵性。",
+    "baseHp": 150, "baseMp": 90, "baseAttack": 40, "baseDefense": 16, "baseSpeed": 22,
+    "isFlying": false,
+    "skillPool": ["pskill_peck", "pskill_firebreath", "pskill_infernofox"],
+    "captureMaps": [],
+    "appearanceId": "app_pet_flamefox",
+    "evolvesToId": null, "evolveLevel": 0
+  },
+  {
+    "id": "pet_stonebear", "name": "岩甲战熊", "element": "earth",
+    "description": "岩壳幼兽长成后的形态，背甲如城墙，一拳可裂石。",
+    "baseHp": 250, "baseMp": 55, "baseAttack": 26, "baseDefense": 36, "baseSpeed": 11,
+    "isFlying": false,
+    "skillPool": ["pskill_peck", "pskill_harden", "pskill_quake"],
+    "captureMaps": [],
+    "appearanceId": "app_pet_rockpup",
+    "evolvesToId": null, "evolveLevel": 0
+  },
+  {
+    "id": "pet_cloudwyrm", "name": "云纹蛟龙", "element": "water",
+    "description": "云纹小蛇渡劫后的形态，鳞纹化云，已具蛟龙之姿。",
+    "baseHp": 180, "baseMp": 105, "baseAttack": 36, "baseDefense": 20, "baseSpeed": 30,
+    "isFlying": true,
+    "skillPool": ["pskill_peck", "pskill_coil", "pskill_gale", "pskill_tidalroar"],
+    "captureMaps": [],
+    "appearanceId": "app_pet_cloudserpent",
+    "evolvesToId": null, "evolveLevel": 0
+  },
+  {
+    "id": "pet_lumimoth", "name": "华光蝶灵", "element": "wood",
+    "description": "萤翅蛾羽化后的形态，鳞粉化作月华，可疗愈同伴创伤。",
+    "baseHp": 145, "baseMp": 125, "baseAttack": 29, "baseDefense": 14, "baseSpeed": 34,
+    "isFlying": true,
+    "skillPool": ["pskill_peck", "pskill_dustwing", "pskill_moonveil"],
+    "captureMaps": [],
+    "appearanceId": "app_pet_glowmoth",
+    "evolvesToId": null, "evolveLevel": 0
+  },
+  {
+    "id": "pet_redmist_guardian", "name": "红雾树魂", "element": "wood",
+    "description": "红雾树灵蜕变后的形态，红雾化作屏障，可为同伴挡下伤势。",
+    "baseHp": 165, "baseMp": 115, "baseAttack": 33, "baseDefense": 20, "baseSpeed": 17,
+    "isFlying": false,
+    "skillPool": ["pskill_peck", "pskill_dustwing", "pskill_moonveil"],
+    "captureMaps": [],
+    "appearanceId": "app_pet_redmist",
+    "evolvesToId": null, "evolveLevel": 0
+  }
+]
