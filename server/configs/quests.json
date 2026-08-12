@@ -520,6 +520,79 @@
   },
 
   {
+    "id": "q_tianji_29", "name": "星盘再变", "questType": "talk",
+    "description": "衍先生说的『星盘再变』，来得比预想的快。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 3500, "gold": 1500, "items": [ { "id": "potion_hp_large", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_28", "minLevel": 42,
+    "dialogue": {
+      "offer": ["你来了。星盘，又变了。", "断剑岭那道封印，开始活动了——不是它自己要醒，是有人在底下推。但去之前，你该先明白那地方是什么。"],
+      "complete": ["断剑岭的剑，不是寻常的剑。", "白铁城那位锻大师欧冶残，祖上就是铸那些剑的人。去问问他——『铸废的剑』到底是怎么回事。问明白再去，免得送命。"]
+    }
+  },
+  {
+    "id": "q_tianji_30", "name": "铸废的剑", "questType": "talk",
+    "description": "带衍先生的话，去白铁城找锻大师欧冶残，问一问断剑岭的来历。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_baitie_smith",
+    "target": { "npcId": "npc_baitie_smith" },
+    "reward": { "exp": 3800, "gold": 1600, "items": [ { "id": "potion_mp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_29", "minLevel": 43,
+    "dialogue": {
+      "offer": ["天机门那位，终于想起这地方了。", "替我把这话带到白铁城找欧冶残——断剑岭的事，只有他那一脉说得清。"],
+      "complete": ["断剑岭……你问对人了。", "那些插在岭上的断剑，是我祖师爷那辈『铸废了』的——逆命者的剑，铸的时候存了不肯认命的念头，铸成了却不肯认主，只能剑脊上醒一钉子，插在岭上镇封印。年深日久，剑成了精，就是剑魄灵——它们是封印的守门人。", "可近来它们躁动。不是自己躁，是底下有东西在拽它们。拽它们的，是三百年前被赶走的那拨人——『补天余』。他们要借剑魄的手，把封印翻过去。"]
+    }
+  },
+  {
+    "id": "q_tianji_31", "name": "剑魄的考验", "questType": "kill",
+    "description": "去断剑岭会一会躁动的剑魄灵，看它们到底护着什么、被什么拽着。",
+    "mapId": "map_baitie", "giverNpcId": "npc_baitie_smith", "turnInNpcId": "npc_baitie_smith",
+    "target": { "monsterId": "mob_jianpoling", "count": 5 },
+    "reward": { "exp": 4200, "gold": 1800, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_30", "minLevel": 45,
+    "dialogue": {
+      "offer": ["剑躁了，得先让它静。", "去断剑岭，会一会那五只闹得最凶的剑魄灵。下手留口气——废剑也是剑，给它个体面。"],
+      "complete": ["嗯，这几只，临死前没挣扎。", "它们认出你身上的气味了——『逆命』的气息。它们没把你当仇人，当成了同路人。带几片剑魄的碎片回来，我给你看看它们的记忆。"]
+    }
+  },
+  {
+    "id": "q_tianji_32", "name": "剑魄的低语", "questType": "collect",
+    "description": "收集几片剑魄碎片，让欧冶残读出它们存了三百年的记忆。",
+    "mapId": "map_baitie", "giverNpcId": "npc_baitie_smith", "turnInNpcId": "npc_baitie_smith",
+    "target": { "itemId": "mat_feather", "count": 3 },
+    "reward": { "exp": 4500, "gold": 1900, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_31", "minLevel": 46,
+    "dialogue": {
+      "offer": ["挑还记得事的那些碎片。", "三片够我拼出一段记忆。"],
+      "complete": ["这三百年，它们没忘。", "铸它们的人，是当年五行门里头一个喊『命可以改』的——后来被同门以『逆天』之名镇在岭下，连人带剑一起。补天余要翻的，不是一道封印，是这桩三百年前的旧案。他们要替这个人，翻案。", "可翻案的代价，是五行一起乱。岭上还有几只『残甲卫』，不是剑魄，是补天余后塞进去的。去清了它们。"]
+    }
+  },
+  {
+    "id": "q_tianji_33", "name": "残甲下的契", "questType": "kill",
+    "description": "清掉补天余塞进断剑岭的残甲卫，看它们甲胄下藏着什么契。",
+    "mapId": "map_baitie", "giverNpcId": "npc_baitie_smith", "turnInNpcId": "npc_baitie_smith",
+    "target": { "monsterId": "mob_canjiawei", "count": 3 },
+    "reward": { "exp": 4800, "gold": 2000, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_32", "minLevel": 47,
+    "dialogue": {
+      "offer": ["残甲卫不是剑魄，是补天余的棋子。", "清三只就够——多了你也扛不住。破了它们的甲，看里面刻的什么契。"],
+      "complete": ["甲里的契……和寒潭冰下那一道，是同一个笔法。", "断剑岭的封印，已经被这道契拽松了一半。没破，但伤了。补天余的胃口，不止这一道岭。回天机门吧——衍先生该把话说透了。"]
+    }
+  },
+  {
+    "id": "q_tianji_34", "name": "剑鸣", "questType": "talk",
+    "description": "把断剑岭的一切，带回天机门告诉衍先生。",
+    "mapId": "map_baitie", "giverNpcId": "npc_baitie_smith", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 5500, "gold": 2400, "items": [ { "id": "mat_niming_point", "n": 5 }, { "id": "soulbead", "n": 1 } ] },
+    "prereqQuestId": "q_tianji_33", "minLevel": 48,
+    "dialogue": {
+      "offer": ["去吧。这些事，只有天机门那位算得明白。", "替我带句话——断剑岭的剑，还在嗡。只要有一只剑魄还认『逆命』，这道岭，就还没丢。"],
+      "complete": ["寒潭是渗口，断剑岭是伤，两处加起来，只是一道大门上的两道裂缝。", "补天余真正要开的，不在北海，不在断剑岭——在星坠之渊。渊底五行混成一团的那一桃混沌，才是他们要的『第六条路』的入口。", "但星坠之渊 Lv95，远得你现在够不着。这一段，到这里收一收——你去别处历练，星盘再有变动，我自会叫你。这枚印记和这颗珠子你拿着，日后见着同纹的，就是同路人；见着同珠的，就是肯帮你的人。"]
+    }
+  },
+
+  {
     "id": "q_adv_sumingqian_1", "name": "宿命签·青竹涧", "questType": "kill", "trigger": "adventure",
     "description": "拾获一支宿命签，签文写着：『青竹涧，青竹蛇，五命偿一签。』完成后到玄水城逆命阁兑签。",
     "mapId": "map_qingzhu", "giverNpcId": "", "turnInNpcId": "npc_nimingge",

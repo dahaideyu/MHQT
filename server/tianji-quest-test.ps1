@@ -1,6 +1,7 @@
-﻿# 主线·天机 任务链验证：q_tianji_01 ~ q_tianji_28 全流程走通
+﻿# 主线·天机 任务链验证：q_tianji_01 ~ q_tianji_34 全流程走通
 #   第一部（01~22）：蚀影→混沌教派→五大主城风声→收束章
 #   第二部·渊声（23~28）：北海封印渗漏→寒潭谷→揭「补天余」→埋断剑岭伏笔
+#   第二部·断剑（29~34）：星盘再变→断剑岭剑魄灵→补天余三百年旧案→埋星坠之渊终局
 # 用法: 先启动后端 (dotnet run --project Aetherwing.Api)，再执行 .\tianji-quest-test.ps1
 param(
     [string]$BaseUrl = "http://localhost:5000",
@@ -322,6 +323,54 @@ $t28 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = 
 Assert-Step "提交 q_tianji_28(渊声完结)" ($t28.code -eq 0) "exp+$($t28.data.exp) gold+$($t28.data.gold) → $($t28.message)"
 $hasNimingPoint3 = $t28.data.items | Where-Object { $_.itemId -eq "mat_niming_point" }
 Assert-Step "第二部完结奖励含逆命点x3" ($null -ne $hasNimingPoint3 -and $hasNimingPoint3.quantity -eq 3)
+
+# ===== 问天机·第二部 第二章「断剑」q_tianji_29~34（断剑岭封印·剑魄灵·补天余三百年旧案）=====
+Set-CharLevel -CharId $charId -Level 42
+# 31. q_tianji_29 星盘再变 (talk, 衍先生星盘变叫玩家去)
+$a29 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_29" } -Token $token
+Assert-Step "接取 q_tianji_29(星盘再变)" ($a29.code -eq 0) "→ $($a29.message)"
+$t29 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_29" } -Token $token
+Assert-Step "提交 q_tianji_29(星盘再变)" ($t29.code -eq 0) "exp+$($t29.data.exp) → $($t29.message)"
+
+# 32. q_tianji_30 铸废的剑 (talk 跨图, 衍先生→欧冶残)
+Set-CharLevel -CharId $charId -Level 43
+$a30 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_30" } -Token $token
+Assert-Step "接取 q_tianji_30(铸废的剑)" ($a30.code -eq 0) "→ $($a30.message)"
+$t30 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_30" } -Token $token
+Assert-Step "提交 q_tianji_30(欧冶残讲来历)" ($t30.code -eq 0) "exp+$($t30.data.exp) → $($t30.message)"
+
+# 33. q_tianji_31 剑魄的考验 (kill x5 剑魄灵)
+Set-CharLevel -CharId $charId -Level 45
+$a31 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_31" } -Token $token
+Assert-Step "接取 q_tianji_31(剑魄的考验)" ($a31.code -eq 0) "→ $($a31.message)"
+Set-QuestReady -CharId $charId -QuestId "q_tianji_31" -Progress 5
+$t31 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_31" } -Token $token
+Assert-Step "提交 q_tianji_31(清剑魄灵)" ($t31.code -eq 0) "→ $($t31.message)"
+
+# 34. q_tianji_32 剑魄的低语 (collect x3 剑魄碎片/mat_feather)
+Set-CharLevel -CharId $charId -Level 46
+$a32 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_32" } -Token $token
+Assert-Step "接取 q_tianji_32(剑魄的低语)" ($a32.code -eq 0) "→ $($a32.message)"
+Add-InventoryItem -CharId $charId -ItemId "mat_feather" -Qty 3
+$t32 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_32" } -Token $token
+Assert-Step "提交 q_tianji_32(读剑魄记忆)" ($t32.code -eq 0) "→ $($t32.message)"
+
+# 35. q_tianji_33 残甲下的契 (kill x3 残甲卫)
+Set-CharLevel -CharId $charId -Level 47
+$a33 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_33" } -Token $token
+Assert-Step "接取 q_tianji_33(残甲下的契)" ($a33.code -eq 0) "→ $($a33.message)"
+Set-QuestReady -CharId $charId -QuestId "q_tianji_33" -Progress 3
+$t33 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_33" } -Token $token
+Assert-Step "提交 q_tianji_33(清残甲卫)" ($t33.code -eq 0) "→ $($t33.message)"
+
+# 36. q_tianji_34 剑鸣 (talk 跨图, 欧冶残→衍先生·第二部完结)
+Set-CharLevel -CharId $charId -Level 48
+$a34 = Invoke-Api POST "/api/quest/accept" @{ characterId = $charId; questId = "q_tianji_34" } -Token $token
+Assert-Step "接取 q_tianji_34(剑鸣)" ($a34.code -eq 0) "→ $($a34.message)"
+$t34 = Invoke-Api POST "/api/quest/turn-in" @{ characterId = $charId; questId = "q_tianji_34" } -Token $token
+Assert-Step "提交 q_tianji_34(断剑章完结)" ($t34.code -eq 0) "exp+$($t34.data.exp) gold+$($t34.data.gold) → $($t34.message)"
+$hasNimingPoint5 = $t34.data.items | Where-Object { $_.itemId -eq "mat_niming_point" }
+Assert-Step "断剑章完结奖励含逆命点x5" ($null -ne $hasNimingPoint5 -and $hasNimingPoint5.quantity -eq 5)
 
 Write-Host ""
 Write-Host "========== 主线·天机 测试结果: $passed 通过 / $failed 失败 ==========" -ForegroundColor $(if ($failed -eq 0) { "Green" } else { "Red" })
