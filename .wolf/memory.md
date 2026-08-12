@@ -1968,3 +1968,14 @@
 | - | **dist 重打包**: dist-repack.ps1 首次使用，客户端--export-release(378MB)+configs同步(101任务)+repack 382项327.3MB。testzip OK无残留。可交付 | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
 | - | OpenWolf 记忆: cerebrum(+08-12续4 主城NPC全覆盖里程碑+dist工具) + memory(本session) | .wolf/* | 完成 | ~1000 |
 | 18:00 | Session end: “继续干”→铁重楼支线(主城NPC全覆盖)+dist-repack工具固化+dist可交付;commit c55e0d0/7817c3e;单测89/89 | 5 reads | ~22000 tok |
+
+## Session: 2026-08-12 续5（“先继续开发”→秘境第四+五章 + 云游道人支线）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局“先继续开发,我自己提交了”(用户管push)。秘境3章只到Lv33,做秘境第四+第五章填Lv35+空白 | .wolf/memory(读) | 方向确认 | ~2000 |
+| - | **秘境第四章·深裂回响(dgn_ch4,4关,Lv35~53)**: 赤岩/云梦/断剑/幽篁裂隙,呼应问天机断剑+幽篁章。boss给mat_butian_fragment x2。-SkipClientExport dist(dungeons服务端自包含) | server/configs/dungeons.json | commit | ~4000 |
+| - | **秘境第五章·极境回响(dgn_ch5,4关,Lv55~73)**: 溶月/烬火/玄冰/惊雷裂隙,呼应五行(水火冰金雷无),boss惊雷灵『无』属性呼应补天余。至此秘境5章20关覆盖Lv1~73完整长线 | server/configs/dungeons.json | commit | ~4000 |
+| - | **新支线「云游道人的卦」(q_npc_daoren_01~03)**: npc_daoren此前只用于奇遇turnIn,补其专属支线。一卦(水劫)→应劫(梦泽花妖)→解卦(道人揭『补天余要推倒天盘』,给mat_butian_fragment)。等级40→44 | server/configs/quests.json | commit | ~4000 |
+| - | **dist 完整重导出**: quests embed→dist-repack.ps1全量(378MB)+configs同步(104任务)+repack 382项327.3MB。testzip OK无残留。可交付 | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
+| 18:30 | Session end: “继续开发”→秘境4+5章(Lv35~73长线完整)+云游道人支线(补天余主线呼应);3 commits;单测89/89;dist可交付;push用户自理 | 4 reads | ~24000 tok |
