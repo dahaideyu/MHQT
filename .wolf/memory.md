@@ -1935,3 +1935,13 @@
 | - | 测试方法论应用(bug-222教训): 纯配置改动(quests.json加任务)靠单测89/89+JSON引用校验+与渊声章同构quest机制保证，未起后端跑端到端(本机端口残留不可靠)，节省时间 | - | 验证策略 | ~1000 |
 | - | OpenWolf 记忆: cerebrum(08-12条补断剑章续记) + memory(本session) | .wolf/* | 完成 | ~1000 |
 | 16:00 | Session end: “继续”→问天机第二部第二章断剑(6任务)完结第二部+dist可交付；commit 889bfbb；单测89/89 | 6 reads | ~24000 tok |
+
+## Session: 2026-08-12 续2（“继续”→星穹秘境第三章·五行残响 + dist 效率认知）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局“继续”→读 memory 尾部：问天机第二部完结，第三部方向星坠之渊(Lv95)终局但等级断层大。换玩法推进避免单调——cerebrum 07-03 标记“秘境补齐Demo最缺长线成长”，现有只2章。做秘境第三章 | .wolf/memory,cerebrum(读) | 方向确认 | ~3000 |
+| - | **星穹秘境第三章·五行残响(dgn_ch3,4关)**: 填补 ch2(Lv14)到高等级图间 Lv18+ 秘境空白。4关呼应五行(雾泽水木/砂铁金土/焦火火/寒渊冰水)，boss寒霜狐+冰甲龟呼应渊声寒潭。minLevel18怪Lv17~33。零新怪物/美术/代码纯dungeons.json。boss首通morph_card_rockgolem(承ch2 flamefox递进)。引用校验+单测89/89 | server/configs/dungeons.json | commit 63d91bb | ~5000 |
+| - | **dist 效率认知应用**: dungeons.json是“服务端自包含”配置(DungeonPanel走/api/info下发,客户端不embed)，dist只需拷configs+repack(秒级)，不用godot重导出客户端(省8分钟)。cerebrum补Key Learning明确这个对07-27 Do-Not-Repeat的例外 | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
+| - | OpenWolf 记忆: cerebrum(+08-12续2 dist效率认知) + memory(本session) | .wolf/* | 完成 | ~1000 |
+| 16:30 | Session end: “继续”→秘境第三章五行残响(4关)+dist可交付(仅configs);commit 63d91bb;单测89/89 | 4 reads | ~20000 tok |
