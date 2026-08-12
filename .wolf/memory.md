@@ -1957,3 +1957,14 @@
 | - | OpenWolf 记忆: cerebrum(+08-12续3 幽篁章+阶段性收尾方法论) + memory(本session) | .wolf/* | 完成 | ~1000 |
 | 17:00 | Session end: “continue+push”→问天机第三部幽篁章(4任务,阶段性嘀息)+dist可交付;commit 091d0af;单测89/89;**push待用户提供remote URL** | 5 reads | ~22000 tok |
 | 17:30 | push 成功：用户提供 https://github.com/dahaideyu/MHQT.git → bash 配 remote + http.proxy(10.8.136.209:3128，绕 DNS 封锁) + master→main 分支 → 用户在 PowerShell push（Windows GCM 自动认证不提示输密码）→ 10 commit 全同步 origin/main。验证本地=远端=f7610c7 | git remote/proxy/cerebrum | 完成 | ~2000 |
+
+## Session: 2026-08-12 续4（“接着没有干完继续干”→铁重楼支线 + dist-repack工具固化）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局“接着没有干完继续干”。问天机三部阶段性嘀息(不宜立即续破坏设计)。考古方法论: npc_sect_metal(铁重楼)是最后一个未引用主城NPC→做其支线收尾 | .wolf/memory,cerebrum(读) | 方向确认 | ~3000 |
+| - | **新支线「铁重楼的考校」(q_npc_tie_01~04)**: 黑铁钥掌门铁重楼考校玩家→砂原猎铁(铁砂虫)→岩铠之试(岩铠蜥)→百炼(揭锻造哲学，提三钱/金无竟呼应金章)。零新资源，等级22→28。引用校验+单测89/89。**至此全部主城/门派核心NPC都有专属任务** | server/configs/quests.json | commit c55e0d0 | ~5000 |
+| - | **dist-repack.ps1 永久工具固化**(commit 7817c3e): 默认重导出客户端pck+configs同步+repack; -SkipClientExport跳过dungeons/fashions省8分钟。避免每次重写临时脚本。含中文BOM(PS5.1兼容) | dist-repack.ps1 | 工具上线 | ~2000 |
+| - | **dist 重打包**: dist-repack.ps1 首次使用，客户端--export-release(378MB)+configs同步(101任务)+repack 382项327.3MB。testzip OK无残留。可交付 | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
+| - | OpenWolf 记忆: cerebrum(+08-12续4 主城NPC全覆盖里程碑+dist工具) + memory(本session) | .wolf/* | 完成 | ~1000 |
+| 18:00 | Session end: “继续干”→铁重楼支线(主城NPC全覆盖)+dist-repack工具固化+dist可交付;commit c55e0d0/7817c3e;单测89/89 | 5 reads | ~22000 tok |
