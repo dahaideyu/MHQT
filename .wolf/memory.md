@@ -1956,3 +1956,4 @@
 | - | **push 阻塞**: 项目无git remote、gh CLI不可用——push无目标。告知用户需提供remote URL(或授权创建) | - | 待用户输入 | ~500 |
 | - | OpenWolf 记忆: cerebrum(+08-12续3 幽篁章+阶段性收尾方法论) + memory(本session) | .wolf/* | 完成 | ~1000 |
 | 17:00 | Session end: “continue+push”→问天机第三部幽篁章(4任务,阶段性嘀息)+dist可交付;commit 091d0af;单测89/89;**push待用户提供remote URL** | 5 reads | ~22000 tok |
+| 17:30 | push 成功：用户提供 https://github.com/dahaideyu/MHQT.git → bash 配 remote + http.proxy(10.8.136.209:3128，绕 DNS 封锁) + master→main 分支 → 用户在 PowerShell push（Windows GCM 自动认证不提示输密码）→ 10 commit 全同步 origin/main。验证本地=远端=f7610c7 | git remote/proxy/cerebrum | 完成 | ~2000 |
