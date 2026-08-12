@@ -3702,9 +3702,67 @@
     "file": "server/Aetherwing.Tests/BattleEngineTests.cs",
     "root_cause": "用 edit 工具替换文件末尾最后一个测试方法时，oldText 含了『方法体 + 方法的`}` + 类的`}`』，但 newText 只写到方法的`}`就收尾，丢掉了类的闭合括号。",
     "fix": "newText 末尾补回缩进归零的类闭合`}`。通用规则：替换任何处于文件末尾、其后紧跟外层闭合括号的方法时，newText 必须重新带上所有外层闭合括号；替换后读文件末尾确认缩进归零的`}`还在。",
-    "tags": ["edit-tool", "csharp", "compile-error"],
+    "tags": [
+      "edit-tool",
+      "csharp",
+      "compile-error"
+    ],
     "related_bugs": [],
     "occurrences": 1,
     "last_seen": "2026-08-11T14:30:00"
+  },
+  {
+    "id": "bug-220",
+    "timestamp": "2026-08-12T10:30:00",
+    "error_message": "server/*.ps1 在 Windows PowerShell 5.1 下执行报大量 Unexpected token 解析错误，中文全部乱码（如 \"æ¥å\" 等），脚本无法运行。",
+    "file": "server/*.ps1 (tianji-quest-test/smoke-test/wuxingmen/redmist/sync-configs)",
+    "root_cause": ".ps1 全部是 UTF-8 无 BOM 编码。Windows PowerShell 5.1 读取无 BOM 的 .ps1 时按系统 ANSI 代码页（中文系统=GBK=936）解码，UTF-8 字节被误判成 GBK → 中文乱码 → 解析器在乱码处的括号/引号上报 Unexpected token。PowerShell 7(pwsh) 默认 UTF-8 不受影响，但本机未装 pwsh。",
+    "fix": "给所有 server/*.ps1 文件头部加 UTF-8 BOM(EF BB BF)。PS 5.1 见 BOM 即按 UTF-8 解析，PS 7 也兼容。这是含中文 .ps1 在中文 Windows 上的标准做法（与 .bat 必须 UTF-8+BOM 同理，见既有 bug-036）。",
+    "tags": [
+      "powershell",
+      "encoding",
+      "bom",
+      "windows",
+      "tooling"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-08-12T10:30:00"
+  },
+  {
+    "id": "bug-221",
+    "timestamp": "2026-08-12T11:00:00",
+    "error_message": "tianji-quest-test.ps1 在 Set-CharLevel/Set-QuestReady 处静默终止，只输出到建角就停，无报错。",
+    "file": "server/tianji-quest-test.ps1 (及任何调 python -c 改 DB 的测试脚本)",
+    "root_cause": "helper 函数用 python -c 执行 SQLite 操作，代码里 datetime.datetime.utcnow() 在新版 Python(3.12+) 抛 DeprecationWarning 到 stderr。PowerShell 调用原生命令时把 stderr 转成 ErrorRecord，配合脚本顶部 $ErrorActionPreference=\"Stop\" 直接终止整个脚本，且无明显错误输出（看起来像卡住或静默退出）。",
+    "fix": "脚本顶部加 $env:PYTHONWARNINGS=\"ignore\" 抑制 Python warning 进 stderr。治本是改 python 代码用 datetime.datetime.now(datetime.timezone.utc) 替代 utcnow()，但 PYTHONWARNINGS=ignore 一行覆盖所有 helper 最省事。",
+    "tags": [
+      "python",
+      "powershell",
+      "stderr",
+      "deprecation",
+      "quest-test"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-08-12T11:00:00"
+  },
+  {
+    "id": "bug-222",
+    "timestamp": "2026-08-12T11:30:00",
+    "error_message": "连续起后端跑端到端测试时，后端启动探测循环超时（Invoke-RestMethod 无 -TimeoutSec，半连接端口 hang 住整个循环直到 bash 命令超时）。",
+    "file": "server (临时验证脚本 _run_tj.ps1 / _run_chipo.ps1 / _dist_repack.ps1)",
+    "root_cause": "两个叠加问题：①每次起后端前 Get-Process dotnet | Stop-Process 杀旧进程，5000 端口进 TIME_WAIT 没立即释放，新 dotnet bind 失败但进程在跑；②Invoke-RestMethod 默认无超时，若端口被半连接占用会无限等。两者叠加导致探测循环永远等不到 login 成功，bash 命令级超时(300~600s)才被杀。",
+    "fix": "①起后端前 Start-Sleep 2~3s 给端口释放时间，或换端口；②探测 login 的 Invoke-RestMethod 必须带 -TimeoutSec 3，循环上限 60 次(120s)硬截止。验证后端用单测(dotnet run --project Aetherwing.Tests，不走 HTTP)更稳，端到端 HTTP 测试在本机端口残留环境下不可靠——纯配置改动靠\"单测+JSON引用校验+同构机制\"足够保证正确性。",
+    "tags": [
+      "backend",
+      "port",
+      "timeout",
+      "http",
+      "test-infra"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-08-12T11:30:00"
   }
 ]

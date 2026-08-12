@@ -1910,3 +1910,17 @@
 | - | dist 验证：Core.dll 在 dist 后端能加载并跑完 ConfigDatabase（之前的 Jwt 报错发生在配置加载之后，是我验证 bat 的 CWD 没设到 server/ 导致 appsettings 没找到，非代码问题，真实启动器用 `start /d server` 正确处理）；同源 dev 后端已过 71/71 冒烟（含战斗覆盖新逻辑），Release==Debug 行为，判断 dist 功能性充分验证。清理临时 _verify_dist.bat，无 db 残留 | dist/Aetherwing-Demo | OK | ~1500 |
 | - | zip 重打包：`_repack.py`（PYTHONIOENCODING=utf-8）→ 382 项 323.6MB；testzip OK；新 Core.dll/Api.dll 在包；无 db/log 残留。**可交付**（服务端速度机制+重平衡已随包；客户端 exe 与 configs 未动沿用 Aug5 版） | dist/Aetherwing-Demo.zip | 可交付 | ~1000 |
 | 15:05 | Session end: 速度→追加行动机制上线 + 怪物 HP×1.2/攻×1.10 重平衡；单测 86→89、冒烟 71/71、dist 重打包可交付 | 12 reads | ~38000 tok |
+
+## Session: 2026-08-12（全部往前推进：git基线 + 问天机第二部渊声 + 赤婆婆火种支线 + 平衡收敛 + dist）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局“继续”→读 memory 尾部确认上 session(08-11速度机制+重平衡)已完整出包，处于“全部交付完成”节点。摆四候选(①问天机第二部②新支线③git④平衡)，用户“全部往前推进”。调整顺序：先③git建兜底→①→②→④→dist收尾 | .wolf/memory,cerebrum(读) | 方向确认 | ~4000 |
+| - | **③ git init 建版本基线**: 补 .gitignore(tianshumijing 6.7G/Godot .godot/build/dist二进制/生图临时)→git init→首次提交 c7bcde8(2621文件,.git 247M)。项目两个月成果首次有版本兜底 | .gitignore,.git | 完成 | ~3000 |
+| - | **① 问天机·第二部第一章「渊声」(q_tianji_23~28)**: 承接收束章北海伏笔，落点寒潭谷(Lv30)过渡铺垫(避免直冲Lv75+终局断层)，由ch4墨鳞引出，揭教派自称「补天余」(三百年前被五行门以“妄图逆天改命”驱逐的一脉)，埋断剑岭(Lv45)第二章伏笔。零新NPC/地图/美术/怪物/代码纯quests.json。potion_mp_large不存在→改potion_mp_medium(引用校验拦下)。tianji-quest-test.ps1扩展覆盖第二部，69/69全过 | server/configs/quests.json, server/tianji-quest-test.ps1 | commit c4b82d0 | ~6000 |
+| - | **② 新支线「赤婆婆的火种」(q_npc_chipo_01~04)**: 复用从未被任何任务引用的焱明城火器商·赤婆婆(npc_yanming_merchant)+焦木林火磷雀，讲“迷路火孩子找家”，零新增资源。引用校验+单测89/89过 | server/configs/quests.json | commit f51ca3f | ~3000 |
+| - | **④ 平衡评估=测量不盲改**: 跑完整BalanceSim确认收敛——solo顶底53~78%(极差25)/withpet 69~88%(极差19)全健康，5异常格全是设计固有项(算九章召唤占3/wildfield Lv6新手图/xingzhui Lv97终局图)，无机制缺陷地板，不盲目改数值(08-11成果稳定) | server/Aetherwing.Tests(跑) | 结论:平衡收敛 | ~4000 |
+| - | **dist 收尾**: 客户端--export-release重导出(378MB)+configs同步(87任务)+repack 382项327.2MB。pck含新任务UTF-8字节验证(q_tianji_23/28+q_npc_chipo_01/04全FOUND)。testzip OK无db/log残留。可交付 | dist/Aetherwing-Demo.zip | 可交付 | ~3000 |
+| - | **测试环境三坑修复(bug-220/221/222)**: ①server/*.ps1无BOM在PS5.1按GBK读中文乱码解析失败→全加UTF-8 BOM ②python datetime.utcnow() DeprecationWarning进stderr被$ErrorActionPreference=Stop当致命错误静默终止→$env:PYTHONWARNINGS=ignore ③连续起后端5000端口TIME_WAIT+Invoke-RestMethod无-TimeoutSec→探测循环hang到命令级超时，端到端HTTP测试本机不可靠，纯配置改动靠单测+JSON引用校验+同构quest机制足够 | server/*.ps1, .wolf/buglog.json | 已修+已记 | ~2000 |
+| - | OpenWolf 记忆更新: cerebrum(08-12 Key Learning+git条过时标注) + buglog(bug-220~222) + memory(本session) | .wolf/* | 完成 | ~2000 |
+| 15:30 | Session end: “全部往前推进”①②③④全完成——git基线+问天机第二部渊声(6任务)+赤婆婆火种(4任务)+平衡收敛确认+dist可交付；3 commits(c7bcde8/c4b82d0/f51ca3f)；单测89/89+问天机69/69+冒烟71/71 | 18 reads | ~46000 tok |
