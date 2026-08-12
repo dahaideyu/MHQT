@@ -1005,5 +1005,54 @@
       "offer": ["借风隼之形，也是一种小小的逆命。"],
       "complete": ["卡片归你——飞的时候记得看路。"]
     }
+  },
+
+  {
+    "id": "q_npc_chipo_01", "name": "冷了的炉子", "questType": "talk",
+    "description": "焛明城的火器铺子，炉子冷了好几日了。",
+    "mapId": "map_yanming", "giverNpcId": "npc_yanming_merchant", "turnInNpcId": "npc_yanming_merchant",
+    "target": { "npcId": "npc_yanming_merchant" },
+    "reward": { "exp": 500, "gold": 200, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": null, "minLevel": 25,
+    "dialogue": {
+      "offer": ["后生，你来得正好。", "我这火器铺子，炉子冷了好几日了——不是没柴，是焦木林那边的火磷雀，最近凶得很，我老婆子不敢去采尾羽。"],
+      "complete": ["你也听说了？那林子，烧了三年都不灭。", "从前那些雀还好，近来越发暴躁，见人就啄。你去替我看看，到底怎么了。"]
+    }
+  },
+  {
+    "id": "q_npc_chipo_02", "name": "雀噪", "questType": "kill",
+    "description": "焦木林的火磷雀近期异常暴动，去清几只，看它们护着什么。",
+    "mapId": "map_yanming", "giverNpcId": "npc_yanming_merchant", "turnInNpcId": "npc_yanming_merchant",
+    "target": { "monsterId": "mob_huolinque", "count": 5 },
+    "reward": { "exp": 700, "gold": 300, "items": [ { "id": "potion_mp_medium", "n": 2 } ] },
+    "prereqQuestId": "q_npc_chipo_01", "minLevel": 27,
+    "dialogue": {
+      "offer": ["清几只躁的，剩下的自然就老实了。", "但你下手留点分寸——我还要它们的尾羽，打烂了就不中用了。"],
+      "complete": ["嗯……你拔几根尾羽下来，带回来给我看。", "这些雀护东西护得死，尾羽底下，怕是裹着什么。"]
+    }
+  },
+  {
+    "id": "q_npc_chipo_03", "name": "羽下的火种", "questType": "collect",
+    "description": "火磷雀的尾羽里，裹着一簇烧不尽的小火苗。收集几根带回。",
+    "mapId": "map_yanming", "giverNpcId": "npc_yanming_merchant", "turnInNpcId": "npc_yanming_merchant",
+    "target": { "itemId": "mat_feather", "count": 5 },
+    "reward": { "exp": 900, "gold": 400, "items": [ { "id": "scroll_recall", "n": 1 } ] },
+    "prereqQuestId": "q_npc_chipo_02", "minLevel": 28,
+    "dialogue": {
+      "offer": ["挑尾羽裹得最紧的那些。", "五根够我看出门道了。"],
+      "complete": ["你看这尾羽——下面这簇小火苗，烧了三年都不灭。", "这不是雀的火，是焦木林那场『天火』的底火。林子烧不停，是因为底火里，有一口气没咽下去。老婆子猜，是个迷路的小火灵。"]
+    }
+  },
+  {
+    "id": "q_npc_chipo_04", "name": "不灭", "questType": "talk",
+    "description": "把那簇不灭的火种，交给赤婆婆。",
+    "mapId": "map_yanming", "giverNpcId": "npc_yanming_merchant", "turnInNpcId": "npc_yanming_merchant",
+    "target": { "npcId": "npc_yanming_merchant" },
+    "reward": { "exp": 1200, "gold": 600, "items": [ { "id": "mat_niming_point", "n": 2 }, { "id": "potion_hp_large", "n": 2 } ] },
+    "prereqQuestId": "q_npc_chipo_03", "minLevel": 30,
+    "dialogue": {
+      "offer": ["拿来我看看。", "这火种……是个孩子气。它不是要烧林子，是在找家。"],
+      "complete": ["这火种，我供在炉子里了。", "从今往后，我这铺子的炉子，再不会冷。它有了伴，我也有了伴——你替一个迷路的火孩子，找到了家。这点心意你收着，逆命的道理，老婆子活这把岁数才懂：不灭的，从来不是火，是有人愿意替它添一把柴。"]
+    }
   }
 ]
