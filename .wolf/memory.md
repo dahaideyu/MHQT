@@ -1979,3 +1979,12 @@
 | - | **新支线「云游道人的卦」(q_npc_daoren_01~03)**: npc_daoren此前只用于奇遇turnIn,补其专属支线。一卦(水劫)→应劫(梦泽花妖)→解卦(道人揭『补天余要推倒天盘』,给mat_butian_fragment)。等级40→44 | server/configs/quests.json | commit | ~4000 |
 | - | **dist 完整重导出**: quests embed→dist-repack.ps1全量(378MB)+configs同步(104任务)+repack 382项327.3MB。testzip OK无残留。可交付 | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
 | 18:30 | Session end: “继续开发”→秘境4+5章(Lv35~73长线完整)+云游道人支线(补天余主线呼应);3 commits;单测89/89;dist可交付;push用户自理 | 4 reads | ~24000 tok |
+
+## Session: 2026-08-12 续6（“continue”→秘境第六章·终焉裂隙, 全等级覆盖里程碑）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局“continue”。秘境5章到Lv73,做第六章填Lv75+终局空白→秘境全等级覆盖 | .wolf/memory(读) | 方向确认 | ~1500 |
+| - | **秘境第六章·终焉裂隙(dgn_ch6,4关,Lv75~98)**: 昆吾/蚀空/无妄/星坠裂隙覆盖高等级野外图暗雷,boss星坠魂+渊渊古兽呼应问天机星坠之渊终局伏笔。dailyLimit=2稀缺,boss首通重奖包(mat_butian_fragment x5+soulbead x3+morph_card_rockgolem)。**至此秘境6章24关覆盖Lv1~98全等级完整长线** | server/configs/dungeons.json | commit | ~4000 |
+| - | dist -SkipClientExport(dungeons服务端自包含)+repack 382项327.3MB可交付 | dist/Aetherwing-Demo.zip | 可交付 | ~1500 |
+| 18:50 | Session end: “continue”→秘境第六章终焉裂隙(Lv75~98);秘境全等级(Lv1~98)覆盖里程碑;commit;单测89/89;dist可交付 | 3 reads | ~14000 tok |
