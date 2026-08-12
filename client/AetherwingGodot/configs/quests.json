@@ -1176,5 +1176,54 @@
       "offer": ["拿来我看看。", "这火种……是个孩子气。它不是要烧林子，是在找家。"],
       "complete": ["这火种，我供在炉子里了。", "从今往后，我这铺子的炉子，再不会冷。它有了伴，我也有了伴——你替一个迷路的火孩子，找到了家。这点心意你收着，逆命的道理，老婆子活这把岁数才懂：不灭的，从来不是火，是有人愿意替它添一把柴。"]
     }
+  },
+
+  {
+    "id": "q_npc_tie_01", "name": "掌门的考校", "questType": "talk",
+    "description": "黑铁钥的掌门铁重楼，要亲眼掂一掂来访者的斤两。",
+    "mapId": "map_sect_metal", "giverNpcId": "npc_sect_metal", "turnInNpcId": "npc_sect_metal",
+    "target": { "npcId": "npc_sect_metal" },
+    "reward": { "exp": 600, "gold": 280, "items": [ { "id": "potion_hp_medium", "n": 2 } ] },
+    "prereqQuestId": null, "minLevel": 22,
+    "dialogue": {
+      "offer": ["站住。万锋窟不迎闲人。", "我是黑铁钥掌门铁重楼。要进此门，先让我掂掂你的斤两——黑铁钥不认嘴，只认手。"],
+      "complete": ["嗯，眼里有铜。", "铁砂原的铁砂虫，吞矿吐铁，越来越肥。去清几只，让我看看你下手的准头。"]
+    }
+  },
+  {
+    "id": "q_npc_tie_02", "name": "砂原猎铁", "questType": "kill",
+    "description": "去铁砂原清几只吞矿的铁砂虫。",
+    "mapId": "map_sect_metal", "giverNpcId": "npc_sect_metal", "turnInNpcId": "npc_sect_metal",
+    "target": { "monsterId": "mob_tieshachong", "count": 5 },
+    "reward": { "exp": 800, "gold": 350, "items": [ { "id": "potion_hp_large", "n": 2 } ] },
+    "prereqQuestId": "q_npc_tie_01", "minLevel": 24,
+    "dialogue": {
+      "offer": ["铁砂虫不硬，但多。", "一手下去能砸几只，才算入门。"],
+      "complete": ["准头够。", "但铁砂虫是软的。砂原里还有一种岩铠蜥，甲锁得像我老人家的脖子。去，砸三只回来——砸不开，就别回来见我。"]
+    }
+  },
+  {
+    "id": "q_npc_tie_03", "name": "岩铠之试", "questType": "kill",
+    "description": "岩铠蜥的甲锁得紧，砸三只回来看你能不能砸开。",
+    "mapId": "map_sect_metal", "giverNpcId": "npc_sect_metal", "turnInNpcId": "npc_sect_metal",
+    "target": { "monsterId": "mob_yankaixi", "count": 3 },
+    "reward": { "exp": 1000, "gold": 450, "items": [ { "id": "scroll_recall", "n": 1 } ] },
+    "prereqQuestId": "q_npc_tie_02", "minLevel": 26,
+    "dialogue": {
+      "offer": ["岩铠蜥，砸不开是常态。", "砸开了，才算你手里有准、心里有静。"],
+      "complete": ["你砸开了。", "这年头，砸得开岩铠的年轻人，不多了。回来，我跟你说几句体己话。"]
+    }
+  },
+  {
+    "id": "q_npc_tie_04", "name": "百炼", "questType": "talk",
+    "description": "铁重楼认可了你的斤两，要跟你说几句黑铁钥的锻法。",
+    "mapId": "map_sect_metal", "giverNpcId": "npc_sect_metal", "turnInNpcId": "npc_sect_metal",
+    "target": { "npcId": "npc_sect_metal" },
+    "reward": { "exp": 1500, "gold": 700, "items": [ { "id": "mat_niming_point", "n": 3 }, { "id": "soulbead", "n": 1 } ] },
+    "prereqQuestId": "q_npc_tie_03", "minLevel": 28,
+    "dialogue": {
+      "offer": ["坐。这里是万锋窟，剑插处是断的，人也是锻出来的。"],
+      "complete": ["黑铁钥的锻法，只有一个字：炼。", "铁要百炼才成钢，人要百折才成才。你以为我考你是为难你？——是替你多炼几火。", "三钱那小子，是我看着长大的——他爷爷金无竟，年轻时也在这窟里被我砸过几回。你们这一辈，命是自己写的，但写之前，先得把自己炼成一块值得写的料。这点逆命点你拿去，算我这老头子，替你添的一火。"]
+    }
   }
 ]
