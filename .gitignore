@@ -46,3 +46,12 @@ dist/server_verify_pid.txt
 # Python 缓存
 __pycache__/
 *.pyc
+
+# 临时验证/后端启动文件
+*.err
+*.pid
+tools/_start_be.*
+
+# codex 出图执行日志/QC 产物（保留脚本与 prompt 输入）
+tools/anim/prompts/*.txt.out
+tools/anim/prompts/_*

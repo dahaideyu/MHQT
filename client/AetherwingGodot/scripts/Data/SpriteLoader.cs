@@ -32,6 +32,19 @@ namespace Aetherwing.Godot.Data
             return null;
         }
 
+        /// <summary>
+        /// 动画 sprite sheet：art/&lt;Dir&gt;/&lt;appearanceId&gt;_&lt;anim&gt;.png（目录同立绘）。
+        /// 命中返回整张平铺多帧纹理（由 SpriteAnimator 按 Hframes/Vframes 切帧播放），无则 null。
+        /// </summary>
+        public static Texture2D LoadAnimSheet(string appearanceId, string animName)
+        {
+            if (string.IsNullOrEmpty(appearanceId) || string.IsNullOrEmpty(animName)) return null;
+            string dir = DirForAppearance(appearanceId);
+            // 动画 sheet 是可选资源（多数 NPC / idle 无 sheet，设计如此走程序化起伏），
+            // 缺失静默返回 null，不复用会 PushWarning 的 Load——否则每个 NPC 建图都刷一条警告。
+            return dir == null ? null : Load(dir, appearanceId + "_" + animName, silent: true);
+        }
+
         /// <summary>道具图标：Items/icon_{itemDefId}。</summary>
         public static Texture2D LoadItemIcon(string itemDefId)
         {
@@ -40,7 +53,10 @@ namespace Aetherwing.Godot.Data
         }
 
         /// <summary>按目录 + 文件名(无扩展名)加载，结果缓存。找不到返回 null。</summary>
-        public static Texture2D Load(string category, string name)
+        public static Texture2D Load(string category, string name) => Load(category, name, silent: false);
+
+        /// <summary>同上，但 silent=true 时不打印未找到警告（用于可选资源如动画 sheet）。</summary>
+        public static Texture2D Load(string category, string name, bool silent)
         {
             string key = category + "/" + name;
             if (_cache.TryGetValue(key, out var cached)) return cached;
@@ -56,7 +72,7 @@ namespace Aetherwing.Godot.Data
                 }
             }
 
-            if (tex == null) GD.PushWarning($"[SpriteLoader] 未找到美术资源: art/{key}");
+            if (tex == null && !silent) GD.PushWarning($"[SpriteLoader] 未找到美术资源: art/{key}");
             _cache[key] = tex;
             return tex;
         }

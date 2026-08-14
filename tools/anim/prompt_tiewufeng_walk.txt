@@ -1,0 +1,14 @@
+Use the image_gen tool to generate EXACTLY ONE image and save it to this exact path (Windows):
+D:\Projects\MHQT\client\AetherwingGodot\art\_staging\app_class_tiewufeng_walk.png
+
+Request output size 2048x1024 from image_gen. Do not generate any other image. Do not edit any file other than writing that one PNG. After saving, reply with a single line: DONE <path>.
+
+Pass the text between BEGIN_PROMPT and END_PROMPT as the prompt to image_gen. Pass the text between BEGIN_NEG and END_NEG as the negative prompt / avoid list if the tool accepts it; otherwise append it to the prompt prefixed with "Avoid: ".
+
+BEGIN_PROMPT
+super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents. SPRITE SHEET layout: exactly 8 frames arranged in a strict 4-columns by 2-rows grid (4 across, 2 down), every cell an identical square, evenly spaced with a tiny gap, clear separation between cells. ANIMATION: a front-facing full-body WALK cycle across the 8 frames in reading order (left-to-right, top-to-bottom), 8 sequential walking poses showing legs alternating left-right, arms gently swinging, a subtle whole-body up-and-down bob; the SAME single character appears in every frame at IDENTICAL scale and horizontal center position, feet aligned to the bottom edge of every cell, so the 8 frames loop seamlessly. The character: a young male swordsman of an iron-key sect, dark iron armor with a few gold key-shaped ornaments, resting an oversized dull-iron greatsword on his right shoulder, simplified costume, very few accessories. Background: plain solid green screen color #00ff00 everywhere outside the character (this will be keyed out later). No ground shadow, no scenery, no horizon, no camera angle change, no motion blur, no text.
+END_PROMPT
+
+BEGIN_NEG
+realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, multiple different characters, inconsistent scale between frames, character drifting position, background scenery, landscape, ground shadow, motion blur, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, gray background, white background
+END_NEG

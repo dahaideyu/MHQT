@@ -27,6 +27,9 @@ namespace Aetherwing.Godot.Map
         private string _idleAnim = "Idle";
         private string _walkAnim = "Walking_A";
 
+        // 2D 立绘动画（SpriteAnimator：有 sprite sheet 走逐帧，否则程序化起伏）；与 _anim 二选一
+        private Data.SpriteAnimator _spriteAnim;
+
         private bool _moving;
         private Vector3 _dest;
         private float _arriveDist = 0.15f;
@@ -100,10 +103,19 @@ namespace Aetherwing.Godot.Map
             PlayAnim(_moving ? _walkAnim : _idleAnim);
         }
 
+        /// <summary>2D 立绘的动画驱动（SpriteAnimator）。与 SetAnimator 二选一：3D 走 _anim，2D 走 _spriteAnim。</summary>
+        public void SetSpriteAnimator(Data.SpriteAnimator anim)
+        {
+            _spriteAnim = anim;
+            _spriteAnim?.Play(_moving ? "walk" : "idle");
+        }
+
         private void PlayAnim(string name)
         {
-            if (_anim == null || !IsInstanceValid(_anim) || !_anim.HasAnimation(name)) return;
-            if (_anim.CurrentAnimation != name) _anim.Play(name, customBlend: 0.15);
+            if (_anim != null && IsInstanceValid(_anim) && _anim.HasAnimation(name) && _anim.CurrentAnimation != name)
+                _anim.Play(name, customBlend: 0.15);
+            // 2D 立绘走 SpriteAnimator（walk/idle 语义统一）
+            _spriteAnim?.Play(name == _walkAnim ? "walk" : "idle");
         }
 
         public override void _PhysicsProcess(double delta)

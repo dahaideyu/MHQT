@@ -148,8 +148,11 @@ namespace Aetherwing.Godot.Map
                 }
                 else
                 {
-                    var vis = Data.SpriteLoader.CreateWorldSprite(body, Data.SpriteLoader.LoadAppearance(npc.appearanceId), 2.2f);
-                    vis.Position = new Vector3(0, 0.1f, 0);
+                    var anim = new Data.SpriteAnimator();
+                    body.AddChild(anim);
+                    anim.Setup(npc.appearanceId, Data.SpriteLoader.LoadAppearance(npc.appearanceId), 2.2f);
+                    anim.Position = new Vector3(0, 0.1f, 0);
+                    anim.Play("idle");
                 }
                 CreateLabel(node, npc.name, new Color(1f, 0.95f, 0.6f), 2.6f);
             }
@@ -248,6 +251,7 @@ namespace Aetherwing.Godot.Map
 
             string clsAppearance = ConfigLoader.Classes.TryGetValue(ch.classId, out var cls) ? cls.appearanceId : null;
 
+            Data.SpriteAnimator animSprite = null;
             var model = CharacterModels.Attach(body, ch.appearanceId, 2.1f);
             if (model == null)
             {
@@ -259,7 +263,10 @@ namespace Aetherwing.Godot.Map
                 if (model == null)
                 {
                     if (tex == null && clsAppearance != null) tex = Data.SpriteLoader.LoadAppearance(clsAppearance);
-                    Data.SpriteLoader.CreateWorldSprite(body, tex, 2.2f);
+                    // 2D 动画立绘：有 sprite sheet 走逐帧，否则程序化起伏（不再静止滑动）
+                    animSprite = new Data.SpriteAnimator();
+                    body.AddChild(animSprite);
+                    animSprite.Setup(ch.appearanceId, tex, 2.2f);
                 }
             }
 
@@ -268,6 +275,7 @@ namespace Aetherwing.Godot.Map
 
             player.SetAnimator(model != null ? CharacterModels.FindAnimPlayer(model) : null,
                 CharacterModels.LastIdleAnim, CharacterModels.LastWalkAnim);
+            player.SetSpriteAnimator(model != null ? null : animSprite);
             _playerAppearance = ch.appearanceId;
         }
 
