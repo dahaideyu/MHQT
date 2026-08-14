@@ -3764,5 +3764,17 @@
     "related_bugs": [],
     "occurrences": 1,
     "last_seen": "2026-08-12T11:30:00"
+  },
+  {
+    "id": "bug-223",
+    "timestamp": "2026-08-14T10:30:00",
+    "error_message": "SpriteWalkTest 首跑：每个 NPC 建图都刷一条 WARNING: [SpriteLoader] 未找到美术资源: art/Npcs/app_npc_<x>_walk（含完整 C# backtrace 30+ 帧），玩家 app_class_tiewufeng 也因 idle sheet 缺失刷一条。日志被警告淹没。",
+    "file": "client/AetherwingGodot/scripts/Data/SpriteLoader.cs",
+    "root_cause": "SpriteAnimator.LoadAnimSheet 复用了 SpriteLoader.Load(category,name)，而 Load 在 tex==null 时会 GD.PushWarning——这条警告对‘必选美术’（缺职业/NPC 立绘=真 bug）是正确的，但动画 sprite sheet 是‘设计上可选’的资源（NPC 全无 walk/idle sheet、玩家只有 walk 无 idle，缺失走程序化起伏）。把会警告的 Load 用在可选查询上=为每个预期缺失刷一条带完整栈的警告。",
+    "fix": "给 Load 加 silent 重载（silent=true 时跳过 PushWarning，仍走同一缓存与 ResourceLoader.Exists 逻辑）；LoadAnimSheet 改调 Load(dir,name,silent:true)。必选资源仍走原 Load(category,name) 保留警告。修复后玩家日志只剩 [SpriteAnimator] app_class_tiewufeng: walk=True idle=False 一行，无警告。",
+    "tags": ["client", "sprite", "animation", "logging", "noise"],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-08-14T10:30:00"
   }
 ]

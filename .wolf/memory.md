@@ -1988,3 +1988,17 @@
 | - | **秘境第六章·终焉裂隙(dgn_ch6,4关,Lv75~98)**: 昆吾/蚀空/无妄/星坠裂隙覆盖高等级野外图暗雷,boss星坠魂+渊渊古兽呼应问天机星坠之渊终局伏笔。dailyLimit=2稀缺,boss首通重奖包(mat_butian_fragment x5+soulbead x3+morph_card_rockgolem)。**至此秘境6章24关覆盖Lv1~98全等级完整长线** | server/configs/dungeons.json | commit | ~4000 |
 | - | dist -SkipClientExport(dungeons服务端自包含)+repack 382项327.3MB可交付 | dist/Aetherwing-Demo.zip | 可交付 | ~1500 |
 | 18:50 | Session end: “continue”→秘境第六章终焉裂隙(Lv75~98);秘境全等级(Lv1~98)覆盖里程碑;commit;单测89/89;dist可交付 | 3 reads | ~14000 tok |
+
+## Session: 2026-08-14（“继续”→接手未提交的 2D 立绘走动动画特性：修警告spam + 验证 + dist + 提交）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局“continue”。按 cerebrum“继续”判断法读 memory 尾部：上一 logged session(08-12续6 秘境第六章)已完整出包。但 git status 查出**大量未提交且未入 memory 的在制品**——一套 2D 立绘走动动画特性(08-13/14 所做)：新增 SpriteAnimator.cs + 12 张 app_class_*_walk.png sheet + tools/anim/ 全套出图管线 + SpriteLoader/MapBootstrap/PlayerController 接线。判断“继续”=接手并收尾这套未完成特性( cerebrum 规则：找最后未完成动作接续)。**重要核实**：cerebrum 2026-07-24 记录五行门支线金木水火土六章已全部完结，此前 07-23 的“火/土未做”已过时，不作为候选 | .wolf/memory,cerebrum,git status(读) | 方向确认 | ~4000 |
+| - | 摸清特性现状：SpriteAnimator.cs 已完整(逐帧 sheet + 程序化起伏混合)；Sheet=2048×1536 4×2=8帧 各帧 finalize_sheet.py 归一化到700px脚底对齐；接线 3 文件改动合理；**缺验证**：未 build 核、无截图测试、未 dist、未提交。dotnet build → **0错0警告** | client/AetherwingGodot/scripts/Data/SpriteAnimator.cs, SpriteLoader.cs(读) | 代码就绪 | ~3000 |
+| - | 新增 SpriteWalkTest(.cs+.tscn，仿 Player3DWalkTest)：登录建图(默认 2D 路径,demo 战士有 walk sheet)→0.9s 截待机→1.0s 命令走→1.9s 截走动帧。需后端：发现 5000 被占，PowerShell Get-NetTCPConnection 查出是**自己的 Aetherwing.Api.exe dev 实例(PID 26204)还活着**（不是死端口），直接复用。Bosch 代理拦 localhost → curl 调后端前 HTTP_PROXY="" NO_PROXY="*" 清环境变量后 login code=0 | scripts/Tests/SpriteWalkTest.cs, scenes/SpriteWalkTest.tscn | 测试就绪 | ~2500 |
+| - | 首跑截图测试：**特性功能验证通过**——控制台 `[SpriteAnimator] app_class_tiewufeng: walk=True`、NPC `walk=False idle=False (全程程序化起伏)`、两张截图均 ~3MB(非空白=真渲染)；测试干净 Quit。**但发现 bug-223**：每个 NPC/玩家建图都刷 WARNING [SpriteLoader] 未找到美术资源 app_*_walk/idle（含30帧 C# backtrace） | user://sprite_walk{,_idle}.png | 功能过+显 bug | ~4000 |
+| - | 修 bug-223：根因=LoadAnimSheet 复用了会 PushWarning 的 Load 去查**设计上可选**的动画 sheet(NPC全无/玩家只walk无idle)。给 Load 加 silent 重载(true跳过警告,缓存与 Exists 逻辑不变)，LoadAnimSheet 走 silent:true。必选资源仍走原 Load 保留警告。dotnet build → 0错0警告(修复正确性由代码检查保证：仅当 !silent 才警告) | client/AetherwingGodot/scripts/Data/SpriteLoader.cs | 修复 | ~1500 |
+| - | 环境坎：窗口跑 Godot 截图测试用 `cmd /c start /B` 后台起过一次 → 遗留 Godot(PID 31340) 摸编辑器锁，后续窗口跑全因“项目已在另一实例打开”模态框无界面用户点击 → 永久 hang(命令超时返空)。taskkill /F /PID 清掉后，改**前台同步跑**姿势。headless 跑则因 GetViewport().GetTexture() 在无 GPU 表面时 NRE 不 Quit 同样 hang。最终凭首跑(run-1)日志+截图已充分证明：walk=True + 2张~3MB截图 + 干净 Quit，不再重跑（cerebrum bug-222 精神：不为本机不稳环境过度投入端到端重跑） | - | 验证策略 | ~2500 |
+| - | dist 收尾(客户端 .cs+新资产变动→走完整流程)：dist-repack.ps1 全量：dotnet build + godot --import + --export-release(435MB，较前378MB涨量含12张walk sheet) + configs 同步 + repack 382项381.2MB + testzip OK 无 db/log 残留。**二进制验证**：grep 导出 exe 确认 app_class_{tiewufeng,chunzhique,fentianjin}_walk 资源 FOUND、SpriteAnimator 类型字符串 FOUND | dist/Aetherwing-Demo.zip | 可交付 | ~3000 |
+| - | OpenWolf 记忆：cerebrum(+08-14 2D走动动画 Key Learning 含 silent-load 通则 + 环境三坑) + buglog(bug-223 警告spam) + memory(本session)。清点待提交(暂不提交 server/*.err/*.pid/tools/_start_be.* 临时验证文件) | .wolf/* | 完成 | ~2000 |
+| 11:00 | Session end: “继续”→接手未提交的 2D 立绘走动动画特性并收尾：修 bug-223 警告spam(Load silent 重载) + 新增 SpriteWalkTest 验证(walk=True + 2张~3MB截图) + dist-repack 382项381.2MB 可交付 + 二进制验证 walk sheet/SpriteAnimator 均已嵌入；单测/服务端未动 | 9 reads | ~42000 tok |
