@@ -788,6 +788,152 @@
   },
 
   {
+    "id": "q_tianji_51", "name": "金脉里的针", "questType": "talk",
+    "description": "昆吾矿脉的针缝进金脉三百年，拔不动——衍先生另有办法。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 16000, "gold": 6200, "items": [ { "id": "potion_hp_large", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_50", "minLevel": 72,
+    "dialogue": {
+      "offer": ["昆吾那根针，硬拔会连着金脉一起撕出来——半座山都得塌。", "拔不动，就让它自己松。金脉含了它三百年，含得越久，越想把它化掉。"],
+      "complete": ["坏就坏在，有人不让它化。", "金精裹着针身，是针上的『锈』；熔岩鼠昼伏夜出，是在给针回火。锈不除，炉不熄，针就永远硬着。", "先清锈，再熄炉。金脉自己会办剩下的事。"]
+    }
+  },
+  {
+    "id": "q_tianji_52", "name": "针上的锈", "questType": "kill",
+    "description": "昆吾金精裹着针身三百年，针快被金脉含进去一半。清了锈，针才能松。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_kunwujing", "count": 5 },
+    "reward": { "exp": 18000, "gold": 6800, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_51", "minLevel": 75,
+    "dialogue": {
+      "offer": ["金精不是矿，是锈——针在金脉里生的锈。", "锈越厚，针越死死咬住山。清五团，露出针身来。"],
+      "complete": ["锈清了。针身露出来了——摸得到它在抖。", "它也想出来。三百年了，没人给它松过绑。现在，去熄那座炉子。"]
+    }
+  },
+  {
+    "id": "q_tianji_53", "name": "熄炉", "questType": "kill",
+    "description": "熔岩鼠昼伏夜出给针回火，针才没烂在金脉里。熄了炉，山自己会化针。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_rongyanshu", "count": 3 },
+    "reward": { "exp": 19000, "gold": 7200, "items": [ { "id": "potion_mp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_52", "minLevel": 76,
+    "dialogue": {
+      "offer": ["熔岩鼠是活炉子——夜里烧，白天封火，三百年没停过。", "熄了炉，没有回火的针就会慢慢变脆——变脆，就拔得动了。"],
+      "complete": ["炉熄了。金脉已经开始『吃』那根针——你听，山在咽。", "不用你拔了。这针，山替你收。走吧，下一站有个坏消息在等你。"]
+    }
+  },
+  {
+    "id": "q_tianji_54", "name": "空壳", "questType": "kill",
+    "description": "蚀空裂谷里没有针——针已经自己走了，只蜕下一地空壳。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_shikongying", "count": 5 },
+    "reward": { "exp": 21000, "gold": 7800, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_53", "minLevel": 80,
+    "dialogue": {
+      "offer": ["到了蚀空你就明白了——谷里没有针。", "蚀空裂谷是根『空腔』：三百年前缝进去的针，已经自己爬走了。满谷的蚀空影，是它蜕下的壳。破了壳，看清楚它走时留下的痕迹。"],
+      "complete": ["壳是空的，针走得很干净。", "壳上有一道拖痕，方向明确——东南，渊底。针不是死的。针在长齐之前，会自己动身。"]
+    }
+  },
+  {
+    "id": "q_tianji_55", "name": "崩壁", "questType": "kill",
+    "description": "针走后谷壁在崩，裂谷甲虫吃崩下来的碎屑越吃越大。清了虫，止住崩。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_liegujia", "count": 3 },
+    "reward": { "exp": 22000, "gold": 8200, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_54", "minLevel": 81,
+    "dialogue": {
+      "offer": ["针走时把谷壁撑裂了，现在整条谷在崩。", "裂谷甲虫吃着崩下来的碎屑，越吃越大，越大越拱——虫不清，崩不止。"],
+      "complete": ["虫清了，崩止住了。这条空谷，就让天慢慢自己长合吧。", "回星盘去。今天这一课，比拔十根针都重。"]
+    }
+  },
+  {
+    "id": "q_tianji_56", "name": "会走的针", "questType": "talk",
+    "description": "昆吾的针山替你收了，蚀空的针自己走了。回天机门，听星盘说真相。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 24000, "gold": 9000, "items": [ { "id": "mat_niming_point", "n": 5 }, { "id": "soulbead", "n": 1 }, { "id": "mat_butian_fragment", "n": 1 } ] },
+    "prereqQuestId": "q_tianji_55", "minLevel": 82,
+    "dialogue": {
+      "offer": ["昆吾的针，山替你收了。蚀空的针——它自己走了。", "坐下来。今天这课，得坐着听。"],
+      "complete": ["玄冰是第一针，蚀空是第一根『熟』了的针。针长齐了会自己动身，去渊底集合。", "所以巡天不是拔草——拔了还会长。你在和针赛跑：你拔一根，剩下的就早一天明白该走。", "还剩无妄、天残两站。这片碎片给你——集齐了，别忘了逆命阁主那边。"]
+    }
+  },
+
+  {
+    "id": "q_tianji_57", "name": "潮线以下", "questType": "talk",
+    "description": "无妄海滨的针脚藏在潮线以下，潮汐一天两次抹平一切痕迹。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 23000, "gold": 8600, "items": [ { "id": "potion_hp_large", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_56", "minLevel": 83,
+    "dialogue": {
+      "offer": ["无妄这站，跟别处都不一样——针在水里。", "潮汐一天两次涨落，把水下的痕迹抹得干干净净。你得等一次大退潮，等潮线落到针以下。"],
+      "complete": ["大退潮不常来，但它来之前有征兆。", "堤上的潮汐蟹按针脚的节奏打洞，洞就是记号；炎海鸥盘在头顶，是针的眼睛。先清记号，再摘眼睛——到了时辰，我自会告诉你。"]
+    }
+  },
+  {
+    "id": "q_tianji_58", "name": "蟹的记号", "questType": "kill",
+    "description": "潮汐蟹按针脚的节奏在堤上打洞，洞就是针的记号。清了蟹，退潮才认得出针。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_chaoxixie", "count": 5 },
+    "reward": { "exp": 25000, "gold": 9400, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_57", "minLevel": 85,
+    "dialogue": {
+      "offer": ["堤上那些洞，不是乱打的——潮涨它封，潮落它开，跟针脚一个节拍。", "破了蟹，记号就断了。针在水下，就成了没人看的东西。"],
+      "complete": ["洞哑了。针失了记号，还剩最后一层防——天上的眼睛。", "抬头看见那些鸥了吗？摘了它们，潮就该退了。"]
+    }
+  },
+  {
+    "id": "q_tianji_59", "name": "摘眼", "questType": "kill",
+    "description": "炎海鸥是针的眼睛，盯住每一个退潮时靠近的人。摘了眼，才动得了针。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_yanhaiou", "count": 3 },
+    "reward": { "exp": 26000, "gold": 9800, "items": [ { "id": "potion_mp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_58", "minLevel": 86,
+    "dialogue": {
+      "offer": ["炎海鸥不怕火，也不怕水——它是针养的哨兵。", "三百年，每个大退潮的日子它都在。摘三只，剩下的自然散。"],
+      "complete": ["眼摘了，鸥散了。潮——退了。", "去吧，趁潮线还低。水底那根针，拔出来。", "这针一走，星盘上就只剩最后一站了。"]
+    }
+  },
+  {
+    "id": "q_tianji_60", "name": "天的痂", "questType": "kill",
+    "description": "天残峰是当年天塌下来砸残的山，天残岩魄是伤口结的痂。最后一针，在痂下。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_tiancanyan", "count": 5 },
+    "reward": { "exp": 29000, "gold": 11000, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_59", "minLevel": 90,
+    "dialogue": {
+      "offer": ["天残峰不是山，是伤口——当年天塌下来，砸残的。", "岩魄是伤口结的痂。痂下这针，缝进了当年塌下来时最疼的那块天。起痂要慢，破了岩魄，针就见了。"],
+      "complete": ["痂起了，针见了。", "但你看峰顶——锋刃雕绕着伤口飞，天在给自己清创。这最后一针，人缝的和天缝的缠在了一起。急不得，按次序来。"]
+    }
+  },
+  {
+    "id": "q_tianji_61", "name": "清创", "questType": "kill",
+    "description": "锋刃雕本是天的清创者，却被针借住挡人。破三只被借的，剩下的自会归位。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_fengrendiao", "count": 3 },
+    "reward": { "exp": 30000, "gold": 11500, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_60", "minLevel": 91,
+    "dialogue": {
+      "offer": ["锋刃雕是天派来的清创者，本不碍你事。", "但针借了它们挡人——破三只被借住的，让剩下的雕归位。记住规矩：拔针，护雕。"],
+      "complete": ["雕归位了，天满意了。", "针——拔了。三百年，天残峰第一次不疼了。回去吧，星盘上有话要对你说。"]
+    }
+  },
+  {
+    "id": "q_tianji_62", "name": "只剩一条", "questType": "talk",
+    "description": "昆吾、蚀空、无妄、天残——四针尽拔。回天机门，听星盘上最后的话。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 34000, "gold": 13000, "items": [ { "id": "mat_niming_point", "n": 6 }, { "id": "soulbead", "n": 2 }, { "id": "mat_butian_fragment", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_61", "minLevel": 92,
+    "dialogue": {
+      "offer": ["四针尽拔。星盘上——", "只剩星坠之渊一条了。"],
+      "complete": ["不。不是『只剩一条』——你看仔细，星盘上那些暗下去的旧针脚，都拖着尾巴。", "拔掉的、走掉的，全都在往渊底去。终局不是一根针——是针脚们，正在集合。", "巡天到这里，就交给你一句话：针集齐之日，就是他们『补天』之日。去准备吧——等你够得着渊底的那天。这两片碎片拿着，凑齐三片，先去逆命阁主那儿把残卷参了。星盘最后这一战，你要带着『看得懂针』的眼睛去。"]
+    }
+  },
+
+  {
     "id": "q_adv_sumingqian_1", "name": "宿命签·青竹涧", "questType": "kill", "trigger": "adventure",
     "description": "拾获一支宿命签，签文写着：『青竹涧，青竹蛇，五命偿一签。』完成后到玄水城逆命阁兑签。",
     "mapId": "map_qingzhu", "giverNpcId": "", "turnInNpcId": "npc_nimingge",
