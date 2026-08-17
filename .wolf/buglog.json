@@ -3802,5 +3802,26 @@
     "related_bugs": [],
     "occurrences": 1,
     "last_seen": "2026-08-15T08:45:00"
+  },
+  {
+    "id": "bug-225",
+    "timestamp": "2026-08-17T10:30:00",
+    "error_message": "codex exec 批量生图 27/27 全部 'sandbox denied writing to D:\\Projects\\...'，但探路单张成功",
+    "file": "codex 生图批跑脚本(会话临时)",
+    "root_cause": "codex 沙箱默认只允许写当前工作区(cwd)。探路成功是因为 powershell 先 Set-Location D:\\Projects\\MHQT；批跑时 powershell 从 bash 继承 cwd=C:\\Users\\...\\Temp\\mhqt_vfx，工作区=Temp，对 D 盘写入全部被拒。图其实已生成，落在 ~/.codex/generated_images/<session>/exec-*.png，每份 codex 日志含各自的确切路径。",
+    "fix": "①调 codex exec 前必须 Set-Location 到项目根(或等价的 workspace 参数)；②失败不要急着重生成——先从每份日志 grep 'generated_images[^ )]*\\.png' 提取已生成文件路径逐张回收(本次 26/27 免费回收，仅 1 张日志无路径需补跑)。",
+    "tags": [
+      "codex",
+      "imagegen",
+      "sandbox",
+      "batch",
+      "generated_images",
+      "recover"
+    ],
+    "related_bugs": [
+      "bug-174"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-17T10:30:00"
   }
 ]

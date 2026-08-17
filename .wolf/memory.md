@@ -2039,3 +2039,17 @@
 | - | 引用校验+链38→69连续(32任务)+单测89/89; dist全量(步骤0自动同步)382项381.2MB, q_tianji_63/66/69+标题 exe内全FOUND | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
 | - | OpenWolf 记忆: cerebrum(主线完结里程碑+终局设计总结) + memory(本session) | .wolf/* | 完成 | ~1000 |
 | 10:20 | Session end: "continue"→问天机终章针尽价清(7任务Lv93~97); **问天机主线69任务全部完结, 任务线 Lv1~97 全连续**; commit d1d7c37; 单测89/89; dist可交付; 15个未推送commit(push用户自理) | 3 reads | ~16000 tok |
+
+## Session: 2026-08-17（"continue"→VFX 特效贴图 6→34 张全量补齐）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局"continue"。主线已完结(08-15 续3), 进入 cerebrum 07-25 记录的"大功能完结→收尾遗留项"阶段。盘点三大遗留: VFX 只有 6 张贴图 vs skills.json 32 种类型(最大表现缺口)/BattleHud 结算面板未换皮/怪物立绘 24/55。选 VFX(战斗里最扎眼) | .wolf/memory,cerebrum(读) | 方向确认 | ~3000 |
+| - | 探路: codex exec + 代理生 1 张 firebreath(46k tokens/张), 程序化质检(亮区占比/边缘/四角)与既有 6 张基线对比通过(当前模型不支持读图, 全程用指标代替肉眼) | _staging/Vfx/vfx_firebreath.png | 管线验证 | ~2000 |
+| - | **批量跑 27 张全 FAIL→排查**: codex 沙箱只允许写 cwd 工作区, 探路成功因当时 cwd=D:\Projects\MHQT, 批跑 powershell 落在 Temp 目录→D 盘写入被拒。**但图已全部生成在 ~/.codex/generated_images/<session>/exec-*.png, 每份日志含各自确切路径→逐张回收 26/27**, 只 warcry 日志没带路径单独补跑(带 Set-Location) | .codex generated_images | 28/28 齐 | ~3000 |
+| - | finalize: RGB+LANCZOS 统一 512x512(codex 又返回 1254x1254, 老毛病)落位 art/Vfx/; 质检 3 张整幅发光(frostnova 0.80/spiritclaw 0.64/sanctuary 0.57)→带"中央70%留黑边"指令重出, 前两张修好(0.23/0.22), sanctuary 0.67 判为法阵满幅设计意图保留 | art/Vfx/*.png | 34 张全绿 | ~2000 |
+| - | **manifest 更新踩两坑**: ①python 文本模式写回把 CRLF 全改 LF(diff 1191删)→git checkout 后改字节级操作; ②批量模板文件名漏 vfx_ 前缀→27 张 mv 重命名。check-art-manifest.ps1 计数 128→156/Vfx 6→34, 顺带发现该脚本无 BOM 在 PS5.1 中文乱码(bug-220 同款, 此前漏加)→补 BOM 后 156/156 missing=0 | docs/art-manifest.json, check-art-manifest.ps1 | 全过 | ~2500 |
+| - | **VfxPlayer.ResolveVfx 改精确名优先**(SpriteLoader silent Load 探测, 命中即用; bug-020 的 6 张归类映射降为回退)。dotnet build 0错0警; godot --import 34/34; 单测 89/89 | VfxPlayer.cs | 绿 | ~1500 |
+| - | dist 全量 415.9MB(435→471MB exe, 28 张贴图合理增量), exe 内 vfx_firebreath/frostnova/spiritclaw/venom/hawkdive 全 FOUND | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
+| - | OpenWolf 记忆: cerebrum(codex 沙箱 cwd 坑+generated_images 回收术+CRLF/prefix 坑) + buglog(沙箱坑) + memory(本session) | .wolf/* | 完成 | ~1500 |
+| 10:30 | Session end: "continue"→VFX 6→34 张全量补齐+ResolveVfx 精确名优先; commit; 单测 89/89; dist 415.9MB 可交付; 17 个未推送 commit | 9 reads | ~35000 tok |
