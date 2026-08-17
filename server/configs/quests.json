@@ -934,6 +934,91 @@
   },
 
   {
+    "id": "q_tianji_63", "name": "针到齐了", "questType": "talk",
+    "description": "星盘上所有旧针脚同时熄灭——不是被拔了，是『到了』。针在渊底集合完毕。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 17000, "gold": 6500, "items": [ { "id": "potion_hp_large", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_62", "minLevel": 93,
+    "dialogue": {
+      "offer": ["看星盘——所有旧针脚，同时熄了。", "不是被拔的。是『到了』。三百年的针，今晚在渊底集合完毕。"],
+      "complete": ["你胸口的印记应该也变了——不烫了，发凉。那是门开之前，倒吸的那口气。", "补天余三百年的局，走到了最后一步。这一次不是巡，是终战。", "去吧——这一趟，天机门陪你去到底。丹药带上，渊底冷，比玄冰还冷。"]
+    }
+  },
+  {
+    "id": "q_tianji_64", "name": "守夜魂", "questType": "kill",
+    "description": "星坠魂是被针脚三百年喂出来的守夜魂——不忠于补天余，忠于针本身。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_xingzhuihun", "count": 6 },
+    "reward": { "exp": 36000, "gold": 13000, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_63", "minLevel": 94,
+    "dialogue": {
+      "offer": ["渊口有守夜的——星坠魂。", "它们不是补天余的人，是针的仆人。针睡在地下三百年，它们就守了三百年。破六只，渊口让路。"],
+      "complete": ["守夜魂散了。渊口让开了——你听见了吗？", "渊底有声音。不是水，不是风——是金属在地上拖动的声音。是针，在彼此碰头。"]
+    }
+  },
+  {
+    "id": "q_tianji_65", "name": "老住户", "questType": "kill",
+    "description": "渊渊古兽是坠星那年被砸进渊底的，睡了几百年——针集合的动静吵醒了它。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_yuanyuanshou", "count": 3 },
+    "reward": { "exp": 38000, "gold": 14000, "items": [ { "id": "potion_mp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_64", "minLevel": 95,
+    "dialogue": {
+      "offer": ["渊渊古兽——坠星那年被砸进渊底的老住户，睡了几百年。", "针集合的动静把它吵醒了。它不站补天余，也不站你——但它挡在所有人前面。破三只，让开路。"],
+      "complete": ["老住户让路了。它们退回渊底深处，继续睡——与你无关，也与补天余无关。", "你现在可以看清渊底了。看清了，就明白事大了——回来告诉我。"]
+    }
+  },
+  {
+    "id": "q_tianji_66", "name": "换天盘", "questType": "talk",
+    "description": "渊底立着针结成的骨架——三百根针，结成一张新天盘的形。他们要的不是补天，是换天。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 40000, "gold": 15000, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_65", "minLevel": 95,
+    "dialogue": {
+      "offer": ["渊底立着什么？说给我听。", "……针。三百根针，结成一张骨架——结成一张『天盘』的形。"],
+      "complete": ["听懂了吗。他们从来不是要补天。", "他们要的，是把旧天盘整个拆下来，换上他们自己缝的那张。五行？在他们那张盘上，五行可以重排，相克可以改成相生——『第六条路』，就这么个意思。", "代价呢？玄冰底下那行字你记得——命可改，价未清。他们把『价』，记在了三百年后所有人头上。", "拆骨架。骨架以星坠魂为钉——先拔钉。"]
+    }
+  },
+  {
+    "id": "q_tianji_67", "name": "拔钉", "questType": "kill",
+    "description": "星坠魂是新天盘的钉——一颗一颗，钉在骨架的节点上。拔了钉，骨架就散了架。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_xingzhuihun", "count": 5 },
+    "reward": { "exp": 42000, "gold": 16000, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_66", "minLevel": 95,
+    "dialogue": {
+      "offer": ["骨架的节点上，钉着星坠魂——一颗魂，一枚钉。", "拔五枚，骨架就松了。这一趟渊底，你比谁都熟钉子。"],
+      "complete": ["钉拔了。骨架在晃——但没塌。", "它有『心』。针结成的东西，最里面有一颗心——借了古兽的身子，蹲在骨架正中。找到它。"]
+    }
+  },
+  {
+    "id": "q_tianji_68", "name": "针心", "questType": "kill",
+    "description": "针结的心借了古兽的身，蹲在新天盘骨架正中。破了它，三百年的局就塌了。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_yuanyuanshou", "count": 4 },
+    "reward": { "exp": 46000, "gold": 17000, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_67", "minLevel": 96,
+    "dialogue": {
+      "offer": ["针心认得出——它周围三尺，针全部立起来，像刺猬。", "破四只蹲在骨架正中的古兽，逼出那颗心。这是三百年局的最后一道门。"],
+      "complete": ["心，破了。三百根针同时落地——渊底像下了一场铁雨。", "补天余的人退了。没喊，没骂，只是退——他们比谁都清楚，针落了，局就散了。", "但他们的坛主没退。他说……要和你说话。回来吧，这一段，该当面听完。"]
+    }
+  },
+  {
+    "id": "q_tianji_69", "name": "价清", "questType": "talk",
+    "description": "针尽，局塌，坛主独坐渊口。三百年的账，最后一笔，该清了。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 60000, "gold": 24000, "items": [ { "id": "mat_niming_point", "n": 8 }, { "id": "soulbead", "n": 3 }, { "id": "mat_butian_fragment", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_68", "minLevel": 97,
+    "dialogue": {
+      "offer": ["坛主没拔剑。他就坐在渊口，等你。", "他说：『三百年前，断剑岭下那个人说「命可以改」。我们听成了「天可以换」——你说，是谁听错了？』"],
+      "complete": ["你怎么答的，我不向。但我知道针都落了，天还悬着——这就是答案。", "三百年前他们说『命可以改』，三百年后他们要所有人替他们付价。你一根一根拔针的时候，其实一直在付自己的价——这才是『改』，一笔一划地改，不是掀桌子。", "命可改，价今清。这八个字，从今天起是你的了。", "星盘清净了。但星盘这东西，从来不会永远安静——那是以后的事了。逆命点你拿着，八枚——这是我给得最多的一次。去写你自己的命吧。"]
+    }
+  },
+
+  {
     "id": "q_adv_sumingqian_1", "name": "宿命签·青竹涧", "questType": "kill", "trigger": "adventure",
     "description": "拾获一支宿命签，签文写着：『青竹涧，青竹蛇，五命偿一签。』完成后到玄水城逆命阁兑签。",
     "mapId": "map_qingzhu", "giverNpcId": "", "turnInNpcId": "npc_nimingge",
