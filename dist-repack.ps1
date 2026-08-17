@@ -1,4 +1,4 @@
-﻿# dist 重打包工具：客户端 godot --export-release 重导出(含embed的quests/skills/classes/maps/monsters) + 服务端configs同步 + repack zip
+﻿# dist 重打包工具：客户端 configs 同步 + godot --export-release 重导出(含embed的quests/skills/classes/maps/monsters) + 服务端configs同步 + repack zip
 # 用法: powershell -ExecutionPolicy Bypass -File dist-repack.ps1
 # 仅 dungeons.json/fashions.json(服务端自包含下发) 改动时，用 -SkipClientExport 跳过 godot 导出(省8分钟)
 param([switch]$SkipClientExport)
@@ -9,6 +9,11 @@ $godot='D:\tools\Godot\Godot_v4.6.3\Godot_v4.6.3-stable_mono_win64_console.exe'
 $proj="$root\client\AetherwingGodot"
 $dist="$root\dist\Aetherwing-Demo"
 $env:PYTHONIOENCODING='utf-8'
+
+# 步骤0(无条件)：server configs -> client configs。导出读 client/AetherwingGodot/configs，
+# 不同步会导出旧配置(bug-224)。即使用 -SkipClientExport 也同步，保持客户端 configs 始终新鲜。
+Write-Output '=== 0. sync client configs (server -> client) ==='
+& "$root\server\sync-configs.ps1"
 
 if (-not $SkipClientExport) {
   Write-Output '=== 1. dotnet build client (Debug) ==='
