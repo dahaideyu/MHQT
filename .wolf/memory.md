@@ -2079,3 +2079,14 @@
 | - | dist 说明-README.txt 亮点段重写: 主线问天机全部完结(69任务四部+终章)/33图(旧文31)/秘境6章24关/全NPC专属支线/美术升级(全怪专属立绘+34特效+走路动画); 独立 _repack 重打 316.8MB | dist/说明-README.txt | 用户可读 | ~1500 |
 | - | OpenWolf 记忆: cerebrum(死重排查方法论+字符串甄别) + buglog(bug-226 staging入包) + memory(本session) | .wolf/* | 完成 | ~1000 |
 | 14:10 | Session end: "continue"→发行包瘦身30%(452→317MB, bug-226)+README重写; commit 2ca251b; dist 可交付; 21 个未推送 commit | 7 reads | ~28000 tok |
+
+## Session: 2026-08-17 续4（"continue"→新美术截图验收: 25 怪陈列 + VFX 拼图）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局"continue"。codex 配额 Aug 20 未恢复(怪图尾巴仍做不了), BattleHud 换皮已核实完成→做上 session 留下的最后一项: 新美术(25 怪+34 特效)接入后的截图验收 | .wolf/memory(读) | 方向确认 | ~1500 |
+| - | MonsterShowcaseTest 改造: SHOW_MONSTERS 环境变量覆盖陈列清单(仿 TSM_MODELS 惯例)+>16 只自适应 5 列(4 列 25 只排 7 行超出相机视野下缘)。中途踩: edit 产生重复块/缺 using System.Linq, 两轮 build 修正 | MonsterShowcaseTest.cs | commit | ~2500 |
+| - | 跑 25 只陈列: 控制台 25/25 → OK, 截图保存 err=Ok。**像素质检踩坑**: 均分网格分析法误判"上两行空"——世界空间网格投影到屏幕不是均匀格子, 相机取景使 5x5 全部落在屏幕 y38%~94%/x33%~67% 区; 改用**行/列投影直方图**立证: Y 方向 5 组身体+标签带 + X 方向 5 列=25 只全渲染, 24 hue buckets 色彩多样 | monster_shot.png | 验收通过 | ~3000 |
+| - | 34 张 VFX 拼 6 列黑底 contact sheet(jpg 241KB) + 怪物截图拷入 _staging, 留给用户 eyeball(当前模型不能读图, 程序化指标已过, 人眼终审素材齐) | _staging/{vfx_contact_sheet.jpg,monster_lineup_shot.png} | 素材就位 | ~1000 |
+| - | OpenWolf 记忆: cerebrum(截图网格分析陷阱+投影直方图法) + memory(本session) | .wolf/* | 完成 | ~800 |
+| 16:40 | Session end: "continue"→新美术截图验收通过(25 怪全渲染+色彩多样); MonsterShowcaseTest 工具化; 2 张 eyeball 素材在 _staging; commit; 22 个未推送 | 4 reads | ~18000 tok |
