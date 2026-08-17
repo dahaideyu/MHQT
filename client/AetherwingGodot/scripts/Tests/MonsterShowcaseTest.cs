@@ -1,4 +1,5 @@
 using Godot;
+using System.Linq;
 using Aetherwing.Godot.Data;
 
 namespace Aetherwing.Godot.Tests
@@ -20,8 +21,18 @@ namespace Aetherwing.Godot.Tests
             "app_mob_zetengyao", "app_mob_shixiying", "app_mob_lingbaotongzi", "app_mob_mingxingcanhun",
         };
 
+        // 用环境变量覆盖陈列清单（逗号分隔 appearanceId）：godot 运行时设 SHOW_MONSTERS=...
+        private static string[] ResolveCast()
+        {
+            var env = System.Environment.GetEnvironmentVariable("SHOW_MONSTERS");
+            if (!string.IsNullOrWhiteSpace(env))
+                return env.Split(',').Select(s => s.Trim()).Where(s => s.Length > 0).ToArray();
+            return Cast;
+        }
+
         public override void _Ready()
         {
+            var cast = ResolveCast();
             var env = new global::Godot.Environment
             {
                 BackgroundMode = global::Godot.Environment.BGMode.Color,
@@ -39,17 +50,18 @@ namespace Aetherwing.Godot.Tests
             AddChild(cam);
             cam.LookAt(new Vector3(0, 2.2f, 0));
 
-            for (int i = 0; i < Cast.Length; i++)
+            int cols = cast.Length > 16 ? 5 : 4;
+            for (int i = 0; i < cast.Length; i++)
             {
-                int col = i % 4, row = i / 4;
-                var slot = new Node3D { Position = new Vector3((col - 1.5f) * 3.0f, 3.9f - row * 3.0f, 0) };
+                int col = i % cols, row = i / cols;
+                var slot = new Node3D { Position = new Vector3((col - (cols - 1) * 0.5f) * 3.0f, 3.9f - row * 3.0f, 0) };
                 AddChild(slot);
-                var tex = SpriteLoader.LoadAppearance(Cast[i]);
-                if (tex == null) { GD.PrintErr($"[MonsterShot] {Cast[i]} 加载失败"); continue; }
+                var tex = SpriteLoader.LoadAppearance(cast[i]);
+                if (tex == null) { GD.PrintErr($"[MonsterShot] {cast[i]} 加载失败"); continue; }
                 SpriteLoader.CreateWorldSprite(slot, tex, 2.45f);
-                var label = new Label3D { Text = Cast[i].Replace("app_mob_", ""), Position = new Vector3(0, -1.45f, 0), FontSize = 42, PixelSize = 0.006f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true, OutlineSize = 6 };
+                var label = new Label3D { Text = cast[i].Replace("app_mob_", ""), Position = new Vector3(0, -1.45f, 0), FontSize = 42, PixelSize = 0.006f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true, OutlineSize = 6 };
                 slot.AddChild(label);
-                GD.Print($"[MonsterShot] {Cast[i]} → OK");
+                GD.Print($"[MonsterShot] {cast[i]} → OK");
             }
         }
 
