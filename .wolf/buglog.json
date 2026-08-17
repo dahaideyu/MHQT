@@ -3823,5 +3823,27 @@
     ],
     "occurrences": 1,
     "last_seen": "2026-08-17T10:30:00"
+  },
+  {
+    "id": "bug-226",
+    "timestamp": "2026-08-17T14:00:00",
+    "error_message": "发行包 exe 509MB 中含约 142MB 运行时不可达资产：art/_staging 生图临时目录 53 张 PNG 全被 godot --import 导入并打进 pck；art/tsm_placeholder 181MB(2.5D 化后回退永不触发)+art/characters 18MB+art/environment 8MB 同样打包",
+    "file": "client/AetherwingGodot/export_presets.cfg",
+    "root_cause": "export_filter=all_resources 会导出 res:// 下全部已 import 资源，无任何 exclude_filter。生图管线的 staging 目录(_staging)建在 res:// 内导致被 import；2.5D 定调后 tsm/kaykit 3D 管线只剩开发对比用途(PREFER_3D_MODELS=1)与装饰 3D 回退(environment_q 105 模型全覆盖后永不触发)，但资产一直留在工程里随包发行。",
+    "fix": "export_presets.cfg 加 exclude_filter=\"art/_staging/*,art/tsm_placeholder/*,art/characters/*,art/environment/*\"。exe 509→367MB、zip 452→317MB。验证三件套：headless 启动打 [Config] 加载行(102技能/135任务/33地图)、新内容二进制 grep 在包内、残留字符串命中甄别为代码字面量而非资产(装饰布局硬编码表/TsmMap/HexDir 常量本来就在 C# 里)。",
+    "tags": [
+      "dist",
+      "export",
+      "godot",
+      "pck",
+      "staging",
+      "dead-weight",
+      "size"
+    ],
+    "related_bugs": [
+      "bug-224"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-17T14:00:00"
   }
 ]

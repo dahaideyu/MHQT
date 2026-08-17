@@ -2067,3 +2067,15 @@
 | - | manifest 156→181(Monsters 24→49, 字节级插入保 CRLF, prompt=实际所用); check 脚本计数同步; 181/181 missing=0; sync-configs; godot --import 49/49; 单测 89/89; dist 全量 451.9MB, exe 内 5 只抽样(含星坠魂/渊渊古兽...实为 canjiawei)全 FOUND | dist/Aetherwing-Demo.zip | 可交付 | ~3000 |
 | - | OpenWolf 记忆: cerebrum(配额中断的收尾模式+借图排查法) + memory(本session) | .wolf/* | 完成 | ~1000 |
 | 12:00 | Session end: "continue"→25/32 只怪物专属立绘上线+接线; codex 配额耗尽留 7 只尾巴(Aug 20 恢复后补, prompt 文件已留存); commit; 单测 89/89; dist 451.9MB; 19 个未推送 commit | 8 reads | ~30000 tok |
+
+## Session: 2026-08-17 续3（"continue"→发行包瘦身 452→317MB + dist README 重写）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局"continue"。codex 配额 Aug 20 才恢复(7 只怪图尾巴做不了); BattleHud 结算面板核实**已换皮完成**(cerebrum 07-03 那条已过时)。转向排查: cerebrum 记录"tsm_placeholder 应删除出包合规"→发现它还在且**181MB**(07-22 曾恢复) | .wolf/cerebrum(读), BattleHud.cs(读) | 方向确认 | ~3000 |
+| - | 运行时可达性逐一核实: ①MapDecorator 3D 回退——decor_templates(95)+硬编码表(26)合计 105 模型**全部有 environment_q 2D 图**(注意模型名带子目录前缀 desert/xxx→2D图名 /换_, 首次查漏了)→永不触发; ②角色 3D——CharacterModels.Prefer2D 默认 true, PREFER_3D_MODELS=1 仅开发对比; ③UiFactory tsm ui 兜底——目录早已不存在; ④art/characters(kaykit 18MB)/art/environment(kaykit_hex 8MB)——3D 回退+零 hex: 引用。Has() 无非测试调用方 | MapDecorator/CharacterModels/UiFactory(读) | 死重确认 | ~4000 |
+| - | **export_presets.cfg 加 exclude_filter**(art/_staging 130MB + tsm_placeholder 181MB + characters 18MB + environment 8MB); dist-repack 全量 → **exe 509→367MB, zip 452→317MB (-135MB)** | export_presets.cfg | commit 2ca251b | ~2000 |
+| - | 验证三件套: ①headless 启动 [Config] 加载完成 102技能/135任务/33地图; ②新内容(q_tianji_69/vfx_warcry/app_mob_xingzhuihun/walk sheet)全在包内; ③残留字符串(taoyuanzhen_paifang/zhanchi/kaykit_hex/caodi11)甄别=代码字面量(装饰布局硬编码表/TsmMap/HexDir 常量), 资产本体已排除 | dist/Aetherwing-Demo | 验证通过 | ~2000 |
+| - | dist 说明-README.txt 亮点段重写: 主线问天机全部完结(69任务四部+终章)/33图(旧文31)/秘境6章24关/全NPC专属支线/美术升级(全怪专属立绘+34特效+走路动画); 独立 _repack 重打 316.8MB | dist/说明-README.txt | 用户可读 | ~1500 |
+| - | OpenWolf 记忆: cerebrum(死重排查方法论+字符串甄别) + buglog(bug-226 staging入包) + memory(本session) | .wolf/* | 完成 | ~1000 |
+| 14:10 | Session end: "continue"→发行包瘦身30%(452→317MB, bug-226)+README重写; commit 2ca251b; dist 可交付; 21 个未推送 commit | 7 reads | ~28000 tok |
