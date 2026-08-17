@@ -2053,3 +2053,17 @@
 | - | dist 全量 415.9MB(435→471MB exe, 28 张贴图合理增量), exe 内 vfx_firebreath/frostnova/spiritclaw/venom/hawkdive 全 FOUND | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
 | - | OpenWolf 记忆: cerebrum(codex 沙箱 cwd 坑+generated_images 回收术+CRLF/prefix 坑) + buglog(沙箱坑) + memory(本session) | .wolf/* | 完成 | ~1500 |
 | 10:30 | Session end: "continue"→VFX 6→34 张全量补齐+ResolveVfx 精确名优先; commit; 单测 89/89; dist 415.9MB 可交付; 17 个未推送 commit | 9 reads | ~35000 tok |
+| 11:30 | Generated and saved blade-edge eagle monster art with imagegen | client/AetherwingGodot/art/_staging/Monsters/app_mob_fengrendiao.png | success | ~300 |
+
+## Session: 2026-08-17 续2（"continue"→25 只中高等级怪物专属立绘, 配额中断留 7 只尾巴）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局"continue"。接上 session 遗留清单, 核实最大美术债: **32 只 Lv22+ 怪物 appearanceId 借用低级怪图**(寒潭蛟→云纹小蛇/星坠魂→风灵絮/渊渊古兽→蚀影戍卫/残甲卫→岩偶召唤图), 覆盖全部巡天/终章/秘境 boss。注意: 缺图≠无图, 是张冠李戴 | monsters.json(读) | 缺口确认 | ~2500 |
+| - | 写 32 只提示词(沿用 manifest 怪物风格前缀+bug-177 教训纯灰 #808080 实底; 每只按名字/五行/等级写独立视觉描述); 批量 codex 5 并行(**每份都带 Set-Location D:\Projects\MHQT**, bug-225 教训) | mhqt_mob/prompt_*.txt | 32 就绪 | ~3000 |
+| - | 批跑结果 25 OK + 7 FAIL: **codex 配额耗尽**("try again at Aug 20 11:44 AM"), 7 只 y/z 系(yankaixi/youhuangzhu/zhuhailang/yueyingshui/yanhudie/yanhaiou/yuanyuanshou)日志无生成图可回收 | log_*.txt | 25/32 | ~1000 |
+| - | finalize 25 张: 灰底四向泛洪转 alpha(tol=34)+LANCZOS 512x512 RGBA 落位 art/Monsters/; 质检全绿(四角全透明/主体占比 0.34~0.60) | art/Monsters/*.png | 25 张 | ~1500 |
+| - | monsters.json appearanceId **行内正则逐行重接**(25 行 diff 精确, 手工对齐格式保持, 07-30 教训不 json.dump); 剩 7 只保留借图(无回归) | server/configs/monsters.json | 25 re-wired | ~1500 |
+| - | manifest 156→181(Monsters 24→49, 字节级插入保 CRLF, prompt=实际所用); check 脚本计数同步; 181/181 missing=0; sync-configs; godot --import 49/49; 单测 89/89; dist 全量 451.9MB, exe 内 5 只抽样(含星坠魂/渊渊古兽...实为 canjiawei)全 FOUND | dist/Aetherwing-Demo.zip | 可交付 | ~3000 |
+| - | OpenWolf 记忆: cerebrum(配额中断的收尾模式+借图排查法) + memory(本session) | .wolf/* | 完成 | ~1000 |
+| 12:00 | Session end: "continue"→25/32 只怪物专属立绘上线+接线; codex 配额耗尽留 7 只尾巴(Aug 20 恢复后补, prompt 文件已留存); commit; 单测 89/89; dist 451.9MB; 19 个未推送 commit | 8 reads | ~30000 tok |
