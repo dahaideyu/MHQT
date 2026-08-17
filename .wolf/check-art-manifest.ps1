@@ -17,14 +17,14 @@ function Check { param([string]$Name, [bool]$Ok, [string]$Detail = "")
 
 # ── ① schema / 一致性 ──
 Check "version=2" ($m.version -eq 2)
-Check "条目总数=128" ($m.assets.Count -eq 156) "(实际 $($m.assets.Count))"
+Check "条目总数=128" ($m.assets.Count -eq 181) "(实际 $($m.assets.Count))"
 $dup = $m.assets.file | Group-Object | Where-Object Count -gt 1
 Check "文件名唯一" (-not $dup) ($dup.Name -join ", ")
 $badOut = $m.assets | Where-Object { $_.output -ne "client/AetherwingGodot/art/$($_.dir)/$($_.file)" }
 Check "output=Godot工程路径且与dir/file一致" (-not $badOut) ($badOut.file -join ", ")
 $noField = $m.assets | Where-Object { -not $_.prompt -or -not $_.negative -or -not $_.size -or -not $_.label }
 Check "prompt/negative/size/label 完备" (-not $noField) ($noField.file -join ", ")
-$expected = @{ Classes=12; Pets=6; Monsters=24; Morphs=3; Npcs=10; Scenes=10; UI=2; Items=26; Vfx=34; Fashions=3; Sects=6; ui_skin=14; ground=6 }
+$expected = @{ Classes=12; Pets=6; Monsters=49; Morphs=3; Npcs=10; Scenes=10; UI=2; Items=26; Vfx=34; Fashions=3; Sects=6; ui_skin=14; ground=6 }
 foreach ($k in $expected.Keys | Sort-Object) {
     $n = ($m.assets | Where-Object dir -eq $k).Count
     Check "分类 $k=$($expected[$k])" ($n -eq $expected[$k]) "(实际 $n)"

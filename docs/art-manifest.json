@@ -414,6 +414,231 @@
       "output": "client/AetherwingGodot/art/Monsters/app_mob_mingxingcanhun.png"
     },
     {
+      "file": "app_mob_bingjiagui.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-冰甲龟(earth)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A calm turtle with translucent ice-shell plates, frosty spikes on its shell and round gentle eyes",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_bingjiagui.png"
+    },
+    {
+      "file": "app_mob_bingrenlang.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-冰刃狼(metal)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. An ice-blade wolf with a crystalline blade-like fur ridge on its back and frost-blue metal claws",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_bingrenlang.png"
+    },
+    {
+      "file": "app_mob_canjiawei.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-残甲卫(earth)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A battered empty-suit armor golem guard, helmet with two glowing dots for eyes, cracked round shield and a tattered short cape",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_canjiawei.png"
+    },
+    {
+      "file": "app_mob_chaoxixie.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-潮汐蟹(water)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A tide-pool crab with a moon-and-wave pattern on its shell, foam around its claws and one pincer raised",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_chaoxixie.png"
+    },
+    {
+      "file": "app_mob_chiyanxie.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-赤岩蝎(fire)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A red-rock scorpion with magma-veined pincers, an obsidian stinger tail curled up and sturdy armored plates",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_chiyanxie.png"
+    },
+    {
+      "file": "app_mob_fengrendiao.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-锋刃雕(metal)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A blade-edge eagle with silver feather-blades folded as metallic wings and one sharp gleaming eye",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_fengrendiao.png"
+    },
+    {
+      "file": "app_mob_guzemang.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-古泽蟒(water)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. An ancient swamp python with moss growing on its coils, jade scale patterns and wise old eyes, body coiled in a rounded loop",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_guzemang.png"
+    },
+    {
+      "file": "app_mob_hanshuanghu.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-寒霜狐(water)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. An ice-frost fox with pale-blue fur, frost crystals tipping its fluffy tail and a wisp of frozen breath",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_hanshuanghu.png"
+    },
+    {
+      "file": "app_mob_hantanjiao.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-寒潭蛟(water)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A cold-pool young flood dragon, serpentine blue-scaled body with tiny antler horns, long whiskers and a proud stance",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_hantanjiao.png"
+    },
+    {
+      "file": "app_mob_huolinque.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-火磷雀(fire)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A small fire-phosphor sparrow with a scarlet crest, ember-tipped tail feathers and a tiny spark trail behind it",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_huolinque.png"
+    },
+    {
+      "file": "app_mob_jianpoling.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-剑魄灵(metal)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A sword-spirit wisp: a broken Chinese jian sword floating upright wrapped in cyan-white spectral flame with a faint warrior silhouette inside",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_jianpoling.png"
+    },
+    {
+      "file": "app_mob_jiaomujing.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-焦木精(fire)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A charred treant spirit with glowing amber ember eyes, cracked burnt-bark body and small smoldering twigs sprouting from its head",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_jiaomujing.png"
+    },
+    {
+      "file": "app_mob_jingleiling.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-惊雷灵(none)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A thunder-clap spirit, a small violet-white storm-cloud body with tiny lightning-bolt limbs and a drum-round glowing face",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_jingleiling.png"
+    },
+    {
+      "file": "app_mob_jinhuoyan.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-烬火熔兽(fire)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A squat ember-furnace beast like a small magma ox, dark crusty hide with glowing ember cracks and small horns",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_jinhuoyan.png"
+    },
+    {
+      "file": "app_mob_kunwujing.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-昆吾金精(metal)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A legendary mine spirit, a small golden crystal gnome with ore-vein patterns on its body and glowing sparkle motes",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_kunwujing.png"
+    },
+    {
+      "file": "app_mob_leizewa.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-雷泽蛙(water)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A round thunder-marsh frog with lightning-bolt markings on its back, a spark on its tongue and crouchy legs",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_leizewa.png"
+    },
+    {
+      "file": "app_mob_liegujia.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-裂谷甲虫(metal)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A rift-guard beetle with iron-split carapace ridges, a sturdy armored horn and thick legs",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_liegujia.png"
+    },
+    {
+      "file": "app_mob_liejinying.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-裂金鹰(metal)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A proud golden hawk with cracked-metal feather edges like torn foil, sharp gleaming eyes, wings half folded",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_liejinying.png"
+    },
+    {
+      "file": "app_mob_mengzehua.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-梦泽花妖(wood)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A marsh orchid fairy wearing a dress of pale petals, a dewdrop crown, dreamy half-closed eyes and thin vine ribbons",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_mengzehua.png"
+    },
+    {
+      "file": "app_mob_rongyanshu.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-熔岩鼠(fire)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A lava mouse with an obsidian-crusted back, a softly glowing molten belly and ember-tipped whiskers",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_rongyanshu.png"
+    },
+    {
+      "file": "app_mob_shikongying.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-蚀空影(none)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A void-eroding shadow wraith, a violet-black smoky silhouette with a plain white mask face and hollow oval eyes",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_shikongying.png"
+    },
+    {
+      "file": "app_mob_tiancanyan.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-天残岩魄(earth)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A heaven-wounded rock soul, a craggy fragment golem with one glowing crack running across its body like a scar",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_tiancanyan.png"
+    },
+    {
+      "file": "app_mob_tieshachong.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-铁砂虫(metal)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A chubby iron-sand worm larva with segmented rusty metal rings, tiny mandibles, a puff of sparkling grit around it",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_tieshachong.png"
+    },
+    {
+      "file": "app_mob_xingzhuihun.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-星坠魂(none)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A fallen-star soul, a translucent starlight ghost with a nebula cloak, trailing stardust and a sorrowful soft glow",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_xingzhuihun.png"
+    },
+    {
+      "file": "app_mob_xuanbingjing.png",
+      "dir": "Monsters",
+      "size": "1024x1024",
+      "label": "怪物-玄冰晶灵(water)",
+      "prompt": "chibi cartoon game art, big expressive eyes, thick clean line art, soft cel shading, bright candy-like colors, rounded cute shapes, Chinese xianxia fantasy motifs, 3/4 front view, top lighting, cute chibi monster, two-head-tall, centered composition, on a perfectly flat solid #808080 gray background for clean removal, one uniform background color with no shadows, gradients, texture or lighting variation in the background. A dark-ice crystal spirit with a hexagonal ice-crystal body, inner blue glow and frozen mist wisps around its base",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, scary, gore, checkerboard pattern, cast shadow, gradient background, gray anywhere on the subject",
+      "output": "client/AetherwingGodot/art/Monsters/app_mob_xuanbingjing.png"
+    },
+    {
       "file": "app_morph_flamefox.png",
       "dir": "Morphs",
       "size": "1024x1536",
