@@ -63,11 +63,14 @@ namespace Aetherwing.Godot.Battle
             if (_t >= Life) QueueFree();
         }
 
-        /// <summary>把任意 skill.vfx 归类到 6 张真实特效贴图之一（见 bug-020）。</summary>
+        /// <summary>把 skill.vfx 解析为特效贴图：精确名优先(34张真实贴图)，缺失才归类型兤5张(bug-020 时代的映射，现仅作回退)。</summary>
         private static string ResolveVfx(SkillConfig skill)
         {
             if (skill == null) return "vfx_slash";
             string v = skill.vfx ?? "";
+            // 精确命中：贴图已存在则直接用（SpriteLoader.Load silent 不刷警告不重建缓存）
+            if (v.Length > 0 && SpriteLoader.Load("Vfx", v, silent: true) != null)
+                return v;
             if (v == "vfx_slash" || v == "vfx_meteor" || v == "vfx_holylight" ||
                 v == "vfx_poison" || v == "vfx_summon" || v == "vfx_morph_burst")
                 return v;

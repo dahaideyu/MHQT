@@ -900,6 +900,258 @@
       "output": "client/AetherwingGodot/art/Vfx/vfx_morph_burst.png"
     },
     {
+      "file": "vfx_firebreath.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-火龙喷息(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A wide horizontal cone of orange-red dragon fire breath with ember sparks and rolling flame tongues, jetting from left toward right, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_firebreath.png"
+    },
+    {
+      "file": "vfx_frostnova.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-冰霜新星(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A radial burst of ice-blue crystal shards and frost rings expanding outward from the center, frozen sparkle dust, centered, generous pure black margins on all sides, the effect itself occupies only the central 70 percent of the frame",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_frostnova.png"
+    },
+    {
+      "file": "vfx_golemsmash.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-岩魔重击(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A heavy earth-brown rocky fist impact crater with a cracked-ground shockwave ring and flying stone debris chunks, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_golemsmash.png"
+    },
+    {
+      "file": "vfx_coil.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-蛇缠(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. An emerald-green serpent of energy coiling in a tightening spiral, constricting vine-like rings with glowing eyes hint, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_coil.png"
+    },
+    {
+      "file": "vfx_whirlwind.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-旋风(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A spinning cyclone of cyan-white wind blades forming a spiral vortex, wispy curved streaks in rotation, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_whirlwind.png"
+    },
+    {
+      "file": "vfx_triplestab.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-三连刺(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. Three parallel white-silver thrust light streaks piercing diagonally forward, sharp lance-like motion lines, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_triplestab.png"
+    },
+    {
+      "file": "vfx_shadowbolt.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-暗影箭(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A dark violet orb bolt wrapped in black-purple lightning arcs, ominous smoke tendrils trailing, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_shadowbolt.png"
+    },
+    {
+      "file": "vfx_screech.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-尖啸(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. Expanding cyan-white sonic scream wave rings with sharp crescent arcs radiating from a bright core, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_screech.png"
+    },
+    {
+      "file": "vfx_groupprayer.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-群体祈祷(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A soft golden aura dome with drifting light feathers and gentle glowing motes blessing a wide area, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_groupprayer.png"
+    },
+    {
+      "file": "vfx_venom.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-毒液(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. Splashing toxic green poison liquid drops and bubbling corrosive mist, dripping gooey blobs, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_venom.png"
+    },
+    {
+      "file": "vfx_darkwave.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-暗波(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A wide indigo-black crescent wave of dark energy rolling forward, violet crest with deep shadow mist, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_darkwave.png"
+    },
+    {
+      "file": "vfx_lifebreath.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-生命之息(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. An emerald-green life-giving breath stream with drifting glowing leaf motes and soft pollen sparkles, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_lifebreath.png"
+    },
+    {
+      "file": "vfx_sparkbolt.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-电火花(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A jagged bright yellow-white lightning bolt strike with branching electric arcs and crackle sparks, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_sparkbolt.png"
+    },
+    {
+      "file": "vfx_harden.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-硬化(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. Hexagonal amber-brown rock armor plates assembling into a shield shell with a warm metallic glow outline, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_harden.png"
+    },
+    {
+      "file": "vfx_warcry.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-战吼(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. An explosive red-orange rage aura burst with angular shock lines radiating from a fierce core, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_warcry.png"
+    },
+    {
+      "file": "vfx_shadowstrike.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-暗影突袭(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. Black-violet claw slash marks tearing through darkness, three parallel rending streaks with shadow smoke, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_shadowstrike.png"
+    },
+    {
+      "file": "vfx_sanctuary.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-圣域(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A large luminous golden magic circle barrier with a glowing rune ring and radiant inner cross of light, centered, generous pure black margins on all sides, the effect itself occupies only the central 70 percent of the frame",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_sanctuary.png"
+    },
+    {
+      "file": "vfx_resonance.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-共鸣(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. Concentric cyan resonance rings pulsing outward with glowing chime sparkles like struck bells, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_resonance.png"
+    },
+    {
+      "file": "vfx_spiritclaw.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-灵爪(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. Spectral teal energy claw rakes leaving ghostly afterimage trails, translucent beast claws of light, centered, generous pure black margins on all sides, the effect itself occupies only the central 70 percent of the frame",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_spiritclaw.png"
+    },
+    {
+      "file": "vfx_gale.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-疾风(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. Horizontal pale-cyan wind streaks rushing sideways with a few leaf-like slivers caught in the gust, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_gale.png"
+    },
+    {
+      "file": "vfx_dustwing.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-尘翼(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A dust-brown wing flutter burst with fine powder particles puffing outward, soft feathered silhouette, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_dustwing.png"
+    },
+    {
+      "file": "vfx_armorbreak.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-破甲(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. Shattered metal armor plates flying apart with silver-blue crack lines and breaking-glass fragments, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_armorbreak.png"
+    },
+    {
+      "file": "vfx_smite.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-圣击(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A single golden judgment light beam striking down from above with impact flash and holy embers, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_smite.png"
+    },
+    {
+      "file": "vfx_arcsurge.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-电弧涌动(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A crackling electric arc sphere with blue-white surging arcs wrapping around a bright plasma core, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_arcsurge.png"
+    },
+    {
+      "file": "vfx_peck.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-啄击(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A small white-gold starburst peck impact with a beak-shaped light streak darting diagonally, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_peck.png"
+    },
+    {
+      "file": "vfx_foxflame.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-狐火(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. Twin blue-cyan fox fire wisps with elegant flame tails, mystical will-o-wisp glow, playful curve, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_foxflame.png"
+    },
+    {
+      "file": "vfx_hawkdive.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-鹰击(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. A golden hawk-shaped light silhouette diving down with a sweeping speed trail and feather sparks, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_hawkdive.png"
+    },
+    {
+      "file": "vfx_bite.png",
+      "dir": "Vfx",
+      "size": "512x512",
+      "label": "特效-撕咬(加法混合黑底)",
+      "prompt": "stylized cartoon game vfx sprite, bold candy-colored energy, thick painterly strokes, high contrast glow, pure black background. White fang bite crescent marks snapping shut with a bright impact flash and small shard sparks, centered",
+      "negative": "photorealistic, 3d render, text, watermark, character, weapon, transparent background, white background",
+      "output": "client/AetherwingGodot/art/Vfx/vfx_bite.png"
+    },
+    {
       "file": "app_fashion_starweave.png",
       "dir": "Fashions",
       "size": "1024x1536",
