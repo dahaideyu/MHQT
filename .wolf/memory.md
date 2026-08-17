@@ -2002,3 +2002,16 @@
 | - | dist 收尾(客户端 .cs+新资产变动→走完整流程)：dist-repack.ps1 全量：dotnet build + godot --import + --export-release(435MB，较前378MB涨量含12张walk sheet) + configs 同步 + repack 382项381.2MB + testzip OK 无 db/log 残留。**二进制验证**：grep 导出 exe 确认 app_class_{tiewufeng,chunzhique,fentianjin}_walk 资源 FOUND、SpriteAnimator 类型字符串 FOUND | dist/Aetherwing-Demo.zip | 可交付 | ~3000 |
 | - | OpenWolf 记忆：cerebrum(+08-14 2D走动动画 Key Learning 含 silent-load 通则 + 环境三坑) + buglog(bug-223 警告spam) + memory(本session)。清点待提交(暂不提交 server/*.err/*.pid/tools/_start_be.* 临时验证文件) | .wolf/* | 完成 | ~2000 |
 | 11:00 | Session end: “继续”→接手未提交的 2D 立绘走动动画特性并收尾：修 bug-223 警告spam(Load silent 重载) + 新增 SpriteWalkTest 验证(walk=True + 2张~3MB截图) + dist-repack 382项381.2MB 可交付 + 二进制验证 walk sheet/SpriteAnimator 均已嵌入；单测/服务端未动 | 9 reads | ~42000 tok |
+
+## Session: 2026-08-15（"continue"→问天机·第四部「巡天」前两章 + dist-repack 步骤0修复）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局"continue"。读 memory 尾部: 上 session(08-14 2D走动动画)已全部提交。盘点内容版图发现最大空白: **任务线止于 Lv53(幽篁章), Lv54~90 十六张野外图零任务**, 而断剑章台词早埋"寒潭是渗口/断剑岭是伤——大门上两道裂缝"+q_tianji_34"去别处历练"——中段地图线正好写成"三百年前的旧针脚"巡线(秘境 ch4~6 裂隙关卡名已呼应此主题) | .wolf/memory,cerebrum(读) | 方向确认 | ~4000 |
+| - | **问天机·第四部「巡天」第一章「针脚」(q_tianji_39~44, Lv54~61)**: 印记发烫→溶月月纹(月影水灵x5)→寒潭蛟守三百年刻痕(寒潭蛟x3)→会呼吸的裂口(烬火熔兽x5)→焰弧信蝶(焰弧蝶x3)→两针收尾(给mat_butian_fragment x1, 呼应道人"天能补也能碎") | server/configs/quests.json | commit ae19ed4 | ~5000 |
+| - | **第二章「一拔一护」(q_tianji_45~50, Lv62~70)**: 冰纹更亮→冰下有字(『命可改，价未清』)→**第一针**(揭: 针脚是三百年前没被镇压的那些人连夜缝的)→天的针脚(惊雷=天自我修补)→补丁碎片(惊雷灵=被污染的补丁)→立规矩"人缝的要拔,天缝的要护"+tease昆吾"针缝进金脉" | server/configs/quests.json | commit ae19ed4 | ~4000 |
+| - | 引用校验(怪/NPC/道具/地图/前置链全过, 注意 startswith('q_tianji_4')漏掉39/50的过滤器坑)+单测89/89 | quests.json | 绿 | ~2000 |
+| - | **bug-224**: 首次 dist-repack 后 exe 里 grep 不到新任务——根因是 dist-repack.ps1 步骤5只同步 server→dist, 从不同步 server→client, 而 godot 导出读 client configs(停留在08-12)。**修法**: dist-repack.ps1 加无条件步骤0调 server/sync-configs.ps1(含-SkipClientExport场景), 重跑全量后 q_tianji_39/44/45/50 全 FOUND | dist-repack.ps1 | commit 0564fdc + buglog | ~3000 |
+| - | dist 重打包(修复后全量): 382项 381.2MB, testzip OK 无残留, exe 内新任务+标题 UTF-8 验证 FOUND。另有10个未推送commit(push用户自理) | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
+| - | OpenWolf 记忆: cerebrum(+08-15 巡天章+bug-224工具闭环教训) + buglog(bug-224) + memory(本session) | .wolf/* | 完成 | ~1500 |
+| 09:00 | Session end: "continue"→问天机第四部前两章(12任务填Lv54~70空白)+dist-repack步骤0修复(bug-224);commit ae19ed4/0564fdc;单测89/89;dist可交付 | 6 reads | ~26000 tok |
