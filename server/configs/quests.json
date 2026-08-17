@@ -642,6 +642,152 @@
   },
 
   {
+    "id": "q_tianji_39", "name": "印记发烫", "questType": "talk",
+    "description": "星盘有变——衍先生叫你回天机门，胸口的印记先一步发了烫。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 6000, "gold": 2600, "items": [ { "id": "potion_hp_large", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_38", "minLevel": 54,
+    "dialogue": {
+      "offer": ["印记烫了？不对——是你来了，它才烫的。", "星盘上，星坠之渊的四周，渗出了蛛网一样的细纹。不是新伤，是旧针脚，在发炎。"],
+      "complete": ["三百年前，他们被逐出五行门的那一晚，带走的可不只是一卷残卷。", "他们在整片大地上缝了针脚——一条一条，全都指向渊底。补天余蛰伏了，可针脚不用人守，它们自己在长。", "巡天，从最近的这条开始：溶月寒潭。印记会替你认路，见着同纹的石头，就是针脚的『结』。"]
+    }
+  },
+  {
+    "id": "q_tianji_40", "name": "月纹", "questType": "kill",
+    "description": "溶月寒潭的潭面上，月影水灵把月光排成了行——像谁在用月光描线。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_yueyingshui", "count": 5 },
+    "reward": { "exp": 6800, "gold": 2800, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_39", "minLevel": 55,
+    "dialogue": {
+      "offer": ["潭面的月光，不该排成行。", "排成行的，都是有人在数。破了它们，看这条线往哪去。"],
+      "complete": ["水灵散了，月纹沉进了潭底。", "看见潭底那道月光落出来的线了吗——指着东南，烬火的方向。但潭心有东西拦着，先清了它。"]
+    }
+  },
+  {
+    "id": "q_tianji_41", "name": "三百年前的刻痕", "questType": "kill",
+    "description": "寒潭蛟死守潭心的黑石，一步不退。蛟不是护石，是怕石。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_hantanjiao", "count": 3 },
+    "reward": { "exp": 7200, "gold": 3000, "items": [ { "id": "potion_mp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_40", "minLevel": 56,
+    "dialogue": {
+      "offer": ["蛟守着潭心那块黑石，三百年没挪过窝。", "它不是护石，是怕石。破了它们，你去摸摸那块石头。"],
+      "complete": ["黑石上，是一道针脚的『结』——刻痕三百年旧，比他们的暗棋老得多。", "三百年前缝下的，今天还在发炎。这条线，是从寒潭一路缝到烬火山麓去的。跟着它走。"]
+    }
+  },
+  {
+    "id": "q_tianji_42", "name": "会呼吸的裂口", "questType": "kill",
+    "description": "烬火山麓的裂口在一呼一吸，烬火熔兽伏在口上，像灶前添柴的人。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_jinhuoyan", "count": 5 },
+    "reward": { "exp": 8200, "gold": 3400, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_41", "minLevel": 58,
+    "dialogue": {
+      "offer": ["到了烬火，你先听。", "裂口在呼吸——一呼，火旺一分；一吸，山沉一寸。熔兽是添柴的。清了它们，裂口才能『封』上。"],
+      "complete": ["熔兽清了，裂口的呼吸慢下来了。", "但慢不等于停——针脚的『结』还在更深处。别松劲，往东南，蝶群在等你。"]
+    }
+  },
+  {
+    "id": "q_tianji_43", "name": "信蝶", "questType": "kill",
+    "description": "焰弧蝶不采蜜，采火星——驮着往东南飞。蝶是活的信标，三百年前养的。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_yanhudie", "count": 3 },
+    "reward": { "exp": 9000, "gold": 3700, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_42", "minLevel": 59,
+    "dialogue": {
+      "offer": ["焰弧蝶不采蜜，采火星，驮着往东南飞。", "蝶是活的信标——三百年前养的，比人可靠。截三只下来，看它们要去哪。"],
+      "complete": ["蝶群折了。翅膀上的火星，排出来下一个去向——玄冰。", "下一针，缝在玄冰川。那里比你以为的更冷，也更老。"]
+    }
+  },
+  {
+    "id": "q_tianji_44", "name": "两针", "questType": "talk",
+    "description": "溶月、烬火两针都拔了。回天机门，向衍先生复命。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 10500, "gold": 4200, "items": [ { "id": "mat_niming_point", "n": 5 }, { "id": "soulbead", "n": 1 }, { "id": "mat_butian_fragment", "n": 1 } ] },
+    "prereqQuestId": "q_tianji_43", "minLevel": 61,
+    "dialogue": {
+      "offer": ["两针都拔了。星盘上，细纹淡了两条。", "剩下的，还长。"],
+      "complete": ["巡天这条路，比你想的长——溶月、烬火，只是开头。往后玄冰、惊雷、昆吾、蚀空、无妄、天残，一地一针，针针指向渊底。", "补天余蛰伏着，等针脚长齐。你在跟针脚赛跑。", "这片碎片收好。道人说得对——天能补，也能碎。你现在，两样都得学着。"]
+    }
+  },
+
+  {
+    "id": "q_tianji_45", "name": "冰纹更亮了", "questType": "talk",
+    "description": "拔了两针，星盘上别的针脚反而更亮——拔一针，其余的针知道疼。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 9500, "gold": 3900, "items": [ { "id": "potion_hp_large", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_44", "minLevel": 62,
+    "dialogue": {
+      "offer": ["星盘上出了件怪事——你拔了两针，玄冰那条，反而更亮了。", "拔一针，其余的针知道疼。它们在收紧。"],
+      "complete": ["玄冰川那条针脚，是所有针里最老的一条。", "你的印记在玄冰方向发凉——不是警告，是那年冬天的旧温度还封在针脚里。去看看它。"]
+    }
+  },
+  {
+    "id": "q_tianji_46", "name": "冰下有字", "questType": "kill",
+    "description": "玄冰晶灵把冰面冻成镜子——镜子里映的不是你，是三百年前的字。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_xuanbingjing", "count": 5 },
+    "reward": { "exp": 10500, "gold": 4200, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_45", "minLevel": 63,
+    "dialogue": {
+      "offer": ["玄冰晶灵把整片冰面冻成了镜子。", "镜子里的不是你——凑近了看，是字。破五面『镜子』，把字拼出来。"],
+      "complete": ["字拼出来了，只有一句：『命可改，价未清。』", "三百年前他们喊的是『命可以改』——没人知道后面还有半句：价，还没清。清到哪里去了？往冰核去。"]
+    }
+  },
+  {
+    "id": "q_tianji_47", "name": "第一针", "questType": "kill",
+    "description": "冰刃狼围着冰核打转，狼爪始终不敢碰它。破了狼，读冰核。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_bingrenlang", "count": 3 },
+    "reward": { "exp": 11500, "gold": 4500, "items": [ { "id": "potion_mp_medium", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_46", "minLevel": 64,
+    "dialogue": {
+      "offer": ["冰刃狼围着冰核打转，爪子始终不敢落下去。", "狼在怕的东西，就是你要看的东西。破三只，去读冰核。"],
+      "complete": ["读出来了——这里是『第一针』。三百年前，第一代逆命者被镇压的那一晚，他的同门连夜在此缝下了第一针。", "针脚不是补天余的后人缝的。是当年没被镇压的那些人，一个晚上，缝遍了整片大地。他们等的不只是复活首领——是等针脚自己长齐。"]
+    }
+  },
+  {
+    "id": "q_tianji_48", "name": "天的针脚", "questType": "kill",
+    "description": "惊雷泽的雷不是灾——是天在给自己打补丁。雷泽蛙在啃雷核。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_leizewa", "count": 5 },
+    "reward": { "exp": 12500, "gold": 4800, "items": [ { "id": "potion_hp_large", "n": 3 } ] },
+    "prereqQuestId": "q_tianji_47", "minLevel": 67,
+    "dialogue": {
+      "offer": ["去惊雷泽之前，先改一个念头：那里的雷，不是灾。", "天破了洞，天也会补——惊雷，就是天在给自己打补丁。所以惊雷泽的针脚不是人缝的，是天缝的。雷泽蛙在啃雷核，清了它们。"],
+      "complete": ["雷泽蛙清了。雷核露出来了——完好的，还在发着光。", "但针脚的污染已经渗进泽子深处，惊雷灵在挡你。它们不是坏，是被针脚改坏了的『补丁碎片』。"]
+    }
+  },
+  {
+    "id": "q_tianji_49", "name": "补丁碎片", "questType": "kill",
+    "description": "惊雷灵是天补丁的碎片，被针脚污染才成了敌。破三只，让雷核归清。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "monsterId": "mob_jingleiling", "count": 3 },
+    "reward": { "exp": 13500, "gold": 5200, "items": [ { "id": "scroll_recall", "n": 2 } ] },
+    "prereqQuestId": "q_tianji_48", "minLevel": 68,
+    "dialogue": {
+      "offer": ["惊雷灵挡在雷核前面，一碰就炸。", "它们不是敌人，是被污染的补丁。替天收回它们——破三只，雷核就干净了。"],
+      "complete": ["雷核归清。这一声雷，是天在谢你。", "记住这一站的规矩——它跟别处不一样。"]
+    }
+  },
+  {
+    "id": "q_tianji_50", "name": "一拔一护", "questType": "talk",
+    "description": "玄冰第一针已死，惊雷的补丁已护。回天机门复命，巡天的规矩已成。",
+    "mapId": "map_sect_none", "giverNpcId": "npc_sect_none", "turnInNpcId": "npc_sect_none",
+    "target": { "npcId": "npc_sect_none" },
+    "reward": { "exp": 15000, "gold": 6000, "items": [ { "id": "mat_niming_point", "n": 5 }, { "id": "soulbead", "n": 1 }, { "id": "mat_butian_fragment", "n": 1 } ] },
+    "prereqQuestId": "q_tianji_49", "minLevel": 70,
+    "dialogue": {
+      "offer": ["玄冰的第一针，死了。惊雷的补丁，护住了。", "你现在懂巡天的规矩了：人缝的要拔，天缝的要护。一拔一护，缺一不可。"],
+      "complete": ["星盘上还剩四条亮的：昆吾、蚀空、无妄、天残。", "下一站昆吾矿脉——那里有针脚最硬的一根。他们把针，直接缝进了金脉里。", "这片碎片还是给你。集齐三片，去玄水城找逆命阁主——残卷认得针脚，比星盘认得还清楚。"]
+    }
+  },
+
+  {
     "id": "q_adv_sumingqian_1", "name": "宿命签·青竹涧", "questType": "kill", "trigger": "adventure",
     "description": "拾获一支宿命签，签文写着：『青竹涧，青竹蛇，五命偿一签。』完成后到玄水城逆命阁兑签。",
     "mapId": "map_qingzhu", "giverNpcId": "", "turnInNpcId": "npc_nimingge",
