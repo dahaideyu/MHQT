@@ -22,6 +22,8 @@
 
 ## Key Learnings
 
+- **【2026-08-17(续5) 资产审计矩阵 + 配额"瞬断"要探不要等 + 三个文本操作坑】** **资产覆盖审计做成矩阵**（配置表 × art 目录 × manifest 三方对齐）：本项目 classes12/pets12/morphs3/fashions3/items26/monsters25专属+7借/npcs25专属——每类都查"引用的 appearanceId 文件是否存在"而不是"专属文件是否存在"（借图=Borrow列，怪物 08-17 续2 / NPC 本轮各清一批）。**codex usage limit 是滚动窗口**：昨天报 "try again at Aug 20" 今天就恢复了——遇 limit 先花一张 probe 图的成本探（省两天干等），失败再等。**NPC 配置重接的坑**：npcs.json 每个对象跨多行（id 行与 appearanceId 行不同行），行内正则 0 命中后改跨行块模式 `("id": "npc_x",.*?"appearanceId": )"old"`（re.S, count=1）15/15。**str.replace 自嵌套坑**：替换文本里包含 anchor 的子串（'    },\r\n'）时，replace 会把它也当锚再匹配出双 '}' 断 JSON——插入多块条目要用 `',\r\n'.join(blocks)`（最后一块不带尾逗号）而不是每块都带逗号再 rstrip。**截图网格分析的第二次教训**：内容带骑在均分格子边界时（588~1002 vs 320px 格），采样区间会系统性漏掉窄列——**永远先算内容 bbox 再在 bbox 内分格**，不要按整幅均分。
+
 - **【2026-08-17(续4) 截图像素质检陷阱：世界空间网格 ≠ 屏幕均匀格子——用投影直方图，别用均分网格】** 验证"N 个单位是否都画出来了"时，把截图均分成 N 格数前景占比会**系统性误判**：3D 相机透视下，世界空间的规则网格投影到屏幕是中心密集、位置偏移的（本例 5×5 网格全部落在屏幕 y 38%~94%、x 33%~67% 区，均分法判出 16 个"空格"全是假的）。**正确做法：行/列投影直方图**——对每行（每列）像素数非背景计数，找连续非空带；"身体带+标签带"交替出现 N 组即 N 个单位都在。配套信号：hue bucket 数（色彩多样性，25 只怪=24/24 桶满）。另：MonsterShowcaseTest 已支持 SHOW_MONSTERS 环境变量+自适应列数（>16 用 5 列），以后任何一批新怪图都用它一次陈列质检，不用写新测试。
 
 - **【2026-08-17(续3) 发行包瘦身：export_filter=all_resources 会把一切已 import 资源打进 exe——"运行时可达性"要按代码路径逐条核实】** 2.5D 定调后 tsm_placeholder(181MB)/kaykit(26MB) 早成死重，_staging 生图临时目录(130MB)更是在 res:// 内被顺手 import 入包——exe 509MB 里 142MB 是不可达资产。**死重排查四步**（每块资产过一遍）：①装饰 3D 回退会不会触发→核对 decor_templates+硬编码表里**全部**模型名是否有 environment_q 图（**模型名带子目录前缀 desert/xxx，2D 图名是 / 换 _，映射不对照准漏判**）；②角色 3D→Prefer2D 默认值+PREFER_3D_MODELS 仅开发；③UI 兜底→目录是否还存在；④Has()/Exists 类探测函数有没有非测试调用方。**验证三件套**（排除过滤后必做）：headless 启动打 [Config] 加载行、新内容二进制 grep 在包内、**残留字符串命中要甄别**——代码里的硬编码布局表/常量（taoyuanzhen_paifang/zhanchi/kaykit_hex）本来就编进 C# DLL，字符串在≠资产在，资产在否看体积落差（509→367 即证）。**通则：staging/临时目录永远不要建在 res:// 内**（放 res:// 外或加 exclude_filter）；cerebrum 里"XX已换皮/已删除"的旧记录要先读代码核实再当真（本次 BattleHud 结算面板换皮早已完成、tsm ui 目录早已不存在，两条旧记录都过时了）。
@@ -367,3 +369,5 @@
 - `tianshumijing/src/server/taleserver/tsb/` — 计费服务器
 - `tianshumijing/src/client/` — Unity 4.6.9 客户端（NGUI + uLua + ProtoBuf）
 - `tianshumijing/doc/` — 设计文档：天书秘境/八卦阵/帮会杨威/恶人谷/拍卖场/时装
+
+- Built-in imagegen honored the requested 1024x1536 portrait size; generated assets must be copied from generated_images into the project staging path.

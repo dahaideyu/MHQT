@@ -2090,3 +2090,22 @@
 | - | 34 张 VFX 拼 6 列黑底 contact sheet(jpg 241KB) + 怪物截图拷入 _staging, 留给用户 eyeball(当前模型不能读图, 程序化指标已过, 人眼终审素材齐) | _staging/{vfx_contact_sheet.jpg,monster_lineup_shot.png} | 素材就位 | ~1000 |
 | - | OpenWolf 记忆: cerebrum(截图网格分析陷阱+投影直方图法) + memory(本session) | .wolf/* | 完成 | ~800 |
 | 16:40 | Session end: "continue"→新美术截图验收通过(25 怪全渲染+色彩多样); MonsterShowcaseTest 工具化; 2 张 eyeball 素材在 _staging; commit; 22 个未推送 | 4 reads | ~18000 tok |
+| 00:00 | Generated and saved the requested NPC merchant image with imagegen | client/AetherwingGodot/art/_staging/Npcs/app_npc_baitie_merchant.png | verified file exists | ~200 |
+| 00:00 | Generated and saved Qingwu Elder NPC image with built-in imagegen; verified file and dimensions | client/AetherwingGodot/art/_staging/Npcs/app_npc_qingwu_elder.png | EXISTS=True, 1024x1536 | ~300 |
+| 00:00 | Generated and saved requested Sect Earth NPC image with built-in imagegen; verified destination file | client/AetherwingGodot/art/_staging/Npcs/app_npc_sect_earth.png | EXISTS=True | ~300 |
+| 00:00 | Generated and saved iron-key sect master NPC image with built-in imagegen; verified file and dimensions | client/AetherwingGodot/art/_staging/Npcs/app_npc_sect_metal.png | EXISTS=True, 1024x1536 | ~300 |
+| 00:00 | Generated aquatic guard captain mascot image with imagegen and saved project staging asset. | client/AetherwingGodot/art/_staging/Npcs/app_npc_xuanshui_guard.png | success; verified file exists | ~300 |
+| 00:00 | Generated spring-forest elder NPC image with built-in imagegen and saved project staging asset. | client/AetherwingGodot/art/_staging/Npcs/app_npc_sect_wood.png | success; verified file exists | ~300 |
+
+## Session: 2026-08-17 续5（"continue"→15 位剧情 NPC 专属立绘, 全 NPC 专属化收尾）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局"continue"。资产全量审计发现新缺口: **15/25 NPC 借用 6 张通用图**(衍先生 114 任务引用却用 scholar 通用图/六派掌门共用 guard/城主共用 elder); classes/pets/morphs/fashions/items 全覆盖无缺口 | npcs.json, art-manifest(审计) | 缺口确认 | ~3000 |
+| - | **配额探测**: codex probe 一次成功(昨天的 usage limit 是真瞬断/滚动窗口, 不要等到 Aug 20 才试——先花一张图的成本探) | probe.png | 配额可用 | ~1000 |
+| - | 15 张 NPC 提示词(chibi2 人物前缀逐字沿用+按角色写人设: 衍先生持星盘/欧冶残独臂扛锤/拾命人纸签杖/赤婆婆背烟花架...)批跑 5 并行 **15/15 一次全成功** | mhqt_npc/prompt_*.txt | 15/15 | ~3000 |
+| - | finalize(灰底泛洪 alpha+1024x1536)+npcs.json **跨行块内正则重接**(坑: appearanceId 与 id 不同行, 行内替换 0 命中; 改 ("id":"npc_x",.*?"appearanceId":) 跨行模式 15/15)+manifest 181→196(踩坑: anchor 里 '},\r\n' 被 replace 意外扩双 '}'→JSON 断, 定点修复; 教训: str.replace 的替换文本里含 anchor 子串时会自嵌套, join 方案要最后一条不带尾逗号) | npcs.json, art-manifest.json | 25/25 专属 | ~3000 |
+| - | 验收: SHOW_MONSTERS 陈列 15 只全 OK; **均分网格又误判**(内容带 588~1002 骑格子边界, 采样步长错开窄列)→内容 bbox 内 5x3 分格 15/15 全有内容(104~425 采样点)。npc_lineup_shot.png 存 _staging 供 eyeball | _staging/npc_lineup_shot.png | 验收通过 | ~2000 |
+| - | 单测 89/89; dist 全量 326.2MB(+9.4MB 15 张立绘), exe 内 5 只抽样全 FOUND | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
+| - | OpenWolf 记忆: cerebrum(资产审计矩阵+跨行重接+replace自嵌套坑) + memory(本session) | .wolf/* | 完成 | ~1000 |
+| 17:30 | Session end: "continue"→15 NPC 专属立绘+25/25 全专属化收尾; 资产审计矩阵仅剩 7 只怪图(Aug 20 或更早, 配额是滚动窗口); commit; 单测 89/89; dist 326.2MB; 25 个未推送 | 8 reads | ~32000 tok |

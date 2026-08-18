@@ -505,3 +505,11 @@
 
 ## tianshumijing/src/server/
 
+
+## client/AetherwingGodot/art/_staging/Npcs/
+
+- app_npc_qingwu_elder.png — Generated Qingwu Elder NPC staging image, 1024x1536 PNG.
+- app_npc_sect_earth.png — Generated Sect Earth mountain-fortress lord NPC staging image, PNG.
+- app_npc_sect_metal.png — Generated iron-key sect master NPC staging image, 1024x1536 PNG.
+- client/AetherwingGodot/art/_staging/Npcs/app_npc_xuanshui_guard.png — imagegen 生成的玄水卫队长 Q 版 NPC 美术资源。
+- app_npc_sect_wood.png — Generated spring-forest elder NPC staging image, 1024x1536 PNG.
