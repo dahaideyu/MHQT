@@ -2109,3 +2109,17 @@
 | - | 单测 89/89; dist 全量 326.2MB(+9.4MB 15 张立绘), exe 内 5 只抽样全 FOUND | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
 | - | OpenWolf 记忆: cerebrum(资产审计矩阵+跨行重接+replace自嵌套坑) + memory(本session) | .wolf/* | 完成 | ~1000 |
 | 17:30 | Session end: "continue"→15 NPC 专属立绘+25/25 全专属化收尾; 资产审计矩阵仅剩 7 只怪图(Aug 20 或更早, 配额是滚动窗口); commit; 单测 89/89; dist 326.2MB; 25 个未推送 | 8 reads | ~32000 tok |
+| 18:20 | imagegen 生成单张焰弧蝶怪物图并复制到指定 Godot staging 路径，覆盖旧文件 | client/AetherwingGodot/art/_staging/Monsters/app_mob_yanhudie.png | 文件存在，生成输出已保存 | ~1500 |
+| 00:00 | Generated and copied requested moon-shadow water spirit asset without resizing; verified output exists. | client/AetherwingGodot/art/_staging/Monsters/app_mob_yueyingshui.png | success, generated output was 1254x1254 | ~150 |
+| 08:25 | Generated requested blaze gull monster image with imagegen and copied it to the exact Godot staging path; verified existence and dimensions. | client/AetherwingGodot/art/_staging/Monsters/app_mob_yanhaiou.png | success, output is 1254x1254 and was not resized | ~900 |
+
+## Session: 2026-08-17 续6（"continue"→最后 7 只怪图补完, 资产覆盖清零）
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| - | 开局"continue"。按上 session 审计矩阵唯余项: 7 只怪图(prompt 已留存)→直接批跑 5 并行 **7/7 一次全成功**(配额滚动窗口续5的探测结论再次验证) | mhqt_mob/todo7.txt | 7/7 | ~1500 |
+| - | finalize(泛洪 alpha+512x512, 渊渊古兽 opaque 0.67 略高属大体型怪正常)+monsters.json 7 行重接(首跑 0 命中: todo 列表忘了去 mob_ 前缀, 修正后 7/7)+manifest 196→203(锚点坑: Monsters 块后跟 Morphs 块, 锚 '},\r\n' 不是数组结尾; 用 '块},\r\n'+join+',\r\n' 插入法) | monsters.json, art-manifest.json | 55/55 | ~2500 |
+| - | 陈列验收 7/7 OK(坑: SHOW_MONSTERS 前缀拼重 app_mob_mob_ 一次失败, 修正); 单测 89/89; dist 328.0MB, exe 内 4 只抽样全 FOUND | dist/Aetherwing-Demo.zip | 可交付 | ~2000 |
+| - | **资产审计矩阵全部清零**: classes12/pets12/morphs3/fashions3/items26/npcs25/monsters55 = 203 manifest 条目全专属无借用 | docs/art-manifest.json | 里程碑 | ~500 |
+| - | OpenWolf 记忆: cerebrum(美术覆盖清零里程碑) + memory(本session) | .wolf/* | 完成 | ~500 |
+| 18:20 | Session end: "continue"→7 怪图补完(55/55); **美术资产覆盖全面清零**(203条全专属); commit; 单测89/89; dist 328.0MB; 27 个未推送 | 3 reads | ~14000 tok |

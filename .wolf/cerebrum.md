@@ -22,6 +22,8 @@
 
 ## Key Learnings
 
+- **【2026-08-17(续6) 美术资产覆盖全面清零里程碑】** 资产审计矩阵 203 条 manifest 全部专属无借用：classes12/pets12/morphs3/fashions3/items26/npcs25/monsters55（另有 Vfx34/ground6/ui_skin14/Sects6/Scenes10/UI2）。**两天内完成的量**：VFX 6→34、怪物专属 18→55、NPC 专属 10→25——全部走同一条验证过的管线（codex 批跑 Set-Location+5 并发+staging 幂等 → 灰底泛洪 alpha → 尺寸规整 → 行内/跨行重接 appearanceId → manifest 字节级插入+计数同步 → SHOW_MONSTERS 陈列+bbox 分格验收 → 单测 → dist）。**批处理三个小坑全在"字符串拼接"上**：todo 列表带 mob_ 前缀忘了去（正则按 bare 名匹配 0 命中）、SHOW_MONSTERS 前缀拼重（app_mob_mob_）、manifest 锚点把"块后逗号"当"数组结尾"——**批处理脚本里所有"名字→名字"的转换都要打印中间结果核一眼**，0 命中即失败不要静默继续。
+
 - **【2026-08-17(续5) 资产审计矩阵 + 配额"瞬断"要探不要等 + 三个文本操作坑】** **资产覆盖审计做成矩阵**（配置表 × art 目录 × manifest 三方对齐）：本项目 classes12/pets12/morphs3/fashions3/items26/monsters25专属+7借/npcs25专属——每类都查"引用的 appearanceId 文件是否存在"而不是"专属文件是否存在"（借图=Borrow列，怪物 08-17 续2 / NPC 本轮各清一批）。**codex usage limit 是滚动窗口**：昨天报 "try again at Aug 20" 今天就恢复了——遇 limit 先花一张 probe 图的成本探（省两天干等），失败再等。**NPC 配置重接的坑**：npcs.json 每个对象跨多行（id 行与 appearanceId 行不同行），行内正则 0 命中后改跨行块模式 `("id": "npc_x",.*?"appearanceId": )"old"`（re.S, count=1）15/15。**str.replace 自嵌套坑**：替换文本里包含 anchor 的子串（'    },\r\n'）时，replace 会把它也当锚再匹配出双 '}' 断 JSON——插入多块条目要用 `',\r\n'.join(blocks)`（最后一块不带尾逗号）而不是每块都带逗号再 rstrip。**截图网格分析的第二次教训**：内容带骑在均分格子边界时（588~1002 vs 320px 格），采样区间会系统性漏掉窄列——**永远先算内容 bbox 再在 bbox 内分格**，不要按整幅均分。
 
 - **【2026-08-17(续4) 截图像素质检陷阱：世界空间网格 ≠ 屏幕均匀格子——用投影直方图，别用均分网格】** 验证"N 个单位是否都画出来了"时，把截图均分成 N 格数前景占比会**系统性误判**：3D 相机透视下，世界空间的规则网格投影到屏幕是中心密集、位置偏移的（本例 5×5 网格全部落在屏幕 y 38%~94%、x 33%~67% 区，均分法判出 16 个"空格"全是假的）。**正确做法：行/列投影直方图**——对每行（每列）像素数非背景计数，找连续非空带；"身体带+标签带"交替出现 N 组即 N 个单位都在。配套信号：hue bucket 数（色彩多样性，25 只怪=24/24 桶满）。另：MonsterShowcaseTest 已支持 SHOW_MONSTERS 环境变量+自适应列数（>16 用 5 列），以后任何一批新怪图都用它一次陈列质检，不用写新测试。
@@ -371,3 +373,4 @@
 - `tianshumijing/doc/` — 设计文档：天书秘境/八卦阵/帮会杨威/恶人谷/拍卖场/时装
 
 - Built-in imagegen honored the requested 1024x1536 portrait size; generated assets must be copied from generated_images into the project staging path.
+- [2026-08-18] Built-in imagegen may return a different square size than requested (this run returned 1254x1254 for a requested 1024x1024); preserve the generated file without resizing when the user explicitly requests that behavior.
