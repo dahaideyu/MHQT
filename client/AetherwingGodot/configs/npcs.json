@@ -46,65 +46,65 @@
   {
     "id": "npc_qingwu_elder", "name": "青梧城主·梧老", "mapId": "map_qingwu",
     "position": { "x": 2, "y": 0, "z": 6 },
-    "appearanceId": "app_npc_elder",
+    "appearanceId": "app_npc_qingwu_elder",
     "defaultDialogue": ["青梧城以木为魂，草木有灵，人亦有灵。", "东边的灵田养着全九州最好的飞灵。"]
   },
   {
     "id": "npc_qingwu_keeper", "name": "灵田驯灵师·芷萝", "mapId": "map_qingwu",
     "position": { "x": -6, "y": 0, "z": -4 },
-    "appearanceId": "app_npc_petkeeper",
+    "appearanceId": "app_npc_qingwu_keeper",
     "defaultDialogue": ["想让飞灵长得好？多喂灵果脯，少喂脾气。", "翠春林的师父们常来这里挑苗子。"],
     "shopItems": ["pet_food_basic", "pet_growth_fruit", "potion_hp_small", "potion_mp_small"]
   },
   {
     "id": "npc_yanming_master", "name": "试炼官·关横", "mapId": "map_yanming",
     "position": { "x": 3, "y": 0, "z": -6 },
-    "appearanceId": "app_npc_captain",
+    "appearanceId": "app_npc_yanming_master",
     "defaultDialogue": ["焱明城不问出身，只问你敢不敢打。", "想进深焚渊？先过我这关。"]
   },
   {
     "id": "npc_yanming_merchant", "name": "火器商·赤婆婆", "mapId": "map_yanming",
     "position": { "x": -6, "y": 0, "z": -3 },
-    "appearanceId": "app_npc_merchant",
+    "appearanceId": "app_npc_yanming_merchant",
     "defaultDialogue": ["南来北往的药，没有比我家更烈的！"],
     "shopItems": ["potion_hp_medium", "potion_hp_large", "potion_mp_medium", "scroll_recall"]
   },
   {
     "id": "npc_baitie_smith", "name": "锻造大师·欧冶残", "mapId": "map_baitie",
     "position": { "x": 4, "y": 0, "z": -5 },
-    "appearanceId": "app_npc_guard",
+    "appearanceId": "app_npc_baitie_smith",
     "defaultDialogue": ["白铁城的炉火三百年没熄过。", "断剑岭的剑魄灵，是老祖宗铸废的剑成了精。"]
   },
   {
     "id": "npc_baitie_merchant", "name": "铁行掌柜·金算盘", "mapId": "map_baitie",
     "position": { "x": -5, "y": 0, "z": -3 },
-    "appearanceId": "app_npc_merchant",
+    "appearanceId": "app_npc_baitie_merchant",
     "defaultDialogue": ["西域的矿、东海的珠，白铁城里都换得到。"],
     "shopItems": ["potion_hp_large", "potion_mp_medium", "scroll_recall", "pet_food_basic"]
   },
   {
     "id": "npc_nimingge", "name": "逆命阁主·拾命人", "mapId": "map_xuanshui",
     "position": { "x": 4, "y": 0, "z": 5 },
-    "appearanceId": "app_npc_scholar",
+    "appearanceId": "app_npc_nimingge",
     "defaultDialogue": ["每一枚逆命点，都是从天机手里抢回来的命数。", "攒够了，就来换点改写命运的东西。"]
   },
   {
     "id": "npc_daoren", "name": "云游道人", "mapId": "map_xuanshui",
     "position": { "x": -6, "y": 0, "z": 4 },
-    "appearanceId": "app_npc_elder",
+    "appearanceId": "app_npc_daoren",
     "defaultDialogue": ["贫道云游四海，只为在命盘的缝隙里捡点道缘。", "有药施药，有缘讲缘。"]
   },
   {
     "id": "npc_xuanshui_guard", "name": "玄水卫·墨鳞", "mapId": "map_xuanshui",
     "position": { "x": 0, "y": 0, "z": -8 },
-    "appearanceId": "app_npc_guard",
+    "appearanceId": "app_npc_xuanshui_guard",
     "defaultDialogue": ["北海之下镇着东西，别问，问就是水太深。"]
   },
 
   {
     "id": "npc_sect_metal", "name": "黑铁钥掌门·铁重楼", "mapId": "map_sect_metal",
     "position": { "x": 0, "y": 0, "z": 6 },
-    "appearanceId": "app_npc_guard",
+    "appearanceId": "app_npc_sect_metal",
     "defaultDialogue": ["天下无不可开之锁，无不可断之命。", "把你的钝，磨成锋。"]
   },
   {
@@ -116,31 +116,31 @@
   {
     "id": "npc_sect_wood", "name": "翠春林长老·春满衣", "mapId": "map_sect_wood",
     "position": { "x": 0, "y": 0, "z": 6 },
-    "appearanceId": "app_npc_petkeeper",
+    "appearanceId": "app_npc_sect_wood",
     "defaultDialogue": ["枯木都能逢春，何况人。", "记住：续命先续心。"]
   },
   {
     "id": "npc_sect_water", "name": "浩瀚海阁主·沧一苇", "mapId": "map_sect_water",
     "position": { "x": 0, "y": 0, "z": 6 },
-    "appearanceId": "app_npc_scholar",
+    "appearanceId": "app_npc_sect_water",
     "defaultDialogue": ["洪流挡不住，就把它引去别处。", "以柔化命，不是认输，是换个赢法。"]
   },
   {
     "id": "npc_sect_fire", "name": "深焚渊主·炉不熄", "mapId": "map_sect_fire",
     "position": { "x": 0, "y": 0, "z": 6 },
-    "appearanceId": "app_npc_captain",
+    "appearanceId": "app_npc_sect_fire",
     "defaultDialogue": ["命格烧不掉？那是火候不够。", "深渊的火，专炼不认命的人。"]
   },
   {
     "id": "npc_sect_earth", "name": "巨岩堡主·磐千仞", "mapId": "map_sect_earth",
     "position": { "x": 0, "y": 0, "z": 6 },
-    "appearanceId": "app_npc_guard",
+    "appearanceId": "app_npc_sect_earth",
     "defaultDialogue": ["天塌下来，堡里的人先站好。", "扛得住，命就是你的。"]
   },
   {
     "id": "npc_sect_none", "name": "天机门主·衍先生", "mapId": "map_sect_none",
     "position": { "x": 0, "y": 0, "z": 6 },
-    "appearanceId": "app_npc_scholar",
+    "appearanceId": "app_npc_sect_none",
     "defaultDialogue": ["星盘之上皆定数，星盘之外——才是你。", "算尽天机，不如改写天机。"]
   },
 

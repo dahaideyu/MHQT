@@ -1663,6 +1663,141 @@
       "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, cheerful friendly expression, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). An elderly blacksmith-elder with a short grey beard and a long smoking pipe in one hand, simple dark iron-toned work robe with a leather apron, weathered strong hands, a stern but warm half-smile, standing with quiet authority, simplified costume, very few accessories.",
       "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
       "output": "client/AetherwingGodot/art/Npcs/app_npc_jinwujing.png"
+    },
+    {
+      "file": "app_npc_baitie_merchant.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-铁行掌柜·金算盘(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A shrewd iron-trade shopkeeper, plump middle-aged man in a well-to-do brown merchant robe, tiny round spectacles, an abacus in hand, money pouch on belt, beady smiling eyes",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_baitie_merchant.png"
+    },
+    {
+      "file": "app_npc_baitie_smith.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-锻造大师·欧冶残(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A legendary one-armed master blacksmith, burly middle-aged man with a heavy leather apron, burn scars on his forearm, a massive forging hammer resting on his shoulder, wild short beard, fierce but warm grin",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_baitie_smith.png"
+    },
+    {
+      "file": "app_npc_daoren.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-云游道人(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A wandering Taoist sage, slightly scruffy cheerful old man in a patched mustard-yellow Daoist robe, a horsetail whisk and a bamboo divination stick, wide straw hat on his back, laughing eyes",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_daoren.png"
+    },
+    {
+      "file": "app_npc_nimingge.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-逆命阁主·拾命人(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A mysterious hooded fate-collector, slim figure in charcoal-grey tattered scholar robes with faint rune glows on the hems, a wooden staff strung with old paper fate-lots, face half-hidden in soft shadow, gentle melancholic eyes",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_nimingge.png"
+    },
+    {
+      "file": "app_npc_qingwu_elder.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-青梧城主·梧老(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). The city lord of the wutong city, a dignified elderly man in dignified dark-green official robes with a wutong-leaf collar, tall wooden staff, long thin beard, patient gaze",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_qingwu_elder.png"
+    },
+    {
+      "file": "app_npc_qingwu_keeper.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-灵田驯灵师·芷萝(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A gentle spirit-farm beast tamer girl, young woman in fresh green apron over rural robes, flower basket with glowing spirit herbs, side braid, freckles, shy warm smile",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_qingwu_keeper.png"
+    },
+    {
+      "file": "app_npc_sect_earth.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-巨岩堡主·磐千仞(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). The mountain-fortress lord, a broad-shouldered elder in thick brown-stone armor plates over a noble robe, iron-grey hair and beard, arms crossed, steady as a boulder",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_sect_earth.png"
+    },
+    {
+      "file": "app_npc_sect_fire.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-深焚渊主·炉不熄(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). The abyss-forge lord, a muscular middle-aged man with charcoal-dark skin, glowing ember veins on his arms, heavy volcanic-rock pauldrons over bare chest, flame-red beard, roaring laugh",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_sect_fire.png"
+    },
+    {
+      "file": "app_npc_sect_metal.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-黑铁钥掌门·铁重楼(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). The iron-key sect master, a stern tall man in dark forged-iron armor with a heavy black-iron key emblem on the chest plate, sharp goatee, arms behind his back",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_sect_metal.png"
+    },
+    {
+      "file": "app_npc_sect_none.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-天机门主·衍先生(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). The sect master of the Heaven-Secret Gate, a serene elderly astronomer in flowing dark-indigo star-embroidered robes, long silver-white beard, holding an ancient bronze armillary star sphere, calm all-knowing eyes, faint smile",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_sect_none.png"
+    },
+    {
+      "file": "app_npc_sect_water.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-浩瀚海阁主·沧一苇(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). The sea-pavilion master, an elegant middle-aged scholar in flowing pale-teal wave-pattern robes, holding a bamboo fishing rod like a staff, serene deep eyes, small smile",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_sect_water.png"
+    },
+    {
+      "file": "app_npc_sect_wood.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-翠春林长老·春满衣(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). The spring-forest elder, a graceful elderly woman in layered jade-green leaf robes, flowers woven in her long grey braid, holding a blooming branch staff, motherly smile",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_sect_wood.png"
+    },
+    {
+      "file": "app_npc_xuanshui_guard.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-玄水卫·墨鳞(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A stoic aquatic guard captain, young man in dark-blue scale armor with subtle wave patterns, a long spear on his back, calm watchful eyes, short black hair",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_xuanshui_guard.png"
+    },
+    {
+      "file": "app_npc_yanming_master.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-试炼官·关横(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A stern flame-trial examiner, athletic young man in crimson-red lacquered armor, hair tied in a high topknot, holding a long red-tasseled glaive, proud smirk",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_yanming_master.png"
+    },
+    {
+      "file": "app_npc_yanming_merchant.png",
+      "dir": "Npcs",
+      "size": "1024x1536",
+      "label": "NPC-火器商·赤婆婆(专属立绘,全NPC专属化收尾)",
+      "prompt": "super-deformed chibi mascot game art, 2-head proportions, huge round head on a tiny simple body, big sparkling round eyes, tiny mouth, bold clean uniform outlines, flat cel shading, soft candy pastel colors, minimal simple costume with large flat color blocks, kawaii sticker-like character, subtle Chinese xianxia accents, 3/4 front view, top lighting, full body standing pose, centered composition, plain uniform solid medium-gray background (flat #808080, completely even, no pattern, no checkerboard, no texture, no gradient). A cheerful old granny firework peddler, tiny hunched frame in warm red padded jacket, silver hair bun, carrying a backpack rack of little fireworks and sparklers, kind wrinkled smile",
+      "negative": "realistic proportions, photorealistic, 3d render, western cartoon, text, watermark, signature, blurry, cluttered background, cropped, multiple subjects, tassels, ribbons, sashes, fringe, ornate embroidery, intricate patterns, excessive accessories, overdesigned costume, complex armor details, mature anime proportions, slender adult body, dated mobile game art style, transparent checkerboard pattern",
+      "output": "client/AetherwingGodot/art/Npcs/app_npc_yanming_merchant.png"
     }
   ]
 }
