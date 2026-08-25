@@ -494,6 +494,18 @@
 - `sects.json` (~324 tok)
 - `skills.json` (~9084 tok)
 
+## tools/anim/
+
+- `README.md` — walk sheet 流水线说明：用法、模块分工、三个已修的坑、帧宽为什么是 768。 (~700 tok)
+- `matting.py` — 抠图核心模块：四角中位数估底色 → 合成方程反解连续 alpha → 前景还原(去白边) → 填洞+腐蚀/膨胀轮廓约束(救白衣、清背景灰雾)；可选 rembg/BiRefNet 软掩码；`use_utf8_stdout()` 修 Windows cp1252 崩溃。 (~1400 tok)
+- `gridsplit.py` — 投影直方图分格：找最宽的 cols-1 条空白沟当切分线，失败降级到"内容 bbox 内均分"，再降级整幅均分。不再盲信 W//4。 (~700 tok)
+- `framesim.py` — 帧间质检：相邻帧平均像素差判死帧(<2)/动作弱(<8)，末→首判循环接缝；余弦相似度仅作参考量（阈值按本项目 12 张 sheet 标定）。 (~700 tok)
+- `analyze_sheet.py` — staging 质检报告(只读)：底色、分格档位、逐帧 fg%/bbox/脚底 y、帧间质检。 (~800 tok)
+- `finalize_sheet.py` — 主加工脚本：抠图→分格→逐帧归一化(等高+脚底对齐+contain 装帧)→重组→帧间质检。退出码 1 = 有硬问题。位置参与旧版兼容。 (~1200 tok)
+- `contact_sheet_walk.py` — 把一批 walk sheet 拼成质检大图（中灰底，每行 8 帧带标签），源目录/输出可传参。 (~500 tok)
+- `build_walk_prompts.py` — 按职业模板批量生成 walk sheet 提示词到 prompts/。 (~600 tok)
+- `run_one.cmd` / `run_batch.ps1` / `run_remaining.ps1` / `launch_jobs.ps1` — 批量调 codex exec 出图（分波避限流）。
+
 ## tianshumijing/
 
 
@@ -513,3 +525,8 @@
 - app_npc_sect_metal.png — Generated iron-key sect master NPC staging image, 1024x1536 PNG.
 - client/AetherwingGodot/art/_staging/Npcs/app_npc_xuanshui_guard.png — imagegen 生成的玄水卫队长 Q 版 NPC 美术资源。
 - app_npc_sect_wood.png — Generated spring-forest elder NPC staging image, 1024x1536 PNG.
+
+## client/AetherwingGodot/art/_staging/
+
+- app_class_yaoqingsuo_walk.png — Generated Yaoqingsuo 8-frame walk-cycle sprite sheet, 2048x1024 PNG.
+- app_class_tiewufeng_walk.png — Generated Tiewufeng 8-frame walk-cycle sprite sheet, 2048x1024 PNG.

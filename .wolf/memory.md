@@ -2123,3 +2123,20 @@
 | - | **资产审计矩阵全部清零**: classes12/pets12/morphs3/fashions3/items26/npcs25/monsters55 = 203 manifest 条目全专属无借用 | docs/art-manifest.json | 里程碑 | ~500 |
 | - | OpenWolf 记忆: cerebrum(美术覆盖清零里程碑) + memory(本session) | .wolf/* | 完成 | ~500 |
 | 18:20 | Session end: "continue"→7 怪图补完(55/55); **美术资产覆盖全面清零**(203条全专属); commit; 单测89/89; dist 328.0MB; 27 个未推送 | 3 reads | ~14000 tok |
+
+## Session: 2026-08-25 09:31
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 09:35 | 评估 htdt/godogen 是否可用于本项目：结论=整体不适用(greenfield脚手架+Linux/macOS-only)，仅 asset-gen skill(MIT) 可摘用 | - | 建议给出，未落地安装 | ~12k |
+| 09:59 | 借鉴 godogen asset-gen 重写 walk sheet 流水线：新增 matting/gridsplit/framesim 三模块，finalize/analyze/contact 三脚本升级 | tools/anim/*.py, README.md | 12 张 sheet 全量验证；查出并修掉白边/切边/白衣洞三个坑(bug-227~229) | ~45000 |
+| 10:07 | 12 张职业 walk sheet 用新流水线重做并覆盖上线（512x768 帧 → 768x768，sheet 3072x1536） | client/AetherwingGodot/art/Classes/*_walk.png | 零触边零透明洞；游戏内尺寸不变(PixelSize 按帧高算)；未跑 Godot 验证(本机只有 4.7.2 非 mono) | ~4000 |
+| 11:15 | 迁到 Godot 4.7.2 mono 并实机验证新 walk sheet | nuget.config, run-demo.ps1, export-demo.ps1, AetherwingGodot.csproj | reimport 12 张 OK；dotnet build 0错0警告；SpriteWalkTest exit=0 walk=True，截图确认边缘干净、刀身完整 | ~8000 |
+| 11:33 | 审计静态立绘是否需要走新流水线 | art/Classes,Fashions,Sects,Pets | 结论=不需要：所谓的'洞'逐张目视核对后全是角色轮廓之间的真背景；先前的严重程度表作废 | ~12000 |
+| 12:17 | rembg/BiRefNet 掩码限制填洞，12 张 walk sheet 全量重跑覆盖 | matting.py, art/Classes/*_walk.png, README.md | 近白不透明-43.5%，污块消失，VFX 无损；Godot reimport + SpriteWalkTest 通过 | ~25000 |
+| 16:22 | 纹理导入优化：272 张改 BC7 VRAM 压缩 + mipmap；framesim 阈值改相对判据；onnxruntime-gpu 查实际 provider | art/**/*.import(272), tools/anim/framesim.py, matting.py | 纹理显存 1207MB→402MB(-67%)；BC7 误差 RGB 1.0~1.5/255、alpha 0.11~0.20，3x 放大肉眼无差；实机通过 | ~30000 |
+| 00:00 | Generated requested Panlingyu walk sprite sheet and copied final asset | client/AetherwingGodot/art/_staging/app_class_panlingyu_walk.png | completed | ~200 |
+| 00:00 | Generated requested Yaoqingsuo walk sprite sheet and copied final asset | client/AetherwingGodot/art/_staging/app_class_yaoqingsuo_walk.png | completed | ~200 |
+| 17:23 | 重出 3 张动作弱的 walk sheet（提示词换成 8 关键姿势规格） | tools/anim/build_walk_prompts.py, prompts/*.txt, art/Classes/{panlingyu,yaoqingsuo}_walk.png | panlingyu 7.2→25.1、yaoqingsuo 8.1→23.1 已上线；tiewufeng 31.7 但发型漂移未采纳 | ~20000 |
+| 17:30 | Generated requested Tiewufeng walk sprite sheet and copied final asset | client/AetherwingGodot/art/_staging/app_class_tiewufeng_walk.png | completed, 2048x1024 PNG | ~200 |
+| 20:20 | tiewufeng 加 IDENTITY LOCK 重掷并采纳 | tools/anim/prompts/app_class_tiewufeng_walk.txt, art/Classes/app_class_tiewufeng_walk.png | 8.5→25.2 且发型贴回立绘；12/12 全部通过质检 | ~8000 |

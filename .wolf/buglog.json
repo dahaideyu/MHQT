@@ -3845,5 +3845,185 @@
     ],
     "occurrences": 1,
     "last_seen": "2026-08-17T14:00:00"
+  },
+  {
+    "id": "bug-227",
+    "timestamp": "2026-08-25T09:58:21",
+    "error_message": "walk sprite sheet 抠图后角色边缘一圈白毛边（在深色地面/水面上尤其明显）",
+    "file": "tools/anim/finalize_sheet.py",
+    "root_cause": "旧流程是硬阈值二值抠图（alpha 只有 0/255）且没有前景还原。半透明边缘像素里混着白底色，直接保留就是白边；实测边缘像素亮度比角色体内高 +80.6",
+    "fix": "新增 tools/anim/matting.py：由合成方程反解连续 alpha（pixel=a*fg+(1-a)*bg 的物理下界），再做 un-composite 前景还原 fg=(pixel-(1-a)*bg)/a。边缘亮度差 +80.6 → -41.2（回到线稿本来的深色）",
+    "tags": [
+      "art",
+      "matting",
+      "sprite-sheet",
+      "alpha",
+      "walk"
+    ],
+    "related_bugs": [
+      "bug-228",
+      "bug-229"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-25T09:58:21"
+  },
+  {
+    "id": "bug-228",
+    "timestamp": "2026-08-25T09:58:21",
+    "error_message": "12 张职业 walk sheet 的角色左右都被切掉（yanbudong 左边缘 478 行触边、yaoqingsuo 整条链镰不见了）",
+    "file": "tools/anim/finalize_sheet.py",
+    "root_cause": "归一化只按高度：scale=norm_h/bh。同一倍数作用在宽上，chibi 角色 bbox 近似正方（约 482x496），放大到 700 高就要 680+ 宽，而帧宽只有 512 → 左右各切掉 ~85px，最宽的 yaoqingsuo 需要 756px",
+    "fix": "finalize_sheet.py 加 --fit contain（默认）：scale=min(norm_h/bh,(frame_w-2*pad)/bw)；但要保持角色在游戏里的大小不变（SpriteAnimator 的 PixelSize=_height*vframes/texH 按帧高算），正解是把帧宽从 512 提到 768（sheet 3072x1536），此时 contain 不再收紧、角色仍是 ~698px 高且零触边",
+    "tags": [
+      "art",
+      "sprite-sheet",
+      "normalize",
+      "clipping",
+      "walk"
+    ],
+    "related_bugs": [
+      "bug-227"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-25T09:58:21"
+  },
+  {
+    "id": "bug-229",
+    "timestamp": "2026-08-25T09:58:21",
+    "error_message": "角色身上的白色部分（白内衬/白花/眼睛高光/面部高光）被抠成透明洞，在深色背景上漏出底色",
+    "file": "tools/anim/finalize_sheet.py",
+    "root_cause": "硬抠只按'离背景色的距离'判定，角色本身是白色的像素和白底无法区分，一律被当背景删掉。实测 shipped 资产：chunzhique 帧内 25218 个透明洞、haiguanlan 18514、luochaoyin 14870",
+    "fix": "matting.py 的轮廓约束：二值 core → scipy binary_fill_holes 填内部空洞 → despeckle 去噪点 → 腐蚀 1px 内部强制不透明 / 膨胀 1px 外清零。新流程 12 张 sheet 帧内透明洞全部为 0。装了 rembg 时还会叠 BiRefNet 掩码做二次保护",
+    "tags": [
+      "art",
+      "matting",
+      "hole",
+      "white",
+      "sprite-sheet"
+    ],
+    "related_bugs": [
+      "bug-227"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-25T09:58:21"
+  },
+  {
+    "id": "bug-230",
+    "timestamp": "2026-08-25T09:58:21",
+    "error_message": "UnicodeEncodeError: 'charmap' codec can't encode characters —— tools/anim 里的中文脚本在 Git Bash 下连 --help 都会崩",
+    "file": "tools/anim/matting.py",
+    "root_cause": "Windows 上 Python 默认按 cp1252 编码 stdout，脚本里的中文打印直接抛异常；以前只在 PowerShell/cmd 里跑没暴露",
+    "fix": "matting.use_utf8_stdout()：入口脚本开头 reconfigure(encoding='utf-8', errors='replace')；三个入口脚本都调了。临时绕过是 PYTHONIOENCODING=utf-8",
+    "tags": [
+      "python",
+      "encoding",
+      "windows",
+      "git-bash",
+      "tooling"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-08-25T09:58:21"
+  },
+  {
+    "id": "bug-231",
+    "timestamp": "2026-08-25T10:07:51",
+    "error_message": "run-demo.ps1 / export-demo.ps1 里写死的 Godot 路径已失效：D:\\tools\\Godot\\Godot_v4.6.3\\Godot_v4.6.3-stable_mono_win64.exe 不存在",
+    "file": "client/AetherwingGodot/run-demo.ps1",
+    "root_cause": "本机 Godot 升到了 D:\\tools\\Godot\\Godot_v4.7.2\\，且装的是**非 mono** 版；工程是 4.6.3 mono + C#，非 mono 版跑不了 C# 脚本",
+    "fix": "已修：nuget.config 的 GodotLocal 源、run-demo.ps1 的 $godot、export-demo.ps1 的 $godot/$tpl/模板版本 全部指向 D:\\tools\\Godot\\Godot_v4.7.2-stable_mono_win64\\。Godot 4.7.2 首次 --import 会自动把 csproj 的 Godot.NET.Sdk 4.6.3→4.7.2 并留 .csproj.old 备份；project.godot 的 config/features 仍是 4.6（只有在编辑器 GUI 里保存才会改）。改完 dotnet build 0 错 0 警告，SpriteWalkTest 实机通过。注意：踩这个坑时 NU1301 报的是**旧路径不存在**，容易误以为要联网装包，实际只要改本地源路径。",
+    "tags": [
+      "godot",
+      "tooling",
+      "path",
+      "mono",
+      "run-demo"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-08-25T11:15:32"
+  },
+  {
+    "id": "bug-232",
+    "timestamp": "2026-08-25T11:33:12",
+    "error_message": "用 scipy.binary_fill_holes 统计'帧内透明洞'来给美术资产定级，把大量正常资产误判为有缺陷（Classes 静态 6/17、Fashions 3/3、Sects 3/6）",
+    "file": "tools/anim/matting.py",
+    "root_cause": "'被前景包围的透明区域'既可能是被误抠掉的白色衣物(缺陷)，也可能是角色轮廓之间的真背景——树枝与脸之间、两腿之间、门派徽记的环形镂空(正常)。二者在几何上完全相同，靠面积、颜色、方差都分不开：实测 luochaoyin 最大填充块 ΔRGB=22.4(是浅色美术)、次大块 ΔRGB=1.0(是真背景)，而 chunzhique 已确认的真·白衣洞 ΔRGB 只有 2~7，和真背景重叠。这是语义问题不是像素问题",
+    "fix": "① 定级前必须目视核对（把洞标成品红合成到中灰底逐张看），不要只看指标；② walk sheet 上该结论成立是因为已经目视验证过洞落在脸/眼睛高光/白内衬；不能外推到静态立绘；③ 根治要靠语义分割：rembg/BiRefNet 软掩码 + regime=trust，掩码内保护、掩码外的封闭背景保持透明。matting.py 已支持，装了 rembg 自动启用",
+    "tags": [
+      "art",
+      "matting",
+      "fill-holes",
+      "false-positive",
+      "triage",
+      "semantic"
+    ],
+    "related_bugs": [
+      "bug-229",
+      "bug-233"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-25T11:33:12"
+  },
+  {
+    "id": "bug-233",
+    "timestamp": "2026-08-25T11:33:12",
+    "error_message": "新 walk sheet 把一部分'被角色围住的背景'填成了不透明（自引入的回归）",
+    "file": "tools/anim/matting.py",
+    "root_cause": "cutout() 里的 fill_holes 会填掉所有封闭区域，分不清白衣和封闭背景（同 bug-232）。实测每张 sheet 8 帧合计多填 12k~145k px，最大单块 luochaoyin 7460px",
+    "fix": "已修（部分）：装 rembg + onnxruntime 后启用 BiRefNet 掩码，并改掉 cutout 里掩码的用法——**原来掩码只做加法**（core |= mask>0.5），fill_holes 照样填掉所有封闭区域，装了 rembg 也没用（实测 luochaoyin 帧2 真背景误填仍是 100%）。改成**用掩码限制填洞的作用域**：sil = core | (sil & (mask>0.5))，掩码认为是背景的封闭区域不许被填。实测：背景误填 100%→21.5%(luochaoyin)/28.2%(chunzhique)，浅色美术保住 98.5%/100%。12 张已全量重跑并覆盖上线（约 24 分钟）：近白不透明像素 662352→374468(-43.5%)、几何零异常、Godot reimport + SpriteWalkTest 通过。**修正一个我自己的误判**：先前说'0.2~0.3% 看不出来'是错的——那是在 96x144 缩略图上看的；放到 300x300 深底上，haiguanlan/chunzhique/luochaoyin/muxingge 身后和发间的灰白污块相当明显。质检图的**分辨率不够就等于没看**。",
+    "tags": [
+      "art",
+      "matting",
+      "fill-holes",
+      "regression",
+      "walk"
+    ],
+    "related_bugs": [
+      "bug-232",
+      "bug-229"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-25T12:17:03"
+  },
+  {
+    "id": "bug-234",
+    "timestamp": "2026-08-25T16:22:11",
+    "error_message": "onnxruntime-gpu 装了也不生效：日志说 CUDAExecutionProvider，实际跑 CPU（同一张 sheet 132s vs 130s）",
+    "file": "tools/anim/matting.py",
+    "root_cause": "两层问题。①**代码层**：`ort.get_available_providers()` 只说明 provider 编译进去了，不代表能初始化；缺 CUDA 运行时 DLL 时 ORT 会**静默退回 CPU**，而我按 available 列表打印了 'providers=CUDA'，等于自己骗自己。②**环境层**：onnxruntime-gpu 1.29 依赖 CUDA 13（缺 cublasLt64_13.dll），而本机 Python 是 3.14，nvidia-*-cu13 系列还没有 cp314 wheel，pip 回退源码编译直接失败",
+    "fix": "①已修：get_session() 改成查**已建好 session** 的 `inner_session.get_providers()`，不一致时明确告警。②未解：要么给美术流水线单开一个 Python 3.12 venv 装 nvidia-cudnn-cu13/nvidia-cublas-cu13，要么就接受 CPU（全量 12 张 24 分钟，属低频操作）。本机有 RTX A3000 6GB，值得将来补上",
+    "tags": [
+      "python",
+      "onnxruntime",
+      "cuda",
+      "gpu",
+      "rembg",
+      "silent-fallback"
+    ],
+    "related_bugs": [
+      "bug-233"
+    ],
+    "occurrences": 1,
+    "last_seen": "2026-08-25T16:22:11"
+  },
+  {
+    "id": "bug-235",
+    "timestamp": "2026-08-25T17:23:27",
+    "error_message": "12 张职业 walk sheet 里有 3 张动作幅度明显偏小，10fps 播放像在原地抖（panlingyu 中位像素差 7.2 / yaoqingsuo 8.1 / tiewufeng 8.5，其余 9 张 12.7~22.0）",
+    "file": "tools/anim/build_walk_prompts.py",
+    "root_cause": "提示词自己写的：ANIMATION 段是 'arms **gently** swinging, a **subtle** whole-body up-and-down bob' —— 模型忠实照做了。不是模型能力问题，是提示词把幅度按死了",
+    "fix": "把 ANIMATION 段从模糊描述换成**逐帧关键姿势规格**：显式列出走路循环 8 个关键帧(CONTACT/DOWN/PASSING/UP × 左右各一轮)，并加上 'motion LARGE and clearly readable at small size / wide leg strides / big opposing arcs / body bob at least 8% of body height / every consecutive frame must look CLEARLY DIFFERENT'；NEG 追加 'static pose, identical repeated frames, barely moving, subtle motion, stiff straight legs, feet glued to the ground, narrow stride'。实测 panlingyu 7.2→25.1、yaoqingsuo 8.1→23.1、tiewufeng 8.5→31.7。**形象漂移的解法**：manifest 里的立绘 prompt 常常没写发型（tiewufeng 就没写），模型便自由发挥。在角色描述里补一段 'IDENTITY LOCK — 必须逐帧保持不变: SHORT messy spiky black hair, hair NEVER tied back and NEVER long; <铠甲/武器轮廓>'，并在 NEG 里堵掉具体漂移方向（ponytail, long hair, hair tied back, changed hairstyle）。加锚点后重掷：tiewufeng 短乱发回来了、钥匙柄巨剑在、动作 8.5→25.4，比原线上版本还更贴立绘，已采纳。最终 12/12 全部通过质检（中位像素差 9.5~25.2）",
+    "tags": [
+      "art",
+      "prompt",
+      "walk",
+      "animation",
+      "codex",
+      "image-gen"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-08-25T20:20:22"
   }
 ]
