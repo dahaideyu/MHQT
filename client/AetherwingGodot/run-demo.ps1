@@ -9,7 +9,7 @@
 $ErrorActionPreference = 'Stop'
 $proj   = $PSScriptRoot
 $server = Resolve-Path (Join-Path $proj '..\..\server')
-$godot  = 'D:\tools\Godot\Godot_v4.6.3\Godot_v4.6.3-stable_mono_win64.exe'
+$godot  = 'D:\tools\Godot\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64.exe'
 
 # ── 1) 后端 ──
 $up = Test-NetConnection -ComputerName localhost -Port 5000 -InformationLevel Quiet -WarningAction SilentlyContinue
