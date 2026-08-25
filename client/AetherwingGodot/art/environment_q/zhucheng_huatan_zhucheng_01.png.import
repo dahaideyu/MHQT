@@ -3,27 +3,28 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://buibj1j4bljbr"
-path="res://.godot/imported/zhucheng_huatan_zhucheng_01.png-45f3466fbe1665c96c31eebc5f5da62e.ctex"
+path.bptc="res://.godot/imported/zhucheng_huatan_zhucheng_01.png-45f3466fbe1665c96c31eebc5f5da62e.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/environment_q/zhucheng_huatan_zhucheng_01.png"
-dest_files=["res://.godot/imported/zhucheng_huatan_zhucheng_01.png-45f3466fbe1665c96c31eebc5f5da62e.ctex"]
+dest_files=["res://.godot/imported/zhucheng_huatan_zhucheng_01.png-45f3466fbe1665c96c31eebc5f5da62e.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
