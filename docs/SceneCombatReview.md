@@ -1,21 +1,36 @@
 # 主城与战斗验收
 
-以铁无锋从主城门口走向集市、进入单人对战为样板。代码基线为 `9c9d81d`。游戏逻辑部分只改客户端表现，不改变服务器的技能结算、战报次序和玩家存档。
+承天城使用现有地图与交互点。战斗以合成战报验证铁无锋的重剑、钥青锁的链刃和翼滑螟的受击。两人接力出手仅用于演示动作，服务器的组队规则、伤害和存档保持原样。
 
 ## 实际渲染
 
 ![主城与战斗连续回放](scene-combat/scene.webp)
 
-两列均来自本分支。第一列已完成贴地和出手时序修正，第二列进一步调整了场景和接触距离。第一轮截图来自 adbeff1，非原 main 版本截图。
+[上一版回放](https://github.com/dahaideyu/MHQT/blob/3bd15b971b923dc240a4985a6fa3e45dd703afcf/docs/scene-combat/scene.webp) · 当前回放由 Godot 实际渲染，共 159 帧，7.95 秒，无声。下方第一轮截图来自本分支的 adbeff1。
 
 | 第一轮 | 本轮 |
 | --- | --- |
 | ![第一轮主城](scene-combat/city-pass1.jpg) | ![承天城](scene-combat/city.jpg) |
 | ![第一轮近战](scene-combat/contact-pass1.jpg) | ![近战](scene-combat/contact.jpg) |
 
-[Godot 运行记录](https://github.com/dahaideyu/MHQT/actions/runs/49946885538/job/153948712200) · Godot 4.7.2 .NET / Linux / OpenGL Compatibility / 固定 60 fps。截图使用离线合成战报和仓库实际资源。测试机用无损纹理导入以缩短执行时间，未载入未使用的 3D 资源目录。Windows Forward+ 渲染和线上交互尚未验证。
+[Godot 运行记录](https://github.com/dahaideyu/MHQT/actions/runs/50009232422/job/154154303651) · Godot 4.7.2 .NET / Linux / OpenGL Compatibility / 固定 60 fps。截图使用离线合成战报和仓库实际资源。测试机用无损纹理导入以缩短执行时间，未载入未使用的 3D 资源目录。Windows Forward+ 渲染和线上交互尚未验证。
 
 [移动截图](scene-combat/stride.jpg) · [连击截图](scene-combat/combo.jpg)
+
+## 动作检查
+
+![队伍站位](scene-combat/formation.jpg)
+
+| 蓄力 | 接触 |
+| --- | --- |
+| ![铁无锋举剑](scene-combat/raise.jpg) | ![剑尖接触](scene-combat/contact.jpg) |
+| ![钥青锁甩链](scene-combat/chain-raise.jpg) | ![链刃接触](scene-combat/chain-contact.jpg) |
+
+[下劈](scene-combat/swing.jpg) · [收招](scene-combat/follow.jpg)
+
+美术以项目原有角色为参考生成。每套序列分两行，每行四格。重剑和链刃各有自己的脚底、身体支点及武器尖端坐标。攻击从第 1 格开始，在第 5 格结算画面上的命中。此时翼滑螟的受击动画应从第 1 格开始。设定的攻击距离系数分别为 0.435 和 0.47，乘以双方身高之和。未适配的其他角色沿用原来的表现路径。
+
+固定 60 帧回放时，测试逐帧记录三套动作的格号。三个掩码均为 `FF` 才表示每套 8 格都出现过。同时检查两次接触时武器末端投影是否进入目标躯干附近、伤害时点、连击和归位。这个检查不替代逐像素碰撞检测。武器坐标来自当前图集，替换美术时请同步检查 `SpriteAnimator.cs` 中的支点和 `BladePoint`。
 
 ## 离线复现
 
@@ -40,6 +55,9 @@ godot --fixed-fps 60 scenes/SceneCombatTest.tscn
 | 06_combo | 第二次伤害前攻击者仍在近处 |
 | 07_cast | 远程技能从本方站位释放 |
 | 08_home | 道具治疗后角色回到原点 |
+| 09_raise、10_swing、11_follow | 举剑、挥下及收招 |
+| 12_chain_raise、13_chain_contact | 链刃蓄力、命中 |
+| 14_formation | 后排和中排的中心水平间距应大于一条生命值条的投影宽度 |
 
 如果需要录制动作，请将环境变量 `MHQT_REVIEW_DIR` 指向一个新的空目录。图形模式下测试会每三帧写一张 JPEG，固定 60 帧运行对应每秒 20 张。请勿指向已存有同名序列的目录。常规游戏不读取此变量。
 
