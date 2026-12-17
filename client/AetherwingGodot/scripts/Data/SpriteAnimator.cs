@@ -14,6 +14,39 @@ namespace Aetherwing.Godot.Data
         private string _state;
         private bool _sheet;
         private Vector2 _anchor;
+        public bool FacingLeft { get; private set; }
+
+        // Three authored sheets have one four-frame cycle per facing. The
+        // others are frontal eight-frame cycles; never flip equipment mid-loop.
+        private bool Directional => _appearance is "app_class_tiewufeng" or
+            "app_class_yaoqingsuo" or "app_class_panlingyu";
+
+        public void Face(bool left)
+        {
+            FacingLeft = left;
+            if (_state == "walk" && _sheet)
+            {
+                FlipH = false;
+                SetStep();
+                return;
+            }
+            bool drawnLeft = !_sheet && _appearance is ("app_class_tiewufeng" or
+                "app_class_panlingyu" or "app_class_haiguanlan" or "app_class_fentianjin" or
+                "app_class_yanbudong" or "app_class_tianxuanji" or "app_class_luochaoyin");
+            FlipH = left != drawnLeft;
+        }
+
+        private void SetStep()
+        {
+            if (!Directional)
+            {
+                Frame = (int)(_phase * Count);
+                return;
+            }
+            bool firstRowLeft = _appearance == "app_class_tiewufeng";
+            int row = FacingLeft == firstRowLeft ? 0 : 1;
+            Frame = row * Columns + (int)(_phase * Columns);
+        }
 
         public void Setup(string appearanceId, Texture2D fallbackTex, float height)
         {
@@ -49,15 +82,16 @@ namespace Aetherwing.Godot.Data
             Texture = sheet ?? _portrait;
             SpriteFootprint.Anchor(this, _height);
             _anchor = Offset;
+            Face(FacingLeft);
         }
 
         public void AdvanceWalk(float metres)
         {
             if (_state != "walk") return;
-            // One loop per two strides. A short final step advances only its own fraction.
-            _phase = (_phase + metres / (1.95f * _height)) % 1.0;
-            if (_sheet) Frame = (int)(_phase * Count);
-            else Offset = _anchor + Vector2.Up * (-0.024f * _height * Mathf.Abs(Mathf.Sin((float)_phase * Mathf.Tau)) / PixelSize);
+            // A short final step advances only its own fraction.
+            _phase = (_phase + metres / ((Directional ? 1.2f : 1.95f) * _height)) % 1.0;
+            if (_sheet) SetStep();
+            else Offset = _anchor + Vector2.Down * (0.024f * _height * Mathf.Abs(Mathf.Sin((float)_phase * Mathf.Tau)) / PixelSize);
         }
 
         public void SeekPose(float progress)

@@ -201,7 +201,7 @@ namespace Aetherwing.Godot.Battle
                 _sprite = new SpriteAnimator { Name = "Body" };
                 AddChild(_sprite);
                 _sprite.Setup(visualId, tex, BodyHeight * 0.87f);
-                _sprite.FlipH = data.team == 1; // 敌方朝向我方
+                _sprite.Face(data.team == 1); // 敌方朝向我方
                 _body = _sprite;
             }
 
@@ -305,6 +305,7 @@ namespace Aetherwing.Godot.Battle
             var start = Position;
             float length = start.DistanceTo(destination);
             if (length < 0.01f) return;
+            _sprite?.Face(destination.X < start.X);
             _sprite?.Play("walk");
             var tween = CreateTween();
             tween.TweenMethod(Callable.From<float>(t =>
@@ -365,6 +366,7 @@ namespace Aetherwing.Godot.Battle
                 await ToSignal(finish, Tween.SignalName.Finished);
             }
             await Travel(_basePos, 0.21);
+            _sprite?.Face(Team == 1);
             _sprite?.Play("idle");
         }
 

@@ -107,7 +107,7 @@ namespace Aetherwing.Godot.Map
         public void SetSpriteAnimator(Data.SpriteAnimator anim)
         {
             if (anim != null && _spriteAnim != null && IsInstanceValid(_spriteAnim))
-                anim.FlipH = _spriteAnim.FlipH;
+                anim.Face(_spriteAnim.FacingLeft);
             _spriteAnim = anim;
             _spriteAnim?.Play(_moving && !_mounted ? "walk" : "idle");
         }
@@ -141,7 +141,7 @@ namespace Aetherwing.Godot.Map
                     GlobalPosition = pos + to.Normalized() * step;
                     if (_spriteAnim != null)
                     {
-                        if (Mathf.Abs(to.X) > dist * 0.12f) _spriteAnim.FlipH = to.X < 0;
+                        if (Mathf.Abs(to.X) > dist * 0.12f) _spriteAnim.Face(to.X < 0);
                         _spriteAnim.AdvanceWalk(step);
                     }
 

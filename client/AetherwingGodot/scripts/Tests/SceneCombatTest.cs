@@ -55,11 +55,14 @@ namespace Aetherwing.Godot.Tests
                 await Capture("01_city");
                 player.MoveTo(new Vector3(-3, 0, -12));
                 await Frames(18);
-                Check(sprite.FlipH && sprite.Hframes == 4 && sprite.Frame > 0, "Walk did not advance");
+                Check(sprite.FacingLeft && sprite.Hframes == 4 && sprite.Frame is > 0 and < 4, "Walk did not advance");
                 await Capture("02_stride");
                 await Frames(65);
                 Check(player.Position.DistanceTo(new Vector3(-3, 0, -12)) < 0.2f, "Arrival");
                 await Capture("03_market");
+                player.MoveTo(new Vector3(0, 0, -12));
+                await Frames(8);
+                Check(!sprite.FacingLeft && sprite.Frame >= 4, "Wrong row for right-facing walk");
                 city.QueueFree();
                 await Frames(2);
                 await Replay();
