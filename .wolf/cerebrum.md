@@ -6,6 +6,8 @@
 
 ## User Preferences
 
+- [2026-12-17] For a visual pass, implement and verify a playable city and combat sample on an isolated branch before any wider rollout. Compare actual captures with identical fixtures.
+
 - **【2026-08-05 用户对"美不美"的判断标准：先看整体画面像不像一个真实场景，而不是单看某个元素】**——用户原话"那个绿色的草地和怪物打战实在太丑了"，落到实处是**五个独立问题叠在一起**：硬边矩形地台/地台不随生态/相机构图空/前后景一样锐利/尺度关系乱（宠物跟主角一样高、没影子）。**教训：这类"太丑了"的反馈不要只改被点名的那一个东西（草地贴图）**，要把整张画面当成一个作品逐条过；本轮真正让画面立住的其实是"空气雾 + 布景 + 体型分档 + 接触阴影"这几项，用户提到的"绿色草地"本身只是最显眼的症状。另外**用户是拿画面直觉说话，所以验收必须看图**——本轮改一版跑一次截图，前后迭代 7 轮才收敛，纯靠读代码推断"应该好看了"是不可能的。
 
 - **【2026-07-27】"继续"在"上一session末尾有已知失败/未完成任务"时的判断法（[[继续-无细节-按建议清单顺序]][[继续-推荐选项]]的第三种变体）**——新会话开局无任何用户消息内容，只有一句"继续"。做法：先读 memory.md 找最后一个 session 的最后几条记录，而不是问用户"继续什么"。本次命中的具体信号：上一 session 最后一条记录是"5个ground纹理重出图"5个 codex 进程全部因网络错误失败，且新 session 的 memory.md 只有空表头(未写入任何行)——说明上轮工作没完成就中断了。判断出"继续"=继续那个未完成/失败的任务，而不是开新任务，先做了网络连通性探测确认不是系统性故障后直接重试，一次性验证正确。**以后遇到"继续"且找不到会话内上下文时，固定流程：读 memory.md 尾部 → 找最后未完成/失败的动作 → 判断是否值得直接重试/接续 → 不确定再问**。
@@ -21,6 +23,8 @@
 - **【2026-07-20 用户方向性反馈（覆盖优先级）】** ①回合制战斗"不能操作"是当前最大问题——必须做成玩家可操控（选技能/选目标）才能体现玩法，纯回放模式被否定为长期形态；②3D 效果被判定为"很差"，2.5D 方向确认继续推进；③故事情节以 `docs/wuxingmen.doc`《五行门》小说为参考源展开。
 
 ## Key Learnings
+
+- [2026-12-17] Godot Sprite3D full billboards use camera up. Anchor the visible bottom via Offset in sprite pixels, not a world Y translation. SpriteAnimator uses two directional 4-cell rows for tiewufeng (left first), yaoqingsuo and panlingyu (right first). Keep the other nine frontal loops at eight cells. Battle reports can prefix a real attack with DOT. Gate only the first impact of each combo wave.
 
 - **【2026-08-17(续6) 美术资产覆盖全面清零里程碑】** 资产审计矩阵 203 条 manifest 全部专属无借用：classes12/pets12/morphs3/fashions3/items26/npcs25/monsters55（另有 Vfx34/ground6/ui_skin14/Sects6/Scenes10/UI2）。**两天内完成的量**：VFX 6→34、怪物专属 18→55、NPC 专属 10→25——全部走同一条验证过的管线（codex 批跑 Set-Location+5 并发+staging 幂等 → 灰底泛洪 alpha → 尺寸规整 → 行内/跨行重接 appearanceId → manifest 字节级插入+计数同步 → SHOW_MONSTERS 陈列+bbox 分格验收 → 单测 → dist）。**批处理三个小坑全在"字符串拼接"上**：todo 列表带 mob_ 前缀忘了去（正则按 bare 名匹配 0 命中）、SHOW_MONSTERS 前缀拼重（app_mob_mob_）、manifest 锚点把"块后逗号"当"数组结尾"——**批处理脚本里所有"名字→名字"的转换都要打印中间结果核一眼**，0 命中即失败不要静默继续。
 
@@ -305,6 +309,8 @@
 - **【2026-08-25 生成动画帧：给逐帧规格，别给形容词】** 12 张 walk sheet 里 3 张动作幅度不足，根因是提示词写着 "arms **gently** swinging, a **subtle** up-and-down bob"——模型忠实执行了形容词。把 ANIMATION 段换成**显式的逐帧关键姿势清单**（走路循环 8 帧：CONTACT/DOWN/PASSING/UP 各来一轮左右），配上可度量的措辞（"body bob at least 8% of body height"、"every consecutive frame must look CLEARLY DIFFERENT"），并在 NEG 里堵掉 static pose / identical repeated frames / narrow stride，幅度立刻从 7.2~8.5 跳到 23~32（同批其余 9 张是 12.7~22.0）。**代价要提前想到**：image_gen 是纯 text-to-image、没有参考图约束，**重掷必然带来形象漂移**——本轮 tiewufeng 动作最好(31.7)但发型从短乱发变成长马尾，作为 demo 默认角色最显眼，因此没采纳。**漂移是可以按住的**：manifest 的立绘 prompt 常常压根没写发型（tiewufeng 就没写），模型自然自由发挥。在角色描述里补 "IDENTITY LOCK — 必须逐帧保持不变: <发型措辞要带否定式，如 hair NEVER tied back and NEVER long>；<武器轮廓>"，再在 NEG 里堵掉具体漂移方向（ponytail, long hair, changed hairstyle），重掷即可既拿到大幅度动作又保住形象——tiewufeng 加锚点后 8.5→25.2 且发型贴回立绘，比原线上版本更准。**决策口径**：重出图前先想"这个角色玩家在多大尺寸下看"——屏幕 165px 高时头饰颜色几乎看不见(可接受)，发型轮廓一眼就能看出(必须锁)。见 [[bug-235]]。
 
 ## Do-Not-Repeat
+
+- [2026-12-17] Do not assume every 4x2 sheet is one eight-frame cycle or that a static portrait includes an attack pose. Check the source cells and both walking directions.
 
 - [2026-08-11] **用 edit 工具替换文件末尾最后一个方法时，newText 必须重新带上外层（类/命名空间）的闭合括号**——oldText 里含了方法体+`}`+类的`}`，若 newText 只到方法的`}`就收尾，会丢掉类的闭合`}`导致 CS1513 "应输入 }"。本次给 BattleEngineTests.cs 追加测试时踩过：补上末尾`}`才编译过。检查法：替换后读文件末尾确认缩进归零的`}`还在。
 - [2026-08-11] **改 BattleEngine 机制类逻辑后，"锁机制"的测试要写成确定性的，不要靠噪声大的 BalanceSim 判断机制是否生效**——BalanceSim 用 `HashCode.Combine` 做种子但 .NET 字符串哈希进程间随机加盐，同一代码两次跑具体格子胜率±5~10点正常抳动（见既有记录）。机制本身（如"快速单位一回合多行动几次""追加行动不重复跳DOT"）要写成 `[Fact]` 直接断言行动次数/事件计数，BalanceSim 只用于看"整体通胀/地板/异常格聚集"这类大跨度信号。

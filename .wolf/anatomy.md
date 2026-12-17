@@ -530,3 +530,19 @@
 
 - app_class_yaoqingsuo_walk.png — Generated Yaoqingsuo 8-frame walk-cycle sprite sheet, 2048x1024 PNG.
 - app_class_tiewufeng_walk.png — Generated Tiewufeng 8-frame walk-cycle sprite sheet, 2048x1024 PNG.
+
+## Godot scene review (2026-12-17)
+
+- client/AetherwingGodot/scripts/Data/SpriteAnimator.cs — shared distance and impact driven presentation for 2D world and battle units.
+- client/AetherwingGodot/scripts/Data/SpriteFootprint.cs — shared cached visible texture bounds, ground pivot and soft shadows.
+- client/AetherwingGodot/scripts/Tests/SceneCombatTest.cs — offline city and battle replay assertions and render captures.
+- client/AetherwingGodot/scenes/SceneCombatTest.tscn — run with --fixed-fps 60, no server.
+- docs/SceneCombatReview.md — scope, review instructions and asset format for the scene and combat sample.
+- docs/scene-combat/city-pass1.jpg — Godot offline fixture capture.
+- docs/scene-combat/contact-pass1.jpg — Godot offline fixture capture.
+- docs/scene-combat/city.jpg — Godot offline fixture capture.
+- docs/scene-combat/contact.jpg — Godot offline fixture capture.
+- docs/scene-combat/stride.jpg — Godot offline fixture capture.
+- docs/scene-combat/combo.jpg — Godot offline fixture capture.
+- docs/scene-combat/scene.webp — Godot offline fixture capture.
+- client/AetherwingGodot/shaders/chengtian_court.gdshader — world-space courtyard paving, inlays, grass and exit paths.

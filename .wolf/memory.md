@@ -2140,3 +2140,14 @@
 | 17:23 | 重出 3 张动作弱的 walk sheet（提示词换成 8 关键姿势规格） | tools/anim/build_walk_prompts.py, prompts/*.txt, art/Classes/{panlingyu,yaoqingsuo}_walk.png | panlingyu 7.2→25.1、yaoqingsuo 8.1→23.1 已上线；tiewufeng 31.7 但发型漂移未采纳 | ~20000 |
 | 17:30 | Generated requested Tiewufeng walk sprite sheet and copied final asset | client/AetherwingGodot/art/_staging/app_class_tiewufeng_walk.png | completed, 2048x1024 PNG | ~200 |
 | 20:20 | tiewufeng 加 IDENTITY LOCK 重掷并采纳 | tools/anim/prompts/app_class_tiewufeng_walk.txt, art/Classes/app_class_tiewufeng_walk.png | 8.5→25.2 且发型贴回立绘；12/12 全部通过质检 | ~8000 |
+
+## 2026-12-17 / Godot scene and combat sample
+
+| Time | Action | Files | Outcome | Tokens |
+|---|---|---|---|---|
+| 08:38 | Grounding and timed impact | Map, Battle, Data | Added a shared sprite pivot, softened occlusion and separated contact from recoil | ~8500 |
+| 08:45 | Checked all 12 walk sheets | SpriteAnimator.cs | Three have opposite facing rows | ~2200 |
+| 08:50 | Inspected captures and refined the gate, paths and silhouettes | chengtian_court.gdshader, BattleUnitView.cs | Replaced the flat stone field with a garden court and cleared the attacking nameplate | ~3000 |
+| 08:54 | Adjusted combat overlay lanes | BattleHud.cs, DamagePopup.cs | Stopped overlapping damage and combo text | ~800 |
+| 09:06 | Review and verification | SceneCombatTest, docs/SceneCombatReview.md | City walk, contact, combo, cast and recovery passed in the offline Godot fixture. Local host unavailable. | ~2400 |
+| 09:06 | Offline capture | SceneCombatTest.cs | Sampled one frame in three after the full-resolution movie export timed out. Retired the temporary branch workflow. | ~900 |

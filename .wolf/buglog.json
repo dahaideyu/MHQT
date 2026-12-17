@@ -4025,5 +4025,125 @@
     "related_bugs": [],
     "occurrences": 1,
     "last_seen": "2026-08-25T20:20:22"
+  },
+  {
+    "id": "bug-236",
+    "timestamp": "2026-12-17T09:06:22+08:00",
+    "error_message": "场景跟贴的物体不搭配",
+    "file": "MapBootstrap.cs, MapDecorator.cs, SpriteFootprint.cs",
+    "root_cause": "Projected centers and full canvas heights displaced visible contact points. Animated bob overwrote the NPC offset.",
+    "fix": "Anchor by alpha bounds, keep ground shadows and fade tall foreground sprites over the player.",
+    "tags": [
+      "map",
+      "billboard"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-12-17T09:06:22+08:00"
+  },
+  {
+    "id": "bug-237",
+    "timestamp": "2026-12-17T09:06:22+08:00",
+    "error_message": "人物不协调，攻击动画和动作，不匹配",
+    "file": "BattleDirector.cs, BattleUnitView.cs, SpriteAnimator.cs, PlayerController.cs",
+    "root_cause": "The 2D route skipped AnimationPlayer, applied damage on the first tick and treated opposing walk directions as one loop.",
+    "fix": "Use distance-driven directional frames, wait for contact before impact and recover separately. Dedicated attack sheets are optional.",
+    "tags": [
+      "combat",
+      "walk"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-12-17T09:06:22+08:00"
+  },
+  {
+    "id": "bug-238",
+    "timestamp": "2026-12-17T09:06:22+08:00",
+    "error_message": "CreateProcessSecurityEnvironment failed (HRESULT = 0x80070002)",
+    "file": "development environment",
+    "root_cause": "Local process launch stopped before invoking Godot. The host cause remains unknown.",
+    "fix": "Used the connected repository and an isolated branch runner. Local runtime was not changed.",
+    "tags": [
+      "environment",
+      "validation"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-12-17T09:06:22+08:00"
+  },
+  {
+    "id": "bug-239",
+    "timestamp": "2026-12-17T09:06:22+08:00",
+    "error_message": "Overlapping nameplates and attack feedback in the first offline capture",
+    "file": "BattleHud.cs, BattleUnitView.cs, DamagePopup.cs",
+    "root_cause": "The HUD followed the attacker into the target and several messages occupied the same vertical band.",
+    "fix": "Move chain text to a separate band, hide travelling labels and fade numbers and outlines together.",
+    "tags": [
+      "godot",
+      "review"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-12-17T09:06:22+08:00"
+  },
+  {
+    "id": "bug-240",
+    "timestamp": "2026-12-17T09:06:22+08:00",
+    "error_message": "The city screenshot shows a uniform stone field with an unrelated skyline.",
+    "file": "MapBootstrap.cs, MapDecorator.cs, BiomeLibrary.cs, chengtian_court.gdshader",
+    "root_cause": "A single repeating ground material offered no route cues. The camera revealed the west-style castle backdrop behind a tiled gate.",
+    "fix": "Frame the courtyard, shade paths and gardens using world coordinates and select the existing city-wall backdrop.",
+    "tags": [
+      "godot",
+      "review"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-12-17T09:06:22+08:00"
+  },
+  {
+    "id": "bug-241",
+    "timestamp": "2026-12-17T09:06:22+08:00",
+    "error_message": "No audio hardware in the offscreen test runner",
+    "file": "SceneCombatTest.tscn",
+    "root_cause": "The Linux test machine has no sound device.",
+    "fix": "Use the dummy audio driver for silent rendering only.",
+    "tags": [
+      "godot",
+      "review"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-12-17T09:06:22+08:00"
+  },
+  {
+    "id": "bug-242",
+    "timestamp": "2026-12-17T09:06:29+08:00",
+    "error_message": "SceneCombatTest exceeded the 240 second render timeout after the cast frame",
+    "file": "SceneCombatTest.cs / validation environment",
+    "root_cause": "Movie Maker selected 1600x900 despite the requested review size. Full-resolution PNG output on a software renderer exceeded the recording budget.",
+    "fix": "Use the test-only MHQT_REVIEW_DIR option to sample every third rendered frame at 60 fps and export the 20 fps preview separately.",
+    "tags": [
+      "testing",
+      "workflow"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-12-17T09:06:29+08:00"
+  },
+  {
+    "id": "bug-243",
+    "timestamp": "2026-12-17T09:06:29+08:00",
+    "error_message": "Repository write failed with 403 before the connection was installed",
+    "file": "SceneCombatTest.cs / validation environment",
+    "root_cause": "The GitHub integration did not yet have a usable repository installation.",
+    "fix": "After installation, created and verified an isolated branch. No change to main.",
+    "tags": [
+      "testing",
+      "workflow"
+    ],
+    "related_bugs": [],
+    "occurrences": 1,
+    "last_seen": "2026-12-17T09:06:29+08:00"
   }
 ]
