@@ -35,10 +35,37 @@ namespace Aetherwing.Godot.Tests
             GD.Print("[SceneCombat] ", ProjectSettings.GlobalizePath(file));
         }
 
+        // Optional 20 fps review sequence. Sample rendered frames without entering
+        // Movie Maker mode, which forces the full project resolution on CI.
+        private string _captureDir;
+        private int _rendered;
+
+        private void SaveFrame()
+        {
+            if (_rendered++ % 3 != 0) return;
+            using var image = GetViewport().GetTexture().GetImage();
+            var file = System.IO.Path.Combine(_captureDir, $"frame_{(_rendered - 1) / 3:D4}.jpg");
+            if (image == null || image.SaveJpg(file, 0.94f) != Error.Ok)
+            {
+                GD.PrintErr("[SceneCombat] Could not save ", file);
+                GetTree().Quit(1);
+            }
+        }
+
+        public override void _ExitTree()
+        {
+            if (!string.IsNullOrEmpty(_captureDir)) RenderingServer.FramePostDraw -= SaveFrame;
+        }
+
         public override async void _Ready()
         {
             try
             {
+                if (DisplayServer.GetName() != "headless")
+                {
+                    _captureDir = OS.GetEnvironment("MHQT_REVIEW_DIR");
+                    if (!string.IsNullOrEmpty(_captureDir)) RenderingServer.FramePostDraw += SaveFrame;
+                }
                 await Frames(2);
                 GameManager.Instance.Session.Character = new CharacterDetail
                 {

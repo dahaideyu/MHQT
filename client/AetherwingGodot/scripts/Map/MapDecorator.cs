@@ -109,7 +109,7 @@ namespace Aetherwing.Godot.Map
             ("zhucheng/dashu_zhucheng_01_01",        7f, -21f, 6.4f, 0f),
             ("taohuashu_jiaowai_D01",              -12f, -17.6f, 7.2f, 0f),
             ("taohuashu_jiaowai_D01",                11.8f, -12.5f, 5.6f, 0f),
-            ("zhucheng/shuichi_zhucheng_01",         -9.7f, -11.8f, 3.85f, 0f),
+            ("zhucheng/shuichi_zhucheng_01",         -8.9f, -12.75f, 3.35f, 0f),
             ("zhucheng/huatan_zhucheng_01",        -5.8f, -12.8f, 1.8f, 0f),
             ("zhucheng/huatan_zhucheng_01",         5.8f, -12.8f, 1.8f, 0f),
             ("taohuashu_jiaowai_D01",               -15f, -6.5f, 7.5f, 0f),
