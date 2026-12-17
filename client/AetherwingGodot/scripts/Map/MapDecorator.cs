@@ -392,7 +392,15 @@ namespace Aetherwing.Godot.Map
             {
                 var tex = ResourceLoader.Load<Texture2D>(q2dPath);
                 var sprite = Data.SpriteLoader.CreateWorldSprite(parent, tex, height);
-                sprite.Position = new Vector3(x, height / 2f, z); // Centered 精灵，半高上移让底边贴地
+                sprite.Position = new Vector3(x, 0, z);
+                float visibleHeight = height * 0.84f;
+                float width = Data.SpriteFootprint.Anchor(sprite, visibleHeight);
+                if (parent is MapBootstrap map)
+                {
+                    float footprint = Mathf.Clamp(width * 0.82f, height * 0.25f, height * 1.35f);
+                    Data.SpriteFootprint.AddContact(parent, sprite.Position, footprint, 0.31f);
+                    if (visibleHeight >= 1.5f) map.TrackForeground(sprite, width, visibleHeight);
+                }
                 return true;
             }
 

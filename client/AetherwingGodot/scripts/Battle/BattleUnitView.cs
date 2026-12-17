@@ -1,4 +1,5 @@
 using Godot;
+using System.Threading.Tasks;
 using Aetherwing.Godot.Data;
 
 namespace Aetherwing.Godot.Battle
@@ -17,8 +18,9 @@ namespace Aetherwing.Godot.Battle
         public int Team { get; private set; }
 
         private int _hp, _maxHp;
+        internal int CurrentHp => _hp;
         private Node3D _body;          // 3D 模型或 2D 立绘的根
-        private Sprite3D _sprite;      // 2D 立绘时非空（FlipH/死亡渐隐用）
+        private SpriteAnimator _sprite;      // 2D 立绘时非空（FlipH/死亡渐隐用）
         private AnimationPlayer _anim; // 3D 模型时非空
         private string _idleClip, _attackClip, _hitClip, _deadClip;
         private Sprite3D _hpFill;
@@ -184,17 +186,21 @@ namespace Aetherwing.Godot.Battle
             else
             {
                 // ② 2D 立绘回退
-                var tex = SpriteLoader.LoadAppearance(data.appearanceId);
+                string visualId = data.appearanceId;
+                var tex = SpriteLoader.LoadAppearance(visualId);
                 if (tex == null && data.unitId != null && data.unitId.StartsWith("c_"))
                 {
                     // 玩家单位时装美术缺失 → 回退职业立绘
                     var ch = Core.GameManager.Instance?.Session?.Character;
                     if (ch != null && ConfigLoader.Classes.TryGetValue(ch.classId, out var cls))
-                        tex = SpriteLoader.LoadAppearance(cls.appearanceId);
+                    {
+                        visualId = cls.appearanceId;
+                        tex = SpriteLoader.LoadAppearance(visualId);
+                    }
                 }
-                _sprite = SpriteLoader.CreateWorldSprite(this, tex, BodyHeight);
-                _sprite.Name = "Body";
-                _sprite.Position = new Vector3(0, CenterY, 0);
+                _sprite = new SpriteAnimator { Name = "Body" };
+                AddChild(_sprite);
+                _sprite.Setup(visualId, tex, BodyHeight * 0.87f);
                 _sprite.FlipH = data.team == 1; // 敌方朝向我方
                 _body = _sprite;
             }
@@ -292,14 +298,75 @@ namespace Aetherwing.Godot.Battle
             if (_idleClip != null && clip != _deadClip) _anim.Queue(_idleClip);
         }
 
-        public void PlayAttackPose()
+        // The ground root follows the approach. Only the visual recoils, so a hit
+        // cannot drag the shadow, HUD or an in-progress action back to formation.
+        private async Task Travel(Vector3 destination, double seconds)
         {
-            float dir = Team == 0 ? 1f : -1f;
-            Position = _basePos + new Vector3(dir * 0.8f, 0, 0);
-            PlayClip(_attackClip);
+            var start = Position;
+            float length = start.DistanceTo(destination);
+            if (length < 0.01f) return;
+            _sprite?.Play("walk");
+            var tween = CreateTween();
+            tween.TweenMethod(Callable.From<float>(t =>
+            {
+                var next = start.Lerp(destination, t);
+                _sprite?.AdvanceWalk(Position.DistanceTo(next));
+                Position = next;
+            }), 0f, 1f, seconds).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+            await ToSignal(tween, Tween.SignalName.Finished);
         }
 
-        public void ResetPose() => Position = _basePos;
+        // The fifth cell (index 4 of 8) is contact. Never let a long frame
+        // skip it: the director awaits this method before consuming Damage.
+        public async Task Strike(BattleUnitView target, bool close, bool repeat)
+        {
+            if (IsDead) return;
+            float facing = Team == 0 ? 1f : -1f;
+            Vector3 direction = Vector3.Right * facing;
+            if (close)
+            {
+                var delta = target._basePos - _basePos;
+                direction = delta.Normalized();
+                float reach = Mathf.Min(delta.Length(), (BodyHeight + target.BodyHeight) * 0.31f);
+                var contact = target._basePos - direction * reach;
+                var ready = contact - direction * 0.38f;
+                if (!repeat)
+                    await Travel(ready, Mathf.Clamp(_basePos.DistanceTo(ready) / 31f, 0.16f, 0.32f));
+            }
+            var from = Position;
+            var windup = from - direction * (close ? 0.17f : 0.10f);
+            var end = close && !repeat ? from + direction * 0.38f : from;
+            _sprite?.Play(close ? "attack" : "cast");
+            PlayClip(_attackClip);
+            var tween = CreateTween();
+            tween.TweenMethod(Callable.From<float>(t =>
+            {
+                Position = from.Lerp(windup, t);
+                _sprite?.SeekPose(t * 0.25f);
+            }), 0f, 1f, repeat ? 0.045 : 0.12).SetTrans(Tween.TransitionType.Sine);
+            System.Action<float> sweep = null;
+            tween.TweenCallback(Callable.From(() => { sweep = VfxPlayer.MakeTrail(this, target, close); }));
+            tween.TweenMethod(Callable.From<float>(t =>
+            {
+                Position = windup.Lerp(end, t);
+                sweep?.Invoke(t);
+                _sprite?.SeekPose(0.25f + t * 0.25f);
+            }), 0f, 1f, repeat ? 0.065 : 0.11).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+            await ToSignal(tween, Tween.SignalName.Finished);
+        }
+
+        public async Task Recover()
+        {
+            if (IsDead) return;
+            if (_sprite != null)
+            {
+                var finish = CreateTween();
+                finish.TweenMethod(Callable.From<float>(_sprite.SeekPose), 0.5f, 1f, 0.10);
+                await ToSignal(finish, Tween.SignalName.Finished);
+            }
+            await Travel(_basePos, 0.21);
+            _sprite?.Play("idle");
+        }
 
         public void ApplyDamage(int amount, bool isCrit, bool isDot = false)
         {
@@ -307,8 +374,7 @@ namespace Aetherwing.Godot.Battle
             UpdateBar();
             DamagePopup.Spawn(GetParent(), GlobalPosition + Vector3.Up * (BodyHeight - 0.4f),amount.ToString(),
                 isCrit ? DamagePopup.Style.Crit : isDot ? DamagePopup.Style.Dot : DamagePopup.Style.Normal);
-            HitShake();
-            if (!isDot) PlayClip(_hitClip);
+            HitReact(isDot);
         }
 
         public void ApplyHeal(int amount)
@@ -351,6 +417,7 @@ namespace Aetherwing.Godot.Battle
                 _anim.Play(_deadClip, customBlend: 0.1); // 死亡动画停在末帧（不接待机）
                 return;
             }
+            if (_sprite == null) { _body.Visible = false; return; }
             var t = CreateTween();
             t.SetParallel(true);
             t.TweenProperty(_sprite, "scale", _sprite.Scale * 0.35f, 0.4);
@@ -361,16 +428,29 @@ namespace Aetherwing.Godot.Battle
         private void UpdateBar() =>
             _hpFill.Scale = new Vector3(_barWidth * ((float)_hp / _maxHp), 0.16f, 1);
 
-        private void HitShake()
+        private void HitReact(bool dot)
         {
-            var origin = _basePos;
-            var t = CreateTween();
-            for (int i = 0; i < 4; i++)
+            if (IsDead) return;
+            var origin = _body.Position;
+            if (!dot)
             {
-                var off = new Vector3((float)GD.RandRange(-0.12, 0.12), 0, (float)GD.RandRange(-0.12, 0.12));
-                t.TweenProperty(this, "position", origin + off, 0.03);
+                var t = CreateTween();
+                var push = Vector3.Right * (Team == 0 ? -0.19f : 0.19f);
+                t.TweenProperty(_body, "position", origin + push, 0.045).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+                t.TweenProperty(_body, "position", origin, 0.105).SetTrans(Tween.TransitionType.Sine);
+                PlayClip(_hitClip);
             }
-            t.TweenProperty(this, "position", origin, 0.03);
+            if (_sprite == null) return;
+            if (!dot)
+            {
+                _sprite.Play("hit");
+                var reaction = CreateTween();
+                reaction.TweenMethod(Callable.From<float>(_sprite.SeekPose), 0f, 1f, 0.14);
+                reaction.TweenCallback(Callable.From(() => { if (!IsDead) _sprite.Play("idle"); }));
+            }
+            var tint = _sprite.Modulate;
+            _sprite.Modulate = tint * (dot ? new Color(0.8f, 1.15f, 0.7f) : new Color(1.5f, 0.8f, 0.65f));
+            CreateTween().TweenProperty(_sprite, "modulate", tint, 0.13);
         }
 
         /// <summary>变异染色：把模型全部表面材质乘上五行色（tsm 材质是 Unshaded + 贴图，乘色即变调）。</summary>

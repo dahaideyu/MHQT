@@ -130,7 +130,7 @@ namespace Aetherwing.Godot.Data
         }
 
         private static Texture2D _fallback;
-        private static Texture2D Fallback()
+        internal static Texture2D Fallback()
         {
             if (_fallback != null) return _fallback;
             var img = Image.CreateEmpty(2, 2, false, Image.Format.Rgba8);

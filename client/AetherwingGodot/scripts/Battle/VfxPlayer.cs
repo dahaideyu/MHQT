@@ -17,6 +17,53 @@ namespace Aetherwing.Godot.Battle
         private float _baseSize;
         private float _t;
 
+        // A short tapered sweep connects the leading hand to the contact point.
+        // Sample it on the attack tween, not on a separate timer.
+        internal static System.Action<float> MakeTrail(BattleUnitView actor, BattleUnitView target, bool close)
+        {
+            var camera = actor.GetViewport().GetCamera3D();
+            if (camera == null || target == null || target == actor) return null;
+            var start = camera.UnprojectPosition(actor.GlobalPosition + Vector3.Up * actor.CenterY);
+            var end = camera.UnprojectPosition(target.GlobalPosition + Vector3.Up * target.CenterY);
+            var delta = end - start;
+            float length = delta.Length();
+            if (length < 2) return null;
+            var normal = new Vector2(delta.Y, -delta.X).Normalized();
+            if (normal.Y > 0) normal = -normal;
+            var bend = normal * Mathf.Min(length * (close ? 0.65f : 0.12f), 110f);
+            var color = close ? new Color(1, 0.82f, 0.47f) :
+                actor.Team == target.Team ? new Color(0.49f, 1, 0.76f) : new Color(0.46f, 0.86f, 1);
+            var ramp = new Gradient();
+            ramp.SetColor(0, new Color(color.R, color.G, color.B, 0));
+            ramp.SetColor(1, Colors.White);
+            ramp.AddPoint(0.68f, color);
+            var width = new Curve();
+            width.AddPoint(Vector2.Zero);
+            width.AddPoint(new Vector2(0.82f, 1));
+            width.AddPoint(new Vector2(1, 0.22f));
+            var line = new Line2D
+            {
+                Width = Mathf.Clamp(length * 0.08f, 5f, 14f),
+                Gradient = ramp, WidthCurve = width, Antialiased = true
+            };
+            actor.AddChild(line);
+            for (int i = 0; i <= 12; ++i) line.AddPoint(start);
+            return progress =>
+            {
+                for (int i = 0; i <= 12; ++i)
+                {
+                    float u = Mathf.Lerp(Mathf.Max(0, progress - 0.58f), progress, i / 12f);
+                    line.SetPointPosition(i, start + delta * u + bend * (4 * u * (1 - u)));
+                }
+                if (progress >= 1f)
+                {
+                    var fade = line.CreateTween();
+                    fade.TweenProperty(line, "modulate:a", 0f, 0.085);
+                    fade.TweenCallback(Callable.From(line.QueueFree));
+                }
+            };
+        }
+
         public static void SpawnForSkill(Node parent, Vector3 worldPos, SkillConfig skill) =>
             Spawn(parent, worldPos, ResolveVfx(skill));
 

@@ -11,7 +11,7 @@ namespace Aetherwing.Godot.Battle
     /// </summary>
     public partial class BattleDirector : Node3D
     {
-        public float ActionInterval = 0.55f;
+        public float ActionInterval = 0.19f;
         public float HitInterval = 0.18f;
 
         private readonly Dictionary<string, BattleUnitView> _views = new Dictionary<string, BattleUnitView>();
@@ -448,14 +448,30 @@ namespace Aetherwing.Godot.Battle
             if (action.skillId != null) ConfigLoader.Skills.TryGetValue(action.skillId, out skill);
             if (skill != null) _hud.ShowSkillBanner(actor.UnitName, skill.name);
 
-            // 嗑药/逃跑不是出手，不摆攻击姿势
-            bool nonCombat = action.events != null && action.events.Exists(
-                e => e.type == BattleEventTypes.ItemUse || e.type == BattleEventTypes.Flee);
-            if (!nonCombat) actor.PlayAttackPose();
+            if (action.events == null) return;
+            bool utility = action.events.Exists(e => e.type is BattleEventTypes.ItemUse or BattleEventTypes.Flee);
+            bool performed = false;
+            int combo = 0;
 
             foreach (var ev in action.events)
             {
                 _views.TryGetValue(ev.targetId ?? "", out var target);
+
+                // The server can prefix an ordinary turn with poison/expiry events.
+                // Start only at the first actionable event, once per combo wave.
+                bool nextWave = ev.type == BattleEventTypes.Combo && ev.value > combo;
+                bool impact = ev.type is BattleEventTypes.Damage or BattleEventTypes.Heal
+                    or BattleEventTypes.Combo or BattleEventTypes.Summon ||
+                    (skill != null && ev.type is (BattleEventTypes.BuffApply or BattleEventTypes.Cleanse));
+                if (!utility && !actor.IsDead && impact && (!performed || nextWave))
+                {
+                    bool close = target != null && target.Team != actor.Team &&
+                        (ev.type is BattleEventTypes.Damage or BattleEventTypes.Combo) &&
+                        (string.IsNullOrEmpty(action.skillId) || IsContactSkill(skill));
+                    await actor.Strike(target, close, performed);
+                    performed = true;
+                    if (nextWave) combo = ev.value;
+                }
 
                 switch (ev.type)
                 {
@@ -546,8 +562,14 @@ namespace Aetherwing.Godot.Battle
                 }
             }
 
-            actor.ResetPose();
+            if (performed) await actor.Recover();
         }
+
+        internal static bool IsContactSkill(SkillConfig skill) =>
+            skill?.targetType == "enemy_single" && skill.vfx is
+                ("vfx_slash" or "vfx_triplestab" or "vfx_armorbreak" or
+                 "vfx_golemsmash" or "vfx_shadowstrike" or "vfx_spiritclaw" or
+                 "vfx_peck" or "vfx_hawkdive" or "vfx_bite");
 
         /// <summary>Crit 事件总是紧跟在它对应的 Damage 事件之后。</summary>
         private static bool HasFollowingCrit(List<ReportEvent> events, ReportEvent dmg)

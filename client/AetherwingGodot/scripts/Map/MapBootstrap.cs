@@ -16,6 +16,46 @@ namespace Aetherwing.Godot.Map
 
         private PlayerController _player;
         private string _playerAppearance;
+        private CameraRig _camera;
+        private readonly System.Collections.Generic.List<(Label3D Label, float Height)> _labels = new();
+        private readonly System.Collections.Generic.List<(Sprite3D Sprite, float Width, float Height)> _foreground = new();
+
+        internal void TrackForeground(Sprite3D sprite, float width, float height) =>
+            _foreground.Add((sprite, width, height));
+
+        public override void _Process(double delta)
+        {
+            if (_camera == null || _player == null) return;
+            foreach (var (label, height) in _labels)
+            {
+                float lift = label.GetParent() == _player && _player.IsMounted ? _player.MountHoverHeight : 0;
+                label.Position = _camera.GlobalBasis.Y * height + Vector3.Up * lift;
+            }
+            var feet = _player.GlobalPosition;
+            var focus = feet + _camera.GlobalBasis.Y * (_player.IsMounted ? 1.65f : 0.95f);
+            var screen = _camera.UnprojectPosition(focus);
+            float playerDepth = _camera.ToLocal(feet).Z;
+            foreach (var (sprite, width, height) in _foreground)
+            {
+                var pos = sprite.GlobalPosition;
+                bool blocked = false;
+                if (!_camera.IsPositionBehind(pos) && _camera.ToLocal(pos).Z > playerDepth)
+                {
+                    var bottom = _camera.UnprojectPosition(pos);
+                    var top = _camera.UnprojectPosition(pos + _camera.GlobalBasis.Y * height);
+                    float halfWidth = (bottom.Y - top.Y) * 0.5f * width / height;
+                    blocked = screen.Y >= top.Y && screen.Y <= bottom.Y &&
+                              Mathf.Abs(screen.X - bottom.X) < halfWidth;
+                }
+                var color = sprite.Modulate;
+                float alpha = Mathf.MoveToward(color.A, blocked ? 0.28f : 1f, (float)delta * 5f);
+                if (alpha == color.A) continue;
+                // Alpha scissor would discard the entire silhouette below the threshold.
+                sprite.AlphaCut = alpha < 1f ? SpriteBase3D.AlphaCutMode.Disabled : SpriteBase3D.AlphaCutMode.Discard;
+                color.A = alpha;
+                sprite.Modulate = color;
+            }
+        }
 
         public override void _Ready()
         {
@@ -30,7 +70,7 @@ namespace Aetherwing.Godot.Map
             BuildPortals(map);
 
             var player = BuildPlayer(map);
-            var cam = BuildCamera(player);
+            _camera = BuildCamera(player);
 
             // 暗雷追踪器：仅野外且启用暗雷的地图挂载
             if (map.mapType == "field" && map.encounter is { enabled: true })
@@ -150,8 +190,9 @@ namespace Aetherwing.Godot.Map
                 {
                     var anim = new Data.SpriteAnimator();
                     body.AddChild(anim);
-                    anim.Setup(npc.appearanceId, Data.SpriteLoader.LoadAppearance(npc.appearanceId), 2.2f);
-                    anim.Position = new Vector3(0, 0.1f, 0);
+                    anim.Setup(npc.appearanceId, Data.SpriteLoader.LoadAppearance(npc.appearanceId), 1.82f);
+                    anim.Position = Vector3.Down;
+                    SpriteFootprint.AddContact(node, Vector3.Zero, 1.35f, 0.42f);
                     anim.Play("idle");
                 }
                 CreateLabel(node, npc.name, new Color(1f, 0.95f, 0.6f), 2.6f);
@@ -170,7 +211,8 @@ namespace Aetherwing.Godot.Map
                 AddBox(node, new Vector3(1.6f, 2.2f, 0.8f), 1.0f);
 
                 var vis = Data.SpriteLoader.CreateWorldSprite(node, Data.SpriteLoader.LoadAppearance(LeadMonsterAppearance(group)), 2.4f);
-                vis.Position = new Vector3(0, 1.0f, 0);
+                SpriteFootprint.Anchor(vis, 1.94f);
+                SpriteFootprint.AddContact(node, Vector3.Zero, 1.5f, 0.42f);
                 CreateLabel(node, group.name, new Color(1f, 0.6f, 0.6f), 2.8f);
             }
         }
@@ -228,6 +270,7 @@ namespace Aetherwing.Godot.Map
 
             var body = new Node3D { Name = "Body", Position = new Vector3(0, 1f, 0) };
             player.AddChild(body);
+            SpriteFootprint.AddContact(player, Vector3.Zero, 1.4f, 0.46f);
             _player = player;
             ApplyPlayerAppearance(player);
 
@@ -255,18 +298,21 @@ namespace Aetherwing.Godot.Map
             var model = CharacterModels.Attach(body, ch.appearanceId, 2.1f);
             if (model == null)
             {
-                var tex = Data.SpriteLoader.LoadAppearance(ch.appearanceId);
+                string visualId = ch.appearanceId;
+                var tex = Data.SpriteLoader.LoadAppearance(visualId);
                 if (tex == null && !string.IsNullOrEmpty(ch.activeMorphId) && ConfigLoader.Morphs.TryGetValue(ch.activeMorphId, out var morph))
-                    tex = Data.SpriteLoader.LoadAppearance(morph.appearanceId);
+                {
+                    visualId = morph.appearanceId;
+                    tex = Data.SpriteLoader.LoadAppearance(visualId);
+                }
                 if (tex == null)
                     model = CharacterModels.Attach(body, clsAppearance, 2.1f);
                 if (model == null)
                 {
-                    if (tex == null && clsAppearance != null) tex = Data.SpriteLoader.LoadAppearance(clsAppearance);
-                    // 2D 动画立绘：有 sprite sheet 走逐帧，否则程序化起伏（不再静止滑动）
-                    animSprite = new Data.SpriteAnimator();
+                    if (tex == null) visualId = clsAppearance;
+                    animSprite = new Data.SpriteAnimator { Position = Vector3.Down };
                     body.AddChild(animSprite);
-                    animSprite.Setup(ch.appearanceId, tex, 2.2f);
+                    animSprite.Setup(visualId, tex ?? SpriteLoader.LoadAppearance(visualId), 1.82f);
                 }
             }
 
@@ -299,7 +345,7 @@ namespace Aetherwing.Godot.Map
             parent.AddChild(col);
         }
 
-        private static void CreateLabel(Node3D parent, string text, Color color, float height)
+        private void CreateLabel(Node3D parent, string text, Color color, float height)
         {
             var label = new Label3D
             {
@@ -312,9 +358,10 @@ namespace Aetherwing.Godot.Map
                 Shaded = false,
                 OutlineSize = 8,
                 OutlineModulate = new Color(0, 0, 0, 0.85f),
-                Position = new Vector3(0, height, 0),
+                Position = Vector3.Up * height,
             };
             parent.AddChild(label);
+            if (parent is not PortalPoint) _labels.Add((label, height * 0.86f + 0.12f));
         }
     }
 }

@@ -106,8 +106,10 @@ namespace Aetherwing.Godot.Map
         /// <summary>2D 立绘的动画驱动（SpriteAnimator）。与 SetAnimator 二选一：3D 走 _anim，2D 走 _spriteAnim。</summary>
         public void SetSpriteAnimator(Data.SpriteAnimator anim)
         {
+            if (anim != null && _spriteAnim != null && IsInstanceValid(_spriteAnim))
+                anim.FlipH = _spriteAnim.FlipH;
             _spriteAnim = anim;
-            _spriteAnim?.Play(_moving ? "walk" : "idle");
+            _spriteAnim?.Play(_moving && !_mounted ? "walk" : "idle");
         }
 
         private void PlayAnim(string name)
@@ -115,7 +117,7 @@ namespace Aetherwing.Godot.Map
             if (_anim != null && IsInstanceValid(_anim) && _anim.HasAnimation(name) && _anim.CurrentAnimation != name)
                 _anim.Play(name, customBlend: 0.15);
             // 2D 立绘走 SpriteAnimator（walk/idle 语义统一）
-            _spriteAnim?.Play(name == _walkAnim ? "walk" : "idle");
+            _spriteAnim?.Play(name == _walkAnim && !_mounted ? "walk" : "idle");
         }
 
         public override void _PhysicsProcess(double delta)
@@ -137,6 +139,11 @@ namespace Aetherwing.Godot.Map
                 {
                     float step = Mathf.Min(_speed * (float)delta, dist);
                     GlobalPosition = pos + to.Normalized() * step;
+                    if (_spriteAnim != null)
+                    {
+                        if (Mathf.Abs(to.X) > dist * 0.12f) _spriteAnim.FlipH = to.X < 0;
+                        _spriteAnim.AdvanceWalk(step);
+                    }
 
                     // 3D 模型朝向移动方向平滑转身（KayKit 模型面朝 +Z；2D 立绘是公告板，无需转）
                     if (_anim != null)
@@ -166,6 +173,7 @@ namespace Aetherwing.Godot.Map
         public void SetMounted(bool mounted)
         {
             _mounted = mounted;
+            _spriteAnim?.Play(_moving && !mounted ? "walk" : "idle");
             _speed = mounted ? BaseSpeed * MountSpeedMultiplier : BaseSpeed;
 
             // Body 在本节点 _Ready 之后才由 MapBootstrap 挂上，_Ready 里查不到，这里惰性补查（bug-070）

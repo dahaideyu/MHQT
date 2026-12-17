@@ -1,0 +1,146 @@
+using System;
+using System.Threading.Tasks;
+using Godot;
+using Newtonsoft.Json;
+using Aetherwing.Godot.Battle;
+using Aetherwing.Godot.Core;
+using Aetherwing.Godot.Data;
+using Aetherwing.Godot.Map;
+using Aetherwing.Godot.Network;
+
+namespace Aetherwing.Godot.Tests
+{
+    // Offline fixture: id=0 prevents position sync. Run with --fixed-fps 60.
+    public partial class SceneCombatTest : Node3D
+    {
+        private const string Hero = "app_class_tiewufeng";
+        private static void Check(bool ok, string message)
+        {
+            if (!ok) throw new InvalidOperationException(message);
+        }
+
+        private async Task Frames(int count)
+        {
+            for (int i = 0; i < count; ++i)
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        }
+
+        private async Task Capture(string name)
+        {
+            if (DisplayServer.GetName() == "headless") return;
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            using var image = GetViewport().GetTexture().GetImage();
+            string file = $"user://mhqt_{name}.png";
+            Check(image != null && !image.IsEmpty() && image.SavePng(file) == Error.Ok, file);
+            GD.Print("[SceneCombat] ", ProjectSettings.GlobalizePath(file));
+        }
+
+        public override async void _Ready()
+        {
+            try
+            {
+                await Frames(2);
+                GameManager.Instance.Session.Character = new CharacterDetail
+                {
+                    name = "铁无锋", level = 10, classId = "char_metal_m", currentMapId = "map_maincity",
+                    appearanceId = Hero, posX = 0, posZ = -15, skillIds = new(),
+                    stats = new Stats { hp = 100, maxHp = 100, mp = 80, maxMp = 80 }
+                };
+                var city = new MapBootstrap { MapId = "map_maincity" };
+                AddChild(city);
+                await Frames(30);
+                var player = city.GetNode<PlayerController>("Player");
+                var sprite = (SpriteAnimator)player.GetNode("Body").GetChild(0);
+                Check(sprite.GlobalPosition.Y is > -0.01f and < 0.01f, "Foot pivot left the ground");
+                await Capture("01_city");
+                player.MoveTo(new Vector3(-3, 0, -12));
+                await Frames(18);
+                Check(sprite.FlipH && sprite.Hframes == 4 && sprite.Frame > 0, "Walk did not advance");
+                await Capture("02_stride");
+                await Frames(65);
+                Check(player.Position.DistanceTo(new Vector3(-3, 0, -12)) < 0.2f, "Arrival");
+                await Capture("03_market");
+                city.QueueFree();
+                await Frames(2);
+                await Replay();
+                GD.Print("[SceneCombat] PASS");
+                GetTree().Quit();
+            }
+            catch (Exception ex)
+            {
+                GD.PrintErr("[SceneCombat] FAIL ", ex);
+                GetTree().Quit(1);
+            }
+        }
+
+        private static ReportEvent Event(int type, int value, string target = "mob") =>
+            new() { type = type, value = value, targetId = target };
+
+        private static ReportAction Action(string skill, params ReportEvent[] events) =>
+            new() { turn = 1, actorId = "c_0", skillId = skill, events = new(events) };
+
+        private async Task Replay()
+        {
+            BattleContext.PendingReportJson = JsonConvert.SerializeObject(new Report
+            {
+                initialUnits = new()
+                {
+                    new ReportUnit { unitId = "c_0", name = "铁无锋", appearanceId = Hero, hp = 100, maxHp = 100 },
+                    new ReportUnit { unitId = "mob", name = "翼滑螟", appearanceId = "app_mob_slimewing",
+                        kind = 2, team = 1, hp = 100, maxHp = 100 }
+                },
+                actions = new()
+                {
+                    Action(null, Event(BattleEventTypes.BuffTick, 5, "c_0"), Event(BattleEventTypes.Damage, 10)),
+                    Action("tie_lianpo", Event(BattleEventTypes.Combo, 1), Event(BattleEventTypes.Damage, 10),
+                        Event(BattleEventTypes.Combo, 2), Event(BattleEventTypes.Damage, 10)),
+                    Action("hai_chaoyong", Event(BattleEventTypes.Damage, 10)),
+                    Action(null, Event(BattleEventTypes.ItemUse, 1, "c_0"), Event(BattleEventTypes.Heal, 5, "c_0"))
+                }
+            });
+            var stage = new BattleSceneBootstrap();
+            AddChild(stage);
+            var actor = (BattleUnitView)stage.FindChild("Unit_c_0", true, false);
+            var mob = (BattleUnitView)stage.FindChild("Unit_mob", true, false);
+            var home = actor.Position;
+            float span = home.DistanceTo(mob.Position);
+            bool passedMidpoint = false, contact = false, combo = false, ranged = false;
+            for (int i = 0; i < 600; ++i)
+            {
+                await Frames(1);
+                float travel = actor.Position.DistanceTo(home);
+                if (mob.CurrentHp == 100 && travel > span * 0.33f && travel < span * 0.68f && !passedMidpoint)
+                {
+                    Check(actor.CurrentHp == 95, "DOT must precede the strike");
+                    passedMidpoint = true;
+                    await Capture("04_approach");
+                }
+                if (mob.CurrentHp == 90 && !contact)
+                {
+                    Check(passedMidpoint && actor.Position.DistanceTo(mob.Position) < 2.0f, "Premature impact");
+                    contact = true;
+                    await Capture("05_contact");
+                }
+                if (mob.CurrentHp == 70 && !combo)
+                {
+                    Check(travel > span * 0.70f, "Combo returned early");
+                    combo = true;
+                    await Capture("06_combo");
+                }
+                if (mob.CurrentHp == 60 && !ranged)
+                {
+                    Check(travel < 0.02f, "Ranged attack used melee travel");
+                    ranged = true;
+                    await Capture("07_cast");
+                }
+                if (ranged && actor.CurrentHp == 100)
+                {
+                    Check(contact && combo && travel < 0.01f, "Recovery or item use");
+                    await Capture("08_home");
+                    return;
+                }
+            }
+            throw new TimeoutException("Report did not finish all checks");
+        }
+    }
+}
