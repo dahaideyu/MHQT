@@ -120,7 +120,7 @@ namespace Aetherwing.Godot.Tests
                 }
                 if (mob.CurrentHp == 90 && !contact)
                 {
-                    Check(passedMidpoint && actor.Position.DistanceTo(mob.Position) < 2.0f, "Premature impact");
+                    Check(passedMidpoint && actor.Position.DistanceTo(mob.Position) is > 1.95f and < 2.3f, "Premature impact");
                     contact = true;
                     await Capture("05_contact");
                 }

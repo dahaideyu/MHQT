@@ -94,6 +94,19 @@ namespace Aetherwing.Godot.Data
             else Offset = _anchor + Vector2.Down * (0.024f * _height * Mathf.Abs(Mathf.Sin((float)_phase * Mathf.Tau)) / PixelSize);
         }
 
+        internal bool PrepareStrike()
+        {
+            if (Directional && _walk != null && SpriteLoader.LoadAnimSheet(_appearance, "attack") == null)
+            {
+                Play("walk");
+                _phase = 0.25;
+                SetStep();
+                return true;
+            }
+            Play("attack");
+            return false;
+        }
+
         public void SeekPose(float progress)
         {
             if (_sheet && _state is ("attack" or "cast" or "hit"))

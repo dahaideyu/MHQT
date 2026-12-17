@@ -71,6 +71,7 @@ namespace Aetherwing.Godot.Map
 
             var player = BuildPlayer(map);
             _camera = BuildCamera(player);
+            ProcessPriority = _camera.ProcessPriority + 1;
 
             // 暗雷追踪器：仅野外且启用暗雷的地图挂载
             if (map.mapType == "field" && map.encounter is { enabled: true })
@@ -155,6 +156,15 @@ namespace Aetherwing.Godot.Map
                 Mesh = new PlaneMesh { Size = new Vector2(100, 100) },
                 MaterialOverride = mat,
             };
+            if (MapId == "map_maincity" && mat.AlbedoTexture != null &&
+                MapDecorator.LoadTexture("ground_grass") is { } lawn &&
+                GD.Load<Shader>("res://shaders/chengtian_court.gdshader") is { } shader)
+            {
+                var court = new ShaderMaterial { Shader = shader };
+                court.SetShaderParameter("stone", mat.AlbedoTexture);
+                court.SetShaderParameter("garden", lawn);
+                mesh.MaterialOverride = court;
+            }
             body.AddChild(mesh);
 
             var col = new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(100, 0.2f, 100) } };
@@ -236,6 +246,23 @@ namespace Aetherwing.Godot.Map
                 AddChild(node);
                 AddBox(node, new Vector3(2f, 3f, 2f), 1.5f);
 
+                if (MapId == "map_maincity")
+                {
+                    // Keep the original interaction volume, but mark it on the paving.
+                    foreach (float radius in new[] { 0.72f, 0.94f })
+                        node.AddChild(new MeshInstance3D
+                        {
+                            Mesh = new TorusMesh { InnerRadius = radius - 0.038f, OuterRadius = radius + 0.038f },
+                            Position = Vector3.Up * 0.055f,
+                            MaterialOverride = new StandardMaterial3D
+                            {
+                                ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+                                AlbedoColor = new Color(1f, 0.89f, 0.55f)
+                            }
+                        });
+                    CreateLabel(node, "◇ " + portal.name, new Color(1f, 0.92f, 0.70f), 1.0f);
+                    continue;
+                }
                 // 发光柱：青蓝色半透明圆柱
                 var mesh = new MeshInstance3D
                 {
@@ -328,6 +355,7 @@ namespace Aetherwing.Godot.Map
         private CameraRig BuildCamera(PlayerController player)
         {
             var cam = new CameraRig { Name = "Camera", Target = player, Current = true };
+            if (MapId == "map_maincity") cam.Fov = 60f;
             AddChild(cam);
 
             string bgName = BiomeLibrary.Backdrop(MapId, BiomeLibrary.Of(ConfigLoader.Maps[MapId]));
@@ -356,7 +384,7 @@ namespace Aetherwing.Godot.Map
                 Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
                 NoDepthTest = true,
                 Shaded = false,
-                OutlineSize = 8,
+                OutlineSize = 12,
                 OutlineModulate = new Color(0, 0, 0, 0.85f),
                 Position = Vector3.Up * height,
             };

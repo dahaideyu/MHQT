@@ -328,7 +328,8 @@ namespace Aetherwing.Godot.Battle
             {
                 var delta = target._basePos - _basePos;
                 direction = delta.Normalized();
-                float reach = Mathf.Min(delta.Length(), (BodyHeight + target.BodyHeight) * 0.31f);
+                foreach (var overlay in _overlays) overlay.Visible = false;
+                float reach = Mathf.Min(delta.Length(), (BodyHeight + target.BodyHeight) * 0.435f);
                 var contact = target._basePos - direction * reach;
                 var ready = contact - direction * 0.38f;
                 if (!repeat)
@@ -337,7 +338,10 @@ namespace Aetherwing.Godot.Battle
             var from = Position;
             var windup = from - direction * (close ? 0.17f : 0.10f);
             var end = close && !repeat ? from + direction * 0.38f : from;
-            _sprite?.Play(close ? "attack" : "cast");
+            // If the custom clip is missing, keep the carried pose through
+            // anticipation and set the planted pose at impact, not before.
+            bool plantOnContact = close && _sprite != null && _sprite.PrepareStrike();
+            if (!close) _sprite?.Play("cast");
             PlayClip(_attackClip);
             var tween = CreateTween();
             tween.TweenMethod(Callable.From<float>(t =>
@@ -350,6 +354,7 @@ namespace Aetherwing.Godot.Battle
             tween.TweenMethod(Callable.From<float>(t =>
             {
                 Position = windup.Lerp(end, t);
+                if (plantOnContact && t >= 0.72f) _sprite.Play("attack");
                 sweep?.Invoke(t);
                 _sprite?.SeekPose(0.25f + t * 0.25f);
             }), 0f, 1f, repeat ? 0.065 : 0.11).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
@@ -366,6 +371,7 @@ namespace Aetherwing.Godot.Battle
                 await ToSignal(finish, Tween.SignalName.Finished);
             }
             await Travel(_basePos, 0.21);
+            foreach (var overlay in _overlays) overlay.Visible = true;
             _sprite?.Face(Team == 1);
             _sprite?.Play("idle");
         }

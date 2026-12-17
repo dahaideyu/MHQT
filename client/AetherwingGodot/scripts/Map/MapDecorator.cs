@@ -98,22 +98,32 @@ namespace Aetherwing.Godot.Map
         private static readonly (string m, float x, float z, float h, float r)[] MainCity =
         {
             // 城邦主体（zhucheng 生态；NPC(3,-8)(-6,-5)(8,2)、传送门(0,-20)、出生(0,-15)）
-            ("zhucheng/chengmen_zhucheng_01",        0f, -19f, 10f, 0f),   // 城门
+            ("zhucheng/chengmen_zhucheng_01",        0f, -20.75f, 7.7f, 0f),   // 城门
             ("zhucheng/mzhudian_zhucheng",           0f,  13f, 13f, 180f), // 主殿
             ("zhucheng/tongyouminju_zhucheng_01",  -12f,   2f, 7f,  90f),
             ("zhucheng/tongyouminju_zhucheng_02",   12f,  -4f, 7f, 270f),
             ("zhucheng/tongyouminju_zhucheng_03",   13f,   7f, 7f, 250f),
             ("zhucheng/zahuopu_zhucheng_01",        -9f,  -8f, 6f,  60f),  // 商人身后的杂货铺
+            // A canopy beyond the gate and low planters frame the central route.
+            ("zhucheng/dashu_zhucheng_01_01",       -7f, -21f, 6.4f, 0f),
+            ("zhucheng/dashu_zhucheng_01_01",        7f, -21f, 6.4f, 0f),
+            ("taohuashu_jiaowai_D01",              -12f, -17.6f, 7.2f, 0f),
+            ("taohuashu_jiaowai_D01",                11f, -13.4f, 6.2f, 0f),
+            ("zhucheng/shuichi_zhucheng_01",         -8f, -12.1f, 4.2f, 0f),
+            ("zhucheng/huatan_zhucheng_01",        -5.8f, -12.8f, 1.8f, 0f),
+            ("zhucheng/huatan_zhucheng_01",         5.8f, -12.8f, 1.8f, 0f),
+            ("taohuashu_jiaowai_D01",               -15f, -6.5f, 7.5f, 0f),
+            ("zhucheng/huatan_zhucheng_01",         9.5f, -5f, 1.9f, 0f),
             // 广场与街道
             ("zhucheng/guangchangdiaoxiang_zhucheng_01", 0f, 1f, 5f, 180f), // 广场雕像
             ("zhucheng/zhuangshizhuzi_zhucheng_01", -4f, -16f, 5f, 0f),
             ("zhucheng/zhuangshizhuzi_zhucheng_01",  4f, -16f, 5f, 0f),
-            ("zhucheng/denglong_zhucheng_01",       -3f, -10f, 2.6f, 0f),
-            ("zhucheng/denglong_zhucheng_01",        3f, -10f, 2.6f, 0f),
+            ("zhucheng/denglong_zhucheng_01",       -3.6f, -11.1f, 2.5f, 0f),
+            ("zhucheng/denglong_zhucheng_01",        3.6f, -11.1f, 2.5f, 0f),
             ("zhucheng/qizi_zhucheng_01",           -8f, -14f, 4.5f, 0f),
-            ("zhucheng/qizi_zhucheng_02",            8f, -14f, 4.5f, 0f),
+            ("zhucheng/qizi_zhucheng_01",            8f, -14f, 4.5f, 0f),
             ("zhucheng/wuqitan_zhucheng_01",         6f,  -9f, 3f, 200f),  // 队长旁的兵器摊
-            ("zhucheng/zahuotansan_zhucheng_01",    -7f,  -6f, 3.5f, 30f),
+            ("zhucheng/zahuotansan_zhucheng_01",    -8.0f, -4.3f, 3.1f, 30f),
             ("zhucheng/xianglu_zhucheng_01",         0f,   8f, 2.5f, 0f),  // 主殿前香炉
             ("zhucheng/yuanxinghuatan_zhucheng_01", -6f,   3f, 3f, 0f),
             ("zhucheng/huatan_zhucheng_01",          7f,  -2f, 3f, 0f),
@@ -393,6 +403,12 @@ namespace Aetherwing.Godot.Map
                 var tex = ResourceLoader.Load<Texture2D>(q2dPath);
                 var sprite = Data.SpriteLoader.CreateWorldSprite(parent, tex, height);
                 sprite.Position = new Vector3(x, 0, z);
+                if (parent is MapBootstrap { MapId: "map_maincity" })
+                {
+                    sprite.FlipH = (model.Contains("denglong") && x < 0) ||
+                        (model.Contains("taohuashu") && x > 0);
+                    sprite.Modulate = new Color(0.94f, 0.95f, 0.96f);
+                }
                 float visibleHeight = height * 0.84f;
                 float width = Data.SpriteFootprint.Anchor(sprite, visibleHeight);
                 if (parent is MapBootstrap map)

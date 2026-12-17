@@ -46,8 +46,9 @@ jobs:
       - name: Exercise city and battle offline
         run: |
           set -eo pipefail
-          timeout 180 xvfb-run -a "$ENGINE" --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --quit-after 900 scenes/SceneCombatTest.tscn 2>&1 | tee "$RUNNER_TEMP/test.log"
+          timeout 180 xvfb-run -a "$ENGINE" --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --quit-after 900 scenes/SceneCombatTest.tscn 2>&1 | tee "$RUNNER_TEMP/test.log"
           grep -F '[SceneCombat] PASS' "$RUNNER_TEMP/test.log"
+          if grep -E 'SHADER ERROR|SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/test.log"; then exit 1; fi
       - name: Small previews of the synthetic scenes
         if: always()
         run: |

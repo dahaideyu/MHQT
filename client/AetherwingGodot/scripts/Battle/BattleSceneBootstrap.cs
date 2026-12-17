@@ -94,7 +94,8 @@ namespace Aetherwing.Godot.Battle
                 var sm = new ShaderMaterial { Shader = shader, RenderPriority = -2 }; // 幕布之上、血环/投影之下
                 sm.SetShaderParameter("albedo_tex", tex);
                 // 平铺密度按地台尺寸算，保证每格纹理的世界尺寸与地图场景（100m / 10 格）一致
-                sm.SetShaderParameter("tile", new Vector2(StageSize.X / 10f, StageSize.Y / 10f));
+                float span = biome == "city" ? 5.3f : 10f;
+                sm.SetShaderParameter("tile", StageSize / span);
                 // 远端雾色取当前生态天色提亮，跟幕布的地平线附近同色才看不出接缝
                 sm.SetShaderParameter("haze_color", SkyColor(biome).Lerp(Colors.White, 0.55f));
                 stageMat = sm;
@@ -151,7 +152,7 @@ namespace Aetherwing.Godot.Battle
             "city" => new[]
             {
                 ("zhucheng/rongshu_zhucheng_01", -12.5f, -11.0f, 7.5f), ("zhucheng/rongshu_zhucheng_01", 12.0f, -11.5f, 7.0f),
-                ("zhucheng/qizi_zhucheng_01", -9.2f, -7.0f, 3.4f),      ("zhucheng/qizi_zhucheng_01", 9.4f, -7.2f, 3.4f),
+                ("zhucheng/qizi_zhucheng_01", -11.0f, -7.0f, 3.0f),     ("zhucheng/qizi_zhucheng_01", 11.0f, -7.0f, 3.0f),
                 ("zhucheng/denglong_zhucheng_01", -9.5f, -4.2f, 2.6f),  ("zhucheng/denglong_zhucheng_01", 9.8f, -4.4f, 2.6f),
                 ("zhucheng/huatan_zhucheng_01", -7.4f, -1.4f, 1.6f),   ("zhucheng/huatan_zhucheng_01", 7.2f, -1.2f, 1.6f),
             },
@@ -182,7 +183,8 @@ namespace Aetherwing.Godot.Battle
 
                 var tex = ResourceLoader.Load<Texture2D>(path);
                 var sprite = SpriteLoader.CreateWorldSprite(this, tex, h);
-                sprite.Position = new Vector3(x, h / 2f, z); // Centered 精灵，半高上移让底边贴地
+                sprite.Position = new Vector3(x, 0, z);
+                SpriteFootprint.Anchor(sprite, h * 0.91f);
                 if (shader == null) continue;
 
                 var mat = new ShaderMaterial { Shader = shader };

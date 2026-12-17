@@ -42,6 +42,7 @@ namespace Aetherwing.Godot.Map
         /// <summary>特定地图的专属幕布图（阶段3 Q版重生成新增的 5 城 + 2 野外概念图），优先于生态默认图。</summary>
         private static readonly System.Collections.Generic.Dictionary<string, string> MapBackdropOverrides = new()
         {
+            ["map_maincity"] = "scene_chengnan", // Shared city wall beyond the south gate.
             ["map_chengnan"] = "scene_chengnan",
             ["map_luoxia"] = "scene_luoxia",
             ["map_qingwu"] = "scene_qingwu",
