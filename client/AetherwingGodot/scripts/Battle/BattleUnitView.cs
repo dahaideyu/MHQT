@@ -19,6 +19,13 @@ namespace Aetherwing.Godot.Battle
 
         private int _hp, _maxHp;
         internal int CurrentHp => _hp;
+        private int _popupSide = 1;
+
+        private Vector3 PopupAnchor()
+        {
+            _popupSide = -_popupSide;
+            return GlobalPosition + Vector3.Up * (HeadY + 0.77f) + Vector3.Right * (_popupSide * 0.39f);
+        }
         private Node3D _body;          // 3D 模型或 2D 立绘的根
         private SpriteAnimator _sprite;      // 2D 立绘时非空（FlipH/死亡渐隐用）
         private AnimationPlayer _anim; // 3D 模型时非空
@@ -380,7 +387,7 @@ namespace Aetherwing.Godot.Battle
         {
             _hp = Mathf.Max(0, _hp - amount);
             UpdateBar();
-            DamagePopup.Spawn(GetParent(), GlobalPosition + Vector3.Up * (BodyHeight - 0.4f),amount.ToString(),
+            DamagePopup.Spawn(GetParent(), PopupAnchor(), amount.ToString(),
                 isCrit ? DamagePopup.Style.Crit : isDot ? DamagePopup.Style.Dot : DamagePopup.Style.Normal);
             HitReact(isDot);
         }
@@ -389,7 +396,7 @@ namespace Aetherwing.Godot.Battle
         {
             _hp = Mathf.Min(_maxHp, _hp + amount);
             UpdateBar();
-            DamagePopup.Spawn(GetParent(), GlobalPosition + Vector3.Up * (BodyHeight - 0.4f),"+" + amount, DamagePopup.Style.Heal);
+            DamagePopup.Spawn(GetParent(), PopupAnchor(), "+" + amount, DamagePopup.Style.Heal);
         }
 
         public void ShowBuffIcon(string buffId, bool applied) =>

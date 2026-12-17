@@ -108,8 +108,8 @@ namespace Aetherwing.Godot.Map
             ("zhucheng/dashu_zhucheng_01_01",       -7f, -21f, 6.4f, 0f),
             ("zhucheng/dashu_zhucheng_01_01",        7f, -21f, 6.4f, 0f),
             ("taohuashu_jiaowai_D01",              -12f, -17.6f, 7.2f, 0f),
-            ("taohuashu_jiaowai_D01",                11f, -13.4f, 6.2f, 0f),
-            ("zhucheng/shuichi_zhucheng_01",         -8f, -12.1f, 4.2f, 0f),
+            ("taohuashu_jiaowai_D01",                11.8f, -12.5f, 5.6f, 0f),
+            ("zhucheng/shuichi_zhucheng_01",         -9.7f, -11.8f, 3.85f, 0f),
             ("zhucheng/huatan_zhucheng_01",        -5.8f, -12.8f, 1.8f, 0f),
             ("zhucheng/huatan_zhucheng_01",         5.8f, -12.8f, 1.8f, 0f),
             ("taohuashu_jiaowai_D01",               -15f, -6.5f, 7.5f, 0f),
@@ -120,8 +120,8 @@ namespace Aetherwing.Godot.Map
             ("zhucheng/zhuangshizhuzi_zhucheng_01",  4f, -16f, 5f, 0f),
             ("zhucheng/denglong_zhucheng_01",       -3.6f, -11.1f, 2.5f, 0f),
             ("zhucheng/denglong_zhucheng_01",        3.6f, -11.1f, 2.5f, 0f),
-            ("zhucheng/qizi_zhucheng_01",           -8f, -14f, 4.5f, 0f),
-            ("zhucheng/qizi_zhucheng_01",            8f, -14f, 4.5f, 0f),
+            ("zhucheng/qizi_zhucheng_01",           -6.25f, -16.1f, 3.75f, 0f),
+            ("zhucheng/qizi_zhucheng_01",            6.25f, -16.1f, 3.75f, 0f),
             ("zhucheng/wuqitan_zhucheng_01",         6f,  -9f, 3f, 200f),  // 队长旁的兵器摊
             ("zhucheng/zahuotansan_zhucheng_01",    -8.0f, -4.3f, 3.1f, 30f),
             ("zhucheng/xianglu_zhucheng_01",         0f,   8f, 2.5f, 0f),  // 主殿前香炉

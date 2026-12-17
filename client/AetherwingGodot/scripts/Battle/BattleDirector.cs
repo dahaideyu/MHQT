@@ -511,7 +511,6 @@ namespace Aetherwing.Godot.Battle
                         {
                             string itemName = ConfigLoader.Items.TryGetValue(ev.param ?? "", out var idef)
                                 ? idef.name : ev.param;
-                            target.ShowStatusText($"使用 {itemName}");
                             _hud.ShowSkillBanner(target.UnitName, itemName);
                         }
                         await Wait(HitInterval);

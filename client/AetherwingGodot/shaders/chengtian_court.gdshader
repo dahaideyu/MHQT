@@ -36,7 +36,7 @@ void fragment() {
     vec3 rock = texture(stone, p / 5.3).rgb;
     vec3 turf = texture(garden, p / 8.0).rgb;
     // Cool the turf under the canopy and leave the middle of the avenue sunlit.
-    turf = mix(turf, vec3(0.13, 0.29, 0.17), 0.42) * vec3(0.78, 0.88, 0.91);
+    turf = mix(turf, vec3(0.23, 0.35, 0.24), 0.56) * vec3(0.87, 0.85, 0.98);
     turf *= 0.69 + 0.31 * smoothstep(0.0, 0.8, d);
     vec3 paving = mix(rock, vec3(0.57, 0.53, 0.43), 0.34);
     vec3 jade = vec3(0.105, 0.235, 0.24);

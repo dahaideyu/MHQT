@@ -7,7 +7,7 @@ namespace Aetherwing.Godot.Battle
     {
         public enum Style { Normal, Crit, Heal, Dot, Status }
 
-        private const float LifeTime = 0.9f;
+        private const float LifeTime = 0.68f;
         private Label3D _label;
         private float _life;
 
@@ -53,6 +53,9 @@ namespace Aetherwing.Godot.Battle
             GlobalPosition += Vector3.Up * (1.6f * (float)delta);
             var c = _label.Modulate; c.A = Mathf.Clamp(1f - _life / LifeTime, 0f, 1f);
             _label.Modulate = c;
+            var outline = _label.OutlineModulate;
+            outline.A = 0.9f * c.A;
+            _label.OutlineModulate = outline;
             if (_life >= LifeTime) QueueFree();
         }
     }

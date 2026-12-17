@@ -33,9 +33,9 @@ jobs:
         run: dotnet build AetherwingGodot.csproj
       - name: Provide CJK fonts for the sample labels
         run: |
-          if [ -z "$(fc-list :lang=zh)" ] || ! command -v convert >/dev/null; then
+          if [ -z "$(fc-list :lang=zh)" ] || ! command -v convert >/dev/null || ! command -v ffmpeg >/dev/null; then
             sudo apt-get update -qq
-            sudo apt-get install -y -qq fonts-noto-cjk imagemagick
+            sudo apt-get install -y -qq fonts-noto-cjk imagemagick ffmpeg
           fi
       - name: Import sprite fixtures without recompressing every atlas to BPTC
         run: |
@@ -46,7 +46,8 @@ jobs:
       - name: Exercise city and battle offline
         run: |
           set -eo pipefail
-          timeout 180 xvfb-run -a "$ENGINE" --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --quit-after 900 scenes/SceneCombatTest.tscn 2>&1 | tee "$RUNNER_TEMP/test.log"
+          mkdir -p "$RUNNER_TEMP/render"
+          timeout 240 xvfb-run -a "$ENGINE" --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --write-movie "$RUNNER_TEMP/render/frame.png" --fixed-fps 60 --quit-after 900 scenes/SceneCombatTest.tscn 2>&1 | tee "$RUNNER_TEMP/test.log"
           grep -F '[SceneCombat] PASS' "$RUNNER_TEMP/test.log"
           if grep -E 'SHADER ERROR|SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/test.log"; then exit 1; fi
       - name: Small previews of the synthetic scenes
@@ -63,6 +64,13 @@ jobs:
             fi
             echo "END_PREVIEW"
           done
+      - name: Encode silent motion sample
+        run: |
+          set -eo pipefail
+          ffmpeg -v error -framerate 60 -pattern_type glob -i "$RUNNER_TEMP/render/*.png" -vf "fps=20,scale=640:360:flags=lanczos" -an -c:v libwebp_anim -quality 74 -loop 0 "$RUNNER_TEMP/scene.webp"
+          echo BEGIN_MOTION
+          base64 -w 3072 "$RUNNER_TEMP/scene.webp"
+          echo END_MOTION
       - name: Preserve screenshots
         if: always()
         uses: actions/upload-artifact@v4

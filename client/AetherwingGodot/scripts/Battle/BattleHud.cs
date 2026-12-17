@@ -12,6 +12,7 @@ namespace Aetherwing.Godot.Battle
     {
         private Control _root;
         private Label _turnBanner, _skillBanner, _comboCounter;
+        private Tween _comboTween, _skillTween;
         private ColorRect _critFlash;
 
         public static BattleHud Create(Node parent)
@@ -31,9 +32,9 @@ namespace Aetherwing.Godot.Battle
             _critFlash.AnchorRight = 1; _critFlash.AnchorBottom = 1;
             _root.AddChild(_critFlash);
 
-            _turnBanner = MakeLabel(0, -200, 44, new Color(1, 1, 1, 0));
-            _skillBanner = MakeLabel(0, -130, 32, new Color(0.9f, 0.85f, 0.4f, 0));
-            _comboCounter = MakeLabel(360, -40, 52, new Color(1f, 0.55f, 0.1f, 0));
+            _turnBanner = MakeLabel(0, -330, 42, new Color(1, 1, 1, 0));
+            _skillBanner = MakeLabel(0, -248, 36, new Color(0.9f, 0.85f, 0.4f, 0));
+            _comboCounter = MakeLabel(0, -155, 44, new Color(1f, 0.55f, 0.1f, 0));
         }
 
         private Label MakeLabel(float cx, float cy, int size, Color color)
@@ -73,9 +74,10 @@ namespace Aetherwing.Godot.Battle
             _comboCounter.Modulate = Colors.White;
             _comboCounter.Scale = Vector2.One * 1.3f;
             _comboCounter.PivotOffset = _comboCounter.Size / 2;
-            var t = CreateTween();
+            _comboTween?.Kill();
+            var t = _comboTween = CreateTween();
             t.TweenProperty(_comboCounter, "scale", Vector2.One, 0.25);
-            t.TweenInterval(0.9);
+            t.TweenInterval(0.32);
             t.TweenProperty(_comboCounter, "modulate:a", 0.0, 0.4);
         }
 
@@ -90,7 +92,9 @@ namespace Aetherwing.Godot.Battle
         private void FadeBanner(Label lbl, double hold)
         {
             lbl.Modulate = Colors.White;
+            if (lbl == _skillBanner) _skillTween?.Kill();
             var t = CreateTween();
+            if (lbl == _skillBanner) _skillTween = t;
             t.TweenInterval(hold);
             t.TweenProperty(lbl, "modulate:a", 0.0, 0.4);
         }
