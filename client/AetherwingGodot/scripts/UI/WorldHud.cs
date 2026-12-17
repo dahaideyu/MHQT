@@ -122,21 +122,25 @@ namespace Aetherwing.Godot.UI
 
         private void BuildActions()
         {
-            var tray = Plate(this, "Menu", 0.5f, 1, -398, -126, 796, 110, 26);
+            // Keep the approach to the gate and market NPCs visible between the two groups.
+            var left = Plate(this, "MenuLeft", 0, 1, 24, -126, 408, 110, 26);
+            var right = Plate(this, "MenuRight", 1, 1, -432, -126, 408, 110, 26);
             string[] names = { "背包", "技能", "宠物", "任务", "变身", "时装", "秘境", "骑乘" };
             System.Action[] actions = { InventoryPanel.Toggle, SkillPanel.Toggle, PetPanel.Toggle,
                 QuestPanel.Toggle, MorphPanel.Toggle, FashionPanel.Toggle, DungeonPanel.Toggle, ToggleMount };
             for (int i = 0; i < names.Length; i++)
             {
                 int slot = i;
+                var tray = slot < 4 ? left : right;
+                int column = slot % 4;
                 var button = new Button
                 {
-                    Name = "Slot" + slot, Position = new Vector2(12 + 97 * slot, 6),
+                    Name = "Slot" + slot, Position = new Vector2(12 + 97 * column, 6),
                     Size = new Vector2(93, 98), TooltipText = names[slot]
                 };
                 Dress(button, flat: true);
                 tray.AddChild(button);
-                if (slot != 0) Line(tray, 10 + 97 * slot, 28, 1, 54);
+                if (column != 0) Line(tray, 10 + 97 * column, 28, 1, 54);
                 var icon = Picture(button, Icon(slot), 15, 2, 63);
                 var label = Caption(button, names[slot], 0, 62, 93, 34, 22, Text, HorizontalAlignment.Center);
                 if (slot == 7) _mountLabel = label;

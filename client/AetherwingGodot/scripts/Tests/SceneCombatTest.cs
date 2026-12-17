@@ -84,15 +84,18 @@ namespace Aetherwing.Godot.Tests
                 Check(sprite.GlobalPosition.Y is > -0.01f and < 0.01f, "Foot pivot left the ground");
                 var worldHud = city.GetNode<CanvasLayer>("WorldHud");
                 for (int i = 0; i < 8; ++i)
-                    CheckIcon(worldHud.GetNode<Button>("Menu/Slot" + i), 63);
+                    CheckIcon((Button)worldHud.FindChild("Slot" + i, true, false), 63);
                 CheckIcon(worldHud.GetNode<Button>("QuestTracker/Toggle"), 40);
+                CheckStreet(city, worldHud, player);
                 await Capture("01_city");
-                player.MoveTo(new Vector3(-3, 0, -12));
+                var market = new Vector3(-3, 0, -10.5f);
+                player.MoveTo(market);
                 await Frames(18);
                 Check(sprite.FacingLeft && sprite.Hframes == 4 && sprite.Frame is > 0 and < 4, "Walk did not advance");
                 await Capture("02_stride");
-                await Frames(65);
-                Check(player.Position.DistanceTo(new Vector3(-3, 0, -12)) < 0.2f, "Arrival");
+                await Frames(80);
+                Check(player.Position.DistanceTo(market) < 0.2f, "Arrival");
+                CheckStreet(city, worldHud, player);
                 await Capture("03_market");
                 var tracker = city.GetNode<Panel>("WorldHud/QuestTracker");
                 float expanded = tracker.Size.Y;
@@ -108,7 +111,7 @@ namespace Aetherwing.Godot.Tests
                 Click(journal, "Close");
                 await Frames(2);
                 Check(!IsInstanceValid(journal), "Quest window did not close");
-                player.MoveTo(new Vector3(0, 0, -12));
+                player.MoveTo(new Vector3(0, 0, market.Z));
                 await Frames(8);
                 Check(!sprite.FacingLeft && sprite.Frame >= 4, "Wrong row for right-facing walk");
                 city.QueueFree();
@@ -129,6 +132,24 @@ namespace Aetherwing.Godot.Tests
 
         private static ReportAction Action(string skill, params ReportEvent[] events) =>
             new() { turn = 1, actorId = "c_0", skillId = skill, events = new(events) };
+
+        private static void CheckStreet(MapBootstrap city, CanvasLayer hud, PlayerController player)
+        {
+            var camera = city.GetViewport().GetCamera3D();
+            var left = hud.GetNode<Panel>("MenuLeft").GetGlobalRect();
+            var right = hud.GetNode<Panel>("MenuRight").GetGlobalRect();
+            int visible = 0;
+            foreach (var child in city.GetChildren())
+            {
+                if (child is not NpcInteractable npc || player.Position.DistanceTo(npc.Position) > 8.5f) continue;
+                var pos = camera.UnprojectPosition(npc.GlobalPosition + camera.GlobalBasis.Y * 1.2f);
+                if (!city.GetViewport().GetVisibleRect().HasPoint(pos)) continue;
+                Check(!left.HasPoint(pos) && !right.HasPoint(pos), $"Menu covers {npc.Name}");
+                visible++;
+            }
+            Check(visible > 0, "No street NPC in view");
+            GD.Print($"[SceneCombat] street NPCs clear of menu={visible}");
+        }
 
         private static void CheckIcon(Control parent, int edge)
         {
