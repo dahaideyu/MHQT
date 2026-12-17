@@ -203,6 +203,7 @@ namespace Aetherwing.Godot.Battle
                 onItem: i => _cmdTcs?.TrySetResult(new PlayerCmd { itemId = i.itemId, targetId = _selectedAllyId }),
                 onFlee: () => _cmdTcs?.TrySetResult(new PlayerCmd { flee = true }));
 
+            _hud.UpdateEnemyTarget(EnemyTargetName());
             var cmd = await _cmdTcs.Task;
             _cmdTcs = null;
             _awaitingCommand = false;
@@ -282,6 +283,7 @@ namespace Aetherwing.Godot.Battle
                 UpdateTargetMarker();
                 UpdateAllyMarker();
                 _hud.UpdateItemPickerTarget(AllyTargetName());
+                _hud.UpdateEnemyTarget(EnemyTargetName());
                 GetViewport().SetInputAsHandled();
             }
         }
@@ -289,6 +291,10 @@ namespace Aetherwing.Godot.Battle
         /// <summary>当前己方目标的显示名（用于道具面板的"对谁使用"）。</summary>
         private string AllyTargetName() =>
             _selectedAllyId != null && _views.TryGetValue(_selectedAllyId, out var v) && IsInstanceValid(v)
+                ? v.UnitName : null;
+
+        private string EnemyTargetName() =>
+            _selectedTargetId != null && _views.TryGetValue(_selectedTargetId, out var v) && IsInstanceValid(v)
                 ? v.UnitName : null;
 
         private void EnsureTargetValid()

@@ -82,7 +82,6 @@ namespace Aetherwing.Godot.Map
             AddChild(new DialoguePanel());
             WorldHud.Create(this, player);
 
-            ToastPanel.Show($"进入 {map.name}");
             GD.Print($"[Map] 已搭建 {MapId} ({map.name}): NPC{map.npcs?.Count} 怪点{map.monsterSpawns?.Count} 传送门{map.portals?.Count}");
 
             // 时装/变身导致外观变化时（RefreshCharacter 触发），即时重建玩家立绘
@@ -120,7 +119,12 @@ namespace Aetherwing.Godot.Map
                 AmbientLightColor = Colors.White,
                 AmbientLightEnergy = 1f,
             };
-            ToonStyle.ApplyAdjustments(env, biome); // 3D 场景卡通化：按生态调色 + Glow + Filmic
+            ToonStyle.ApplyAdjustments(env, biome);
+            if (MapId == "map_maincity")
+            {
+                env.AdjustmentSaturation = 1.05f;
+                env.AdjustmentContrast = 1.03f;
+            } // 3D 场景卡通化：按生态调色 + Glow + Filmic
             AddChild(new WorldEnvironment { Environment = env });
 
             // 平行光：给 3D 角色（受光材质）打亮；装饰/地面是 Unshaded 不受影响

@@ -117,48 +117,94 @@ namespace Aetherwing.Godot.Battle
             HideCommandBar();
             _allyTargetName = allyTargetName;
 
-            var box = new VBoxContainer { Name = "CmdBar" };
-            box.AnchorLeft = 0.5f; box.AnchorRight = 0.5f; box.AnchorTop = 1f; box.AnchorBottom = 1f;
-            box.GrowHorizontal = Control.GrowDirection.Both;
-            box.GrowVertical = Control.GrowDirection.Begin;
-            box.OffsetBottom = -18;
-            box.AddThemeConstantOverride("separation", 8);
-            _root.AddChild(box);
+            var box = UI.HudStyle.Plate(_root, "CmdBar", .5f, 1, -626, -187, 1252, 166, 22);
+            box.MouseFilter = Control.MouseFilterEnum.Stop;
             _cmdBar = box;
+            string actor = string.IsNullOrEmpty(actorName) ? "当前角色" : actorName;
+            UI.HudStyle.Caption(box, actor + "  ·  行动", 25, 6, 288, 44, 24, UI.HudStyle.Gold);
+            _attackName = UI.HudStyle.Caption(box, "", 337, 6, 335, 44, 21, UI.HudStyle.Text);
+            _assistName = UI.HudStyle.Caption(box, "", 682, 6, 320, 44, 21, UI.HudStyle.Mint);
+            UpdateEnemyTarget(null);
+            RefreshItemPickerTarget();
+            UI.HudStyle.Caption(box, "点击角色切换目标", 995, 6, 232, 44, 19, UI.HudStyle.Muted,
+                HorizontalAlignment.Right);
+            UI.HudStyle.Line(box, 20, 51, 1212, 1);
 
-            var hint = new Label
+            var basic = ActionButton(box, "Basic", "普攻", 18, 142, true, null, onBasic);
+            UI.HudStyle.Dress(basic, primary: true);
+            basic.Icon = UI.HudStyle.Icon(1);
+            basic.AddThemeConstantOverride("icon_max_width", 43);
+            var pages = Mathf.Max(1, ((pending?.skills?.Count ?? 0) + 3) / 4);
+            int page = 0;
+            var skillRows = new Control[pages];
+            for (int i = 0; i < pages; i++)
             {
-                Text = string.IsNullOrEmpty(actorName)
-                    ? "轮到你行动 — 点敌方选攻击目标，点己方选道具/治疗目标"
-                    : $"轮到「{actorName}」行动 — 点敌方选攻击目标，点己方选道具/治疗目标",
-                HorizontalAlignment = HorizontalAlignment.Center
-            };
-            hint.AddThemeFontSizeOverride("font_size", 18);
-            hint.AddThemeColorOverride("font_color", new Color(1f, 0.95f, 0.7f));
-            hint.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, 0.85f));
-            hint.AddThemeConstantOverride("outline_size", 5);
-            box.AddChild(hint);
-
-            var grid = new GridContainer { Columns = 5 };
-            grid.AddThemeConstantOverride("h_separation", 8);
-            grid.AddThemeConstantOverride("v_separation", 8);
-            box.AddChild(grid);
-
-            grid.AddChild(MakeCmdButton("普 攻", true, null, onBasic));
-            if (pending?.skills != null)
-                foreach (var s in pending.skills)
+                var row = new Control
                 {
-                    var opt = s; // 闭包快照
-                    string label = $"{s.name}  MP{s.mpCost}" + (s.cooldownLeft > 0 ? $"  CD{s.cooldownLeft}" : "");
-                    grid.AddChild(MakeCmdButton(label, s.usable, s.reason, () => onSkill(opt)));
+                    Name = "Skills" + i, Position = new Vector2(215, 0), Size = new Vector2(656, 150),
+                    Visible = i == 0, MouseFilter = Control.MouseFilterEnum.Ignore
+                };
+                box.AddChild(row);
+                skillRows[i] = row;
+            }
+            if (pending?.skills != null)
+            {
+                int index = 0;
+                foreach (var skill in pending.skills)
+                {
+                    var opt = skill;
+                    var button = ActionButton(skillRows[index / 4], "Skill" + index, "", 164 * (index % 4),
+                        156, opt.usable, opt.reason, () => onSkill(opt));
+                    UI.HudStyle.Caption(button, opt.name, 4, 7, 148, 37, 22,
+                        opt.usable ? UI.HudStyle.Text : UI.HudStyle.Muted, HorizontalAlignment.Center);
+                    string cost = opt.cooldownLeft > 0 ? $"冷却 {opt.cooldownLeft} 回合" : $"法力 {opt.mpCost}";
+                    UI.HudStyle.Caption(button, cost, 4, 44, 148, 30, 18,
+                        opt.usable ? UI.HudStyle.Mint : new Color("efad88"), HorizontalAlignment.Center);
+                    button.TooltipText = string.IsNullOrEmpty(opt.reason) ? $"{opt.name}  ·  法力 {opt.mpCost}" : opt.reason;
+                    index++;
                 }
+            }
+            if (pages > 1)
+            {
+                void MovePage(int step)
+                {
+                    skillRows[page].Visible = false;
+                    page = (page + step + pages) % pages;
+                    skillRows[page].Visible = true;
+                }
+                ActionButton(box, "Previous", "‹", 168, 39, true, "上一组技能", () => MovePage(-1));
+                ActionButton(box, "Next", "›", 871, 39, true, "下一组技能", () => MovePage(1));
+            }
+            else if (pending?.skills == null || pending.skills.Count == 0)
+                UI.HudStyle.Caption(box, "暂无可用技能", 215, 70, 650, 64, 22, UI.HudStyle.Muted,
+                    HorizontalAlignment.Center);
 
             int itemCount = pending?.items?.Count ?? 0;
-            grid.AddChild(MakeCmdButton($"道 具({itemCount})", itemCount > 0,
-                itemCount > 0 ? null : "没有可用道具", () => OpenItemPicker(pending, onItem)));
+            ActionButton(box, "Items", $"道具 {itemCount}", 922, 116, itemCount > 0,
+                itemCount > 0 ? null : "没有可用道具", () => OpenItemPicker(pending, onItem));
             bool canFlee = pending == null || pending.canFlee;
-            grid.AddChild(MakeCmdButton("逃 跑", canFlee, canFlee ? null : "此战无法逃跑", onFlee));
-            grid.AddChild(MakeCmdButton("自 动", true, null, onAuto));
+            ActionButton(box, "Flee", "逃跑", 1046, 90, canFlee, canFlee ? null : "此战无法逃跑", onFlee);
+            ActionButton(box, "Auto", "自动", 1144, 90, true, "切换自动战斗", onAuto);
+        }
+
+        private Label _attackName, _assistName;
+
+        private Button ActionButton(Control parent, string name, string text, int x, int width,
+            bool enabled, string hint, Action onPress)
+        {
+            var b = MakeCmdButton(text, enabled, hint, onPress);
+            b.Name = name;
+            b.CustomMinimumSize = new Vector2(width, 84);
+            b.Position = new Vector2(x, 65);
+            b.Size = b.CustomMinimumSize;
+            parent.AddChild(b);
+            return b;
+        }
+
+        public void UpdateEnemyTarget(string enemy)
+        {
+            if (_attackName != null)
+                _attackName.Text = "攻击  ·  " + (string.IsNullOrEmpty(enemy) ? "自动选敌" : enemy);
         }
 
         /// <summary>道具二级选择面板：列出可用道具（名称/效果/持有数），选中即出手。</summary>
@@ -171,45 +217,39 @@ namespace Aetherwing.Godot.Battle
             _root.AddChild(dim);
             _itemPicker = dim;
 
-            var panel = UI.UiFactory.CreateFramedPanel(dim, "ItemPicker", new Vector2(520, 380));
-
-            var vb = new VBoxContainer();
-            vb.AddThemeConstantOverride("separation", 10);
-            vb.AnchorRight = 1; vb.AnchorBottom = 1;
-            vb.OffsetLeft = 34; vb.OffsetRight = -34; vb.OffsetTop = 26; vb.OffsetBottom = -26;
-            panel.AddChild(vb);
-
-            var title = new Label { Text = "使用道具（消耗本次行动）", HorizontalAlignment = HorizontalAlignment.Center };
-            title.AddThemeFontSizeOverride("font_size", 22);
-            title.AddThemeColorOverride("font_color", UI.UiFactory.TitleColor);
-            vb.AddChild(title);
-
-            _itemPickerTarget = new Label { HorizontalAlignment = HorizontalAlignment.Center };
-            _itemPickerTarget.AddThemeFontSizeOverride("font_size", 17);
-            _itemPickerTarget.AddThemeColorOverride("font_color", UI.UiFactory.SubTextColor);
-            vb.AddChild(_itemPickerTarget);
+            var panel = UI.HudStyle.Plate(dim, "ItemPicker", .5f, .5f, -280, -220, 560, 440);
+            UI.HudStyle.Caption(panel, "使用道具", 30, 14, 300, 48, 30, UI.HudStyle.Gold);
+            UI.HudStyle.Caption(panel, "消耗本次行动", 280, 17, 248, 40, 19, UI.HudStyle.Muted, HorizontalAlignment.Right);
+            _itemPickerTarget = UI.HudStyle.Caption(panel, "", 30, 68, 502, 40, 22, UI.HudStyle.Mint);
             RefreshItemPickerTarget();
-
-            var list = new VBoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-            list.AddThemeConstantOverride("separation", 6);
-            vb.AddChild(list);
-
+            var scroll = new ScrollContainer
+            {
+                Position = new Vector2(26, 120), Size = new Vector2(508, 225),
+                HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
+            };
+            panel.AddChild(scroll);
+            var list = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+            list.AddThemeConstantOverride("separation", 8);
+            scroll.AddChild(list);
             if (pending?.items != null)
-                foreach (var it in pending.items)
+                foreach (var item in pending.items)
                 {
-                    var opt = it; // 闭包快照
-                    string eff = opt.heal > 0 ? $"回复生命 {opt.heal}" : $"回复法力 {opt.mana}";
-                    list.AddChild(MakeCmdButton($"{opt.name}  ×{opt.quantity}   {eff}", true, null, () =>
+                    var opt = item;
+                    string effect = opt.heal > 0 ? $"生命 +{opt.heal}" : $"法力 +{opt.mana}";
+                    var choice = MakeCmdButton($"{opt.name}   ×{opt.quantity}       {effect}", true, null, () =>
                     {
                         CloseItemPicker();
                         onItem?.Invoke(opt);
-                    }));
+                    });
+                    choice.Icon = SpriteLoader.LoadItemIcon(opt.itemId);
+                    choice.AddThemeConstantOverride("icon_max_width", 41);
+                    list.AddChild(choice);
                 }
-
-            var back = MakeCmdButton("返 回", true, null, CloseItemPicker);
-            var hb = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
-            hb.AddChild(back);
-            vb.AddChild(hb);
+            var back = MakeCmdButton("返回", true, "重新选择目标或指令", CloseItemPicker);
+            back.Name = "Back";
+            back.Position = new Vector2(195, 361);
+            back.Size = new Vector2(170, 54);
+            panel.AddChild(back);
         }
 
         private void CloseItemPicker()
@@ -228,10 +268,10 @@ namespace Aetherwing.Godot.Battle
 
         private void RefreshItemPickerTarget()
         {
-            if (_itemPickerTarget == null || !IsInstanceValid(_itemPickerTarget)) return;
-            _itemPickerTarget.Text = string.IsNullOrEmpty(_allyTargetName)
-                ? "对 当前行动单位 使用（点己方单位可改目标）"
-                : $"对「{_allyTargetName}」使用（点己方单位可改目标）";
+            var target = string.IsNullOrEmpty(_allyTargetName) ? "当前角色" : _allyTargetName;
+            if (_assistName != null) _assistName.Text = $"治疗与道具  ·  {target}";
+            if (_itemPickerTarget != null && IsInstanceValid(_itemPickerTarget))
+                _itemPickerTarget.Text = $"使用对象  ·  {target}";
         }
 
         /// <summary>自动战斗中：底部只显示状态与「手动」按钮。</summary>
@@ -239,23 +279,13 @@ namespace Aetherwing.Godot.Battle
         {
             HideCommandBar();
 
-            var box = new HBoxContainer { Name = "AutoBar" };
-            box.AnchorLeft = 0.5f; box.AnchorRight = 0.5f; box.AnchorTop = 1f; box.AnchorBottom = 1f;
-            box.GrowHorizontal = Control.GrowDirection.Both;
-            box.GrowVertical = Control.GrowDirection.Begin;
-            box.OffsetBottom = -18;
-            box.AddThemeConstantOverride("separation", 12);
-            _root.AddChild(box);
+            var box = UI.HudStyle.Plate(_root, "AutoBar", .5f, 1, -190, -108, 380, 86);
             _cmdBar = box;
-
-            var lbl = new Label { Text = "自动战斗中…", VerticalAlignment = VerticalAlignment.Center };
-            lbl.AddThemeFontSizeOverride("font_size", 20);
-            lbl.AddThemeColorOverride("font_color", new Color(0.75f, 0.9f, 1f));
-            lbl.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, 0.85f));
-            lbl.AddThemeConstantOverride("outline_size", 5);
-            box.AddChild(lbl);
-
-            box.AddChild(MakeCmdButton("手 动", true, null, onManual));
+            UI.HudStyle.Caption(box, "自动战斗中", 26, 16, 165, 52, 24, UI.HudStyle.Mint);
+            var manual = MakeCmdButton("切回手动", true, null, onManual);
+            manual.Name = "Manual";
+            manual.Position = new Vector2(207, 15);
+            box.AddChild(manual);
         }
 
         public void HideCommandBar()
@@ -263,6 +293,8 @@ namespace Aetherwing.Godot.Battle
             CloseItemPicker();
             if (_cmdBar != null && IsInstanceValid(_cmdBar)) _cmdBar.QueueFree();
             _cmdBar = null;
+            _attackName = null;
+            _assistName = null;
         }
 
         /// <summary>短提示（指令无效/过期等），复用技能横幅位置。</summary>
@@ -274,18 +306,12 @@ namespace Aetherwing.Godot.Battle
 
         private Button MakeCmdButton(string text, bool enabled, string reason, Action onPress)
         {
-            var btn = new Button { Text = text, CustomMinimumSize = new Vector2(150, 56), Disabled = !enabled };
-            btn.AddThemeFontSizeOverride("font_size", 17);
-            if (!UI.UiFactory.ApplySkin(btn))
+            var btn = new Button
             {
-                var sb = new StyleBoxFlat
-                {
-                    BgColor = enabled ? new Color(0.2f, 0.32f, 0.55f) : new Color(0.25f, 0.25f, 0.28f)
-                };
-                sb.CornerRadiusTopLeft = sb.CornerRadiusTopRight = sb.CornerRadiusBottomLeft = sb.CornerRadiusBottomRight = 6;
-                btn.AddThemeStyleboxOverride("normal", sb);
-            }
-            if (!enabled && !string.IsNullOrEmpty(reason)) btn.TooltipText = reason;
+                Text = text, CustomMinimumSize = new Vector2(150, 56), Disabled = !enabled,
+                TooltipText = reason ?? ""
+            };
+            UI.HudStyle.Dress(btn);
             btn.Pressed += () => onPress?.Invoke();
             return btn;
         }
@@ -298,47 +324,32 @@ namespace Aetherwing.Godot.Battle
             dim.AnchorRight = 1; dim.AnchorBottom = 1;
             _root.AddChild(dim);
 
-            var panel = UI.UiFactory.CreateFramedPanel(_root, "ResultPanel", new Vector2(540, 420));
-            bool skinned = panel is NinePatchRect;
-
-            var vb = new VBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
-            vb.AddThemeConstantOverride("separation", 18);
-            vb.AnchorRight = 1; vb.AnchorBottom = 1;
-            vb.OffsetLeft = 34; vb.OffsetRight = -34; vb.OffsetTop = 30; vb.OffsetBottom = -30;
-            panel.AddChild(vb);
-
-            var title = new Label
+            var panel = UI.HudStyle.Plate(_root, "ResultPanel", .5f, .5f, -294, -230, 588, 460, 26);
+            string title = fled ? "脱离战斗" : victory ? "战斗胜利" : "战斗失败";
+            UI.HudStyle.Caption(panel, title, 18, 29, 552, 65, 42, UI.HudStyle.Gold, HorizontalAlignment.Center);
+            UI.HudStyle.Line(panel, 42, 110, 504, 2);
+            var scroll = new ScrollContainer
             {
-                Text = fled ? "脱  离" : (victory ? "胜  利" : "战  败"),
-                HorizontalAlignment = HorizontalAlignment.Center
+                Position = new Vector2(26, 132), Size = new Vector2(536, 205),
+                HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
             };
-            title.AddThemeFontSizeOverride("font_size", 48);
-            title.AddThemeColorOverride("font_color", skinned
-                ? (victory ? new Color(0.66f, 0.42f, 0.04f) : new Color(0.42f, 0.36f, 0.3f))
-                : (victory ? new Color(1f, 0.9f, 0.5f) : new Color(0.8f, 0.8f, 0.8f)));
-            vb.AddChild(title);
-
+            panel.AddChild(scroll);
+            var text = fled ? "已脱离战斗，未获得战利品。" : BuildRewardText(victory, reward);
+            if (string.IsNullOrWhiteSpace(text)) text = victory ? "战斗结束" : "休整后再试一次吧";
             var body = new Label
             {
-                HorizontalAlignment = HorizontalAlignment.Center,
-                Text = fled ? "已脱离战斗，未获得任何战利品。" : BuildRewardText(victory, reward)
+                Text = text, HorizontalAlignment = HorizontalAlignment.Center,
+                AutowrapMode = TextServer.AutowrapMode.WordSmart,
+                SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
             };
             body.AddThemeFontSizeOverride("font_size", 24);
-            body.AddThemeColorOverride("font_color", UI.UiFactory.SubTextColor);
-            vb.AddChild(body);
-
-            var btn = new Button { Text = "确 定", CustomMinimumSize = new Vector2(180, 52) };
-            btn.AddThemeFontSizeOverride("font_size", 24);
-            if (!UI.UiFactory.ApplySkin(btn))
-            {
-                var sb = new StyleBoxFlat { BgColor = new Color(0.25f, 0.5f, 0.9f) };
-                sb.CornerRadiusTopLeft = sb.CornerRadiusTopRight = sb.CornerRadiusBottomLeft = sb.CornerRadiusBottomRight = 6;
-                btn.AddThemeStyleboxOverride("normal", sb);
-            }
-            btn.Pressed += () => onClose?.Invoke();
-            var hb = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
-            hb.AddChild(btn);
-            vb.AddChild(hb);
+            body.AddThemeColorOverride("font_color", UI.HudStyle.Text);
+            scroll.AddChild(body);
+            var confirm = MakeCmdButton("确认", true, null, onClose);
+            UI.HudStyle.Dress(confirm, primary: true);
+            confirm.Position = new Vector2(186, 366);
+            confirm.Size = new Vector2(216, 60);
+            panel.AddChild(confirm);
         }
 
         private static string BuildRewardText(bool victory, Network.BattleReward r)

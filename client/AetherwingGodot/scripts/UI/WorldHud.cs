@@ -1,22 +1,23 @@
 using Godot;
 using Aetherwing.Godot.Core;
+using Aetherwing.Godot.Data;
 using Aetherwing.Godot.Map;
-using Aetherwing.Godot.Network;
+using static Aetherwing.Godot.UI.HudStyle;
 
 namespace Aetherwing.Godot.UI
 {
-    /// <summary>
-    /// 地图场景常驻 HUD（对应 Unity 版 WorldHud）：角色信息 + HP/MP + 功能按钮。
-    /// 骑乘按钮接 PlayerController；背包/宠物/任务/变身在阶段5 接入面板（暂占位提示）。
-    /// </summary>
     public partial class WorldHud : CanvasLayer
     {
         private PlayerController _player;
-        private Label _info;
-        private Label _quest, _morph;
+        private Label _name, _level, _gold, _hpText, _mpText, _morph, _mountLabel, _coords;
+        private TextureRect _portrait;
         private ProgressBar _hp, _mp;
-        private Button _mountBtn;
-        private bool _mounted;
+        private bool _mounted, _collapsed;
+        private Vector2I? _lastCell;
+        private Panel _tracker;
+        private Button _trackerToggle;
+        private readonly Label[] _titles = new Label[6], _counts = new Label[6];
+        private int _tracked;
 
         public static WorldHud Create(Node parent, PlayerController player)
         {
@@ -28,10 +29,9 @@ namespace Aetherwing.Godot.UI
         public override void _Ready()
         {
             Layer = 30;
-            BuildCharacterPanel();
-            BuildQuestTracker();
-            BuildMorphStatus();
-            BuildButtons();
+            BuildVitals();
+            BuildLocation();
+            BuildActions();
             EventBus.CharacterChanged += Refresh;
             EventBus.QuestsChanged += Refresh;
             EventBus.MorphChanged += Refresh;
@@ -45,157 +45,149 @@ namespace Aetherwing.Godot.UI
             EventBus.MorphChanged -= Refresh;
         }
 
-        private void BuildQuestTracker()
+        public override void _Process(double delta)
         {
-            var box = new PanelContainer
-            {
-                AnchorLeft = 0, AnchorTop = 0,
-                OffsetLeft = 20, OffsetTop = 132, OffsetRight = 320, OffsetBottom = 320,
-            };
-            var sb = new StyleBoxFlat { BgColor = new Color(0, 0, 0, 0.45f) };
-            sb.CornerRadiusTopLeft = sb.CornerRadiusTopRight = sb.CornerRadiusBottomLeft = sb.CornerRadiusBottomRight = 8;
-            sb.ContentMarginLeft = sb.ContentMarginRight = 12; sb.ContentMarginTop = sb.ContentMarginBottom = 8;
-            box.AddThemeStyleboxOverride("panel", sb);
-            AddChild(box);
-
-            _quest = new Label { VerticalAlignment = VerticalAlignment.Top, AutowrapMode = TextServer.AutowrapMode.WordSmart };
-            _quest.AddThemeFontSizeOverride("font_size", 16);
-            _quest.AddThemeColorOverride("font_color", new Color(0.95f, 0.9f, 0.7f));
-            box.AddChild(_quest);
+            if (_player == null || !IsInstanceValid(_player)) return;
+            var pos = _player.GlobalPosition;
+            var cell = new Vector2I(Mathf.RoundToInt(pos.X), Mathf.RoundToInt(pos.Z));
+            if (_lastCell == cell) return;
+            _lastCell = cell;
+            _coords.Text = $"({cell.X}, {cell.Y})";
         }
 
-        private void BuildMorphStatus()
+        private void BuildVitals()
         {
-            _morph = new Label
-            {
-                HorizontalAlignment = HorizontalAlignment.Center,
-                AnchorLeft = 0.5f, AnchorTop = 0, AnchorRight = 0.5f,
-                OffsetLeft = -260, OffsetRight = 260, OffsetTop = 16, OffsetBottom = 52,
-            };
-            _morph.AddThemeFontSizeOverride("font_size", 22);
-            _morph.AddThemeColorOverride("font_color", new Color(0.8f, 0.6f, 1f));
-            AddChild(_morph);
+            var box = Plate(this, "Vitals", 0, 0, 24, 22, 388, 132, 24);
+            _portrait = Picture(box, null, 12, 12, 108);
+            _portrait.StretchMode = TextureRect.StretchModeEnum.Scale;
+            _portrait.Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/hud_portrait.gdshader") };
+            _name = Caption(box, "", 134, 9, 154, 38, 27, Text);
+            _level = Caption(box, "", 286, 11, 82, 36, 22, Gold, HorizontalAlignment.Right);
+            _hp = Meter(box, 51, new Color("d14a49"), out _hpText);
+            _mp = Meter(box, 86, new Color("227eaf"), out _mpText);
+            var coins = Plate(this, "Coins", 0, 0, 29, 162, 184, 44, 20);
+            Caption(coins, "金币", 15, 1, 54, 40, 20, Gold);
+            _gold = Caption(coins, "", 65, 1, 104, 40, 20, Text, HorizontalAlignment.Right);
+            _morph = Caption(this, "", 224, 164, 380, 42, 21, Gold);
         }
 
-        private void BuildCharacterPanel()
+        private static ProgressBar Meter(Panel parent, int y, Color fill, out Label value)
         {
-            var box = new PanelContainer
+            var bar = new ProgressBar
             {
-                AnchorLeft = 0, AnchorTop = 0,
-                OffsetLeft = 20, OffsetTop = 20, OffsetRight = 320, OffsetBottom = 120,
+                Position = new Vector2(133, y), Size = new Vector2(236, 26),
+                ShowPercentage = false, MaxValue = 1, Step = 0.001,
+                MouseFilter = Control.MouseFilterEnum.Ignore
             };
-            var sb = new StyleBoxFlat { BgColor = new Color(0.06f, 0.08f, 0.14f, 0.85f) };
-            sb.CornerRadiusTopLeft = sb.CornerRadiusTopRight =
-                sb.CornerRadiusBottomLeft = sb.CornerRadiusBottomRight = 8;
-            sb.ContentMarginLeft = sb.ContentMarginRight = 14;
-            sb.ContentMarginTop = sb.ContentMarginBottom = 10;
-            box.AddThemeStyleboxOverride("panel", sb);
-            AddChild(box);
-
-            var vb = new VBoxContainer();
-            vb.AddThemeConstantOverride("separation", 6);
-            box.AddChild(vb);
-
-            _info = new Label();
-            _info.AddThemeFontSizeOverride("font_size", 20);
-            _info.AddThemeColorOverride("font_color", Colors.White);
-            vb.AddChild(_info);
-
-            _hp = MakeBar(vb, new Color(0.85f, 0.25f, 0.25f));
-            _mp = MakeBar(vb, new Color(0.25f, 0.45f, 0.9f));
-        }
-
-        private static ProgressBar MakeBar(Node parent, Color color)
-        {
-            var bar = new ProgressBar { CustomMinimumSize = new Vector2(280, 18), ShowPercentage = false, MaxValue = 1 };
-            var bg = new StyleBoxFlat { BgColor = new Color(0, 0, 0, 0.5f) };
-            var fg = new StyleBoxFlat { BgColor = color };
-            bg.CornerRadiusTopLeft = bg.CornerRadiusTopRight = bg.CornerRadiusBottomLeft = bg.CornerRadiusBottomRight = 4;
-            fg.CornerRadiusTopLeft = fg.CornerRadiusTopRight = fg.CornerRadiusBottomLeft = fg.CornerRadiusBottomRight = 4;
-            bar.AddThemeStyleboxOverride("background", bg);
-            bar.AddThemeStyleboxOverride("fill", fg);
+            bar.AddThemeStyleboxOverride("background", Edge(new Color("091b22"), new Color("547071"), 11, 1));
+            bar.AddThemeStyleboxOverride("fill", Edge(fill, fill.Lightened(0.21f), 11, 1));
             parent.AddChild(bar);
+            value = Caption(parent, "", 133, y - 4, 236, 33, 18, Text, HorizontalAlignment.Center);
             return bar;
         }
 
-        private void BuildButtons()
+        private void BuildLocation()
         {
-            var row = new HBoxContainer
+            var mapId = (GetParent() as MapBootstrap)?.MapId ?? GameManager.Instance.Session.Character?.currentMapId;
+            string location = mapId != null && ConfigLoader.Maps.TryGetValue(mapId, out var map) ? map.name : "九州";
+            var place = Plate(this, "Location", 1, 0, -342, 22, 318, 62, 23);
+            Caption(place, location, 21, 4, 165, 52, 26, Gold);
+            _coords = Caption(place, "", 175, 5, 122, 50, 21, Mint, HorizontalAlignment.Right);
+            _tracker = Plate(this, "QuestTracker", 1, 0, -342, 96, 318, 58);
+            _trackerToggle = new Button { Name = "Toggle", Size = new Vector2(306, 48), Position = new Vector2(6, 5),
+                Alignment = HorizontalAlignment.Right, TooltipText = "展开或收起任务" };
+            Dress(_trackerToggle, flat: true);
+            _tracker.AddChild(_trackerToggle);
+            Picture(_trackerToggle, Icon(3), 9, 4, 40);
+            Caption(_trackerToggle, "任务追踪", 61, 0, 160, 47, 23, Gold);
+            _trackerToggle.Pressed += () => { _collapsed = !_collapsed; LayoutTracker(); };
+            for (int i = 0; i < _titles.Length; i++)
             {
-                AnchorLeft = 1, AnchorTop = 1, AnchorRight = 1, AnchorBottom = 1,
-                OffsetLeft = -900, OffsetTop = -70, OffsetRight = -20, OffsetBottom = -20,
-                Alignment = BoxContainer.AlignmentMode.End,
-            };
-            row.AddThemeConstantOverride("separation", 10);
-            AddChild(row);
-
-            AddButton(row, "背包", InventoryPanel.Toggle);
-            AddButton(row, "技能", SkillPanel.Toggle);
-            AddButton(row, "宠物", PetPanel.Toggle);
-            AddButton(row, "任务", QuestPanel.Toggle);
-            AddButton(row, "变身", MorphPanel.Toggle);
-            AddButton(row, "时装", FashionPanel.Toggle);
-            AddButton(row, "秘境", DungeonPanel.Toggle);
-            _mountBtn = AddButton(row, "骑乘", ToggleMount);
+                _titles[i] = Caption(_tracker, "", 21, 56 + i * 36, 188, 35, 20, Text);
+                _counts[i] = Caption(_tracker, "", 208, 56 + i * 36, 90, 35, 19, Mint, HorizontalAlignment.Right);
+            }
         }
 
-        private static Button AddButton(Node parent, string text, System.Action onClick)
+        private void LayoutTracker()
         {
-            var btn = new Button { Text = text, CustomMinimumSize = new Vector2(96, 48) };
-            btn.AddThemeFontSizeOverride("font_size", 20);
-            if (!UiFactory.ApplySkin(btn))
+            int rows = _collapsed ? 0 : Mathf.Max(_tracked, 1);
+            _tracker.Size = new Vector2(318, 58 + (rows > 0 ? 12 + 36 * rows : 0));
+            _trackerToggle.Text = _collapsed ? $"+  {_tracked}   " : "−   ";
+            for (int i = 0; i < _titles.Length; i++)
             {
-                var c = new Color(0.2f, 0.32f, 0.55f);
-                var sb = new StyleBoxFlat { BgColor = c };
-                sb.CornerRadiusTopLeft = sb.CornerRadiusTopRight = sb.CornerRadiusBottomLeft = sb.CornerRadiusBottomRight = 6;
-                btn.AddThemeStyleboxOverride("normal", sb);
+                _titles[i].Visible = i < rows;
+                _counts[i].Visible = i < rows && _tracked > 0;
             }
-            btn.Pressed += () => onClick();
-            parent.AddChild(btn);
-            return btn;
+        }
+
+        private void BuildActions()
+        {
+            var tray = Plate(this, "Menu", 0.5f, 1, -398, -126, 796, 110, 26);
+            string[] names = { "背包", "技能", "宠物", "任务", "变身", "时装", "秘境", "骑乘" };
+            System.Action[] actions = { InventoryPanel.Toggle, SkillPanel.Toggle, PetPanel.Toggle,
+                QuestPanel.Toggle, MorphPanel.Toggle, FashionPanel.Toggle, DungeonPanel.Toggle, ToggleMount };
+            for (int i = 0; i < names.Length; i++)
+            {
+                int slot = i;
+                var button = new Button
+                {
+                    Name = "Slot" + slot, Position = new Vector2(12 + 97 * slot, 6),
+                    Size = new Vector2(93, 98), TooltipText = names[slot]
+                };
+                Dress(button, flat: true);
+                tray.AddChild(button);
+                if (slot != 0) Line(tray, 10 + 97 * slot, 28, 1, 54);
+                var icon = Picture(button, Icon(slot), 15, 2, 63);
+                var label = Caption(button, names[slot], 0, 62, 93, 34, 22, Text, HorizontalAlignment.Center);
+                if (slot == 7) _mountLabel = label;
+                button.MouseEntered += () => icon.Position = new Vector2(15, -3);
+                button.MouseExited += () => icon.Position = new Vector2(15, 2);
+                button.Pressed += () => actions[slot]();
+            }
         }
 
         private void ToggleMount()
         {
             _mounted = !_mounted;
             _player?.SetMounted(_mounted);
-            _mountBtn.Text = _mounted ? "下坐骑" : "骑乘";
+            _mountLabel.Text = _mounted ? "下骑" : "骑乘";
             ToastPanel.Show(_mounted ? "骑上飞宠，移速提升！" : "已下坐骑");
         }
 
         private void Refresh()
         {
-            var ch = GameManager.Instance.Session.Character;
-            if (ch == null) return;
-            string cls = Data.ConfigLoader.Classes.TryGetValue(ch.classId, out var c) ? c.name : ch.classId;
-            _info.Text = $"{ch.name}   {cls} Lv.{ch.level}   金币 {ch.gold}";
-            var s = ch.stats;
-            if (s != null)
-            {
-                _hp.Value = s.maxHp > 0 ? (double)s.hp / s.maxHp : 0;
-                _mp.Value = s.maxMp > 0 ? (double)s.mp / s.maxMp : 0;
-            }
-
-            // 任务追踪
             var session = GameManager.Instance.Session;
-            var sb = new System.Text.StringBuilder("【任务】\n");
-            int shown = 0;
+            var ch = session.Character;
+            if (ch == null) return;
+            _name.Text = ch.name;
+            _level.Text = $"Lv.{ch.level}";
+            _gold.Text = ch.gold.ToString("N0");
+            _gold.TooltipText = _gold.Text;
+            var fallback = ConfigLoader.Classes.TryGetValue(ch.classId, out var cls) ? cls.appearanceId : null;
+            _portrait.Texture = SpriteLoader.LoadFirstAppearance(ch.appearanceId, fallback);
+            if (_portrait.Material is ShaderMaterial portrait)
+                portrait.SetShaderParameter("focus", ch.appearanceId == "app_class_tiewufeng" ?
+                    new Vector2(0.57f, 0.31f) : new Vector2(0.5f, 0.33f));
+            var s = ch.stats;
+            _hp.Value = s?.maxHp > 0 ? (double)s.hp / s.maxHp : 0;
+            _mp.Value = s?.maxMp > 0 ? (double)s.mp / s.maxMp : 0;
+            _hpText.Text = s == null ? "生命" : $"生命  {s.hp} / {s.maxHp}";
+            _mpText.Text = s == null ? "法力" : $"法力  {s.mp} / {s.maxMp}";
+
+            _tracked = 0;
             foreach (var q in session.Quests)
             {
                 if (q.status != 1 && q.status != 2) continue;
-                if (!Data.ConfigLoader.Quests.TryGetValue(q.questId, out var def)) continue;
-                string state = q.status == 2 ? "[可提交]" : $"({q.progress}/{q.required})";
-                sb.Append($"· {def.name} {state}\n");
-                if (++shown >= 6) break;
+                if (!ConfigLoader.Quests.TryGetValue(q.questId, out var def)) continue;
+                _titles[_tracked].Text = def.name;
+                _counts[_tracked].Text = q.status == 2 ? "可提交" : $"{q.progress} / {q.required}";
+                if (++_tracked == _titles.Length) break;
             }
-            if (shown == 0) sb.Append("（无进行中任务，找村里的 NPC 聊聊吧）");
-            _quest.Text = sb.ToString();
-
-            // 变身状态
-            _morph.Text = !string.IsNullOrEmpty(ch.activeMorphId) &&
-                          Data.ConfigLoader.Morphs.TryGetValue(ch.activeMorphId, out var morph)
-                ? $"◈ 变身中: {morph.name}（剩余 {ch.morphSecondsLeft / 60} 分钟）"
-                : "";
+            if (_tracked == 0) _titles[0].Text = "暂无进行中任务";
+            LayoutTracker();
+            bool active = !string.IsNullOrEmpty(ch.activeMorphId);
+            _morph.Text = active && ConfigLoader.Morphs.TryGetValue(ch.activeMorphId, out var morph)
+                ? $"变身 · {morph.name}  {ch.morphSecondsLeft / 60} 分钟" : "";
         }
     }
 }

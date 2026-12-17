@@ -35,8 +35,12 @@ void fragment() {
     d = min(d, length(p - vec2(7.0, -8.5)) - 2.65);
     vec3 rock = texture(stone, p / 5.3).rgb;
     vec3 turf = texture(garden, p / 8.0).rgb;
+    // A planted border deepens the edge where the paving meets the lawn.
+    float fleck = texture(garden, p.yx / 3.4).r;
+    float shade = smoothstep(0.45, 1.65, d + 0.4 * fleck);
+    turf = mix(vec3(0.12, 0.24, 0.12), turf, 0.65 + 0.35 * shade);
     // Cool the turf under the canopy and leave the middle of the avenue sunlit.
-    turf = mix(turf, vec3(0.23, 0.35, 0.24), 0.56) * vec3(0.87, 0.85, 0.98);
+    turf = mix(turf, vec3(0.16, 0.34, 0.21), 0.55) * vec3(1.01, 0.90, 0.98);
     turf *= 0.69 + 0.31 * smoothstep(0.0, 0.8, d);
     vec3 paving = mix(rock, vec3(0.57, 0.53, 0.43), 0.34);
     vec3 jade = vec3(0.105, 0.235, 0.24);
@@ -53,6 +57,12 @@ void fragment() {
     color = mix(color, jade, 0.63 * max(lotus, rings));
     color = mix(color, brass, 0.74 * band(r, 3.71, 0.057, aa));
     float light = sin(0.57*p.x + 0.22*p.y) * sin(0.72*p.y - 0.2*p.x);
+    float margin = length((p - vec2(0.0, -15.0)) * vec2(0.075, 0.125));
+    float canopy = smoothstep(0.50, 1.25, margin) * (1.0 - smoothstep(-12.0, -7.0, p.y));
+    float dapple = smoothstep(.18, .62, texture(garden, p * .20).g);
+    color *= 1.0 - canopy * (0.24 + 0.13 * dapple);
+    float brick = abs(fract(atan(center.y,center.x + 0.0001) * 7.63944) - 0.5);
+    color = mix(color, jade, band(r, 3.71, 0.14, aa) * smoothstep(.41,.48,brick) * .52);
     color *= 0.91 + 0.08 * light + 0.09 * (1.0 - smoothstep(1.0, 5.0, r));
     ALBEDO = color;
 }

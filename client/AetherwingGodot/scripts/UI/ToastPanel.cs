@@ -16,8 +16,8 @@ namespace Aetherwing.Godot.UI
 
             _stack = new VBoxContainer
             {
-                AnchorLeft = 1, AnchorTop = 0, AnchorRight = 1, AnchorBottom = 0,
-                OffsetLeft = -440, OffsetTop = 24, OffsetRight = -24,
+                AnchorLeft = 0.5f, AnchorTop = 0, AnchorRight = 0.5f, AnchorBottom = 0,
+                OffsetLeft = -220, OffsetTop = 26, OffsetRight = 220, MouseFilter = Control.MouseFilterEnum.Ignore,
                 Alignment = BoxContainer.AlignmentMode.Begin,
             };
             _stack.AddThemeConstantOverride("separation", 8);
@@ -39,7 +39,7 @@ namespace Aetherwing.Godot.UI
         private void Push(string text)
         {
             var box = new PanelContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
-            var sb = new StyleBoxFlat { BgColor = new Color(0.1f, 0.13f, 0.22f, 0.92f) };
+            var sb = HudStyle.Edge(HudStyle.Ink, HudStyle.Rim, 18);
             sb.CornerRadiusTopLeft = sb.CornerRadiusTopRight =
                 sb.CornerRadiusBottomLeft = sb.CornerRadiusBottomRight = 6;
             sb.ContentMarginLeft = sb.ContentMarginRight = 14;
@@ -49,10 +49,11 @@ namespace Aetherwing.Godot.UI
             var label = new Label
             {
                 Text = text,
-                HorizontalAlignment = HorizontalAlignment.Left,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                MouseFilter = Control.MouseFilterEnum.Ignore,
                 AutowrapMode = TextServer.AutowrapMode.WordSmart,
             };
-            label.AddThemeFontSizeOverride("font_size", 18);
+            label.AddThemeFontSizeOverride("font_size", 21);
             label.AddThemeColorOverride("font_color", new Color(0.95f, 0.95f, 0.8f));
             box.AddChild(label);
 

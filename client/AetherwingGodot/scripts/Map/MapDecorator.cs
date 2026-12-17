@@ -103,13 +103,25 @@ namespace Aetherwing.Godot.Map
             ("zhucheng/tongyouminju_zhucheng_01",  -12f,   2f, 7f,  90f),
             ("zhucheng/tongyouminju_zhucheng_02",   12f,  -4f, 7f, 270f),
             ("zhucheng/tongyouminju_zhucheng_03",   13f,   7f, 7f, 250f),
-            ("zhucheng/zahuopu_zhucheng_01",        -9f,  -8f, 6f,  60f),  // 商人身后的杂货铺
+            ("zhucheng/zahuopu_zhucheng_01",        -9.8f, -8.6f, 5.7f, 60f),  // 商人身后的杂货铺
+            // Both sections meet behind the gate, leaving the portal point unchanged.
+            ("chengtian_gallery",                   -7.20f, -21.9f, 4.04f, 0f),
+            ("chengtian_gallery",                    7.20f, -21.9f, 4.04f, 0f),
+            ("zhucheng/cao_zhucheng_01",           -4.8f, -19.6f, 1.08f, 0f),
+            ("zhucheng/cao_zhucheng_01",            4.8f, -19.6f, 1.08f, 0f),
+            ("guanmu_cao_01",                       -9.3f, -19.5f, 1.22f, 0f),
+            ("guanmu_cao_01",                        9.3f, -19.5f, 1.22f, 0f),
+            ("huacao11",                           -10.2f, -14.2f, 0.86f, 0f),
+            ("huacao12",                             8.9f, -12.9f, 0.95f, 0f),
+            ("guanmu_cao_01",                        9.8f, -12.1f, 1.18f, 0f),
+            ("huacao11",                             5.8f, -11.4f, 0.62f, 0f),
+            ("huacao12",                            -6.9f, -11.7f, 0.7f, 0f),
             // A canopy beyond the gate and low planters frame the central route.
-            ("zhucheng/dashu_zhucheng_01_01",       -7f, -21f, 6.4f, 0f),
-            ("zhucheng/dashu_zhucheng_01_01",        7f, -21f, 6.4f, 0f),
+            ("zhucheng/dashu_zhucheng_01_01",       -7f, -20.0f, 5.3f, 0f),
+            ("zhucheng/dashu_zhucheng_01_01",        7f, -20.0f, 5.3f, 0f),
             ("taohuashu_jiaowai_D01",              -12f, -17.6f, 7.2f, 0f),
             ("taohuashu_jiaowai_D01",                11.8f, -12.5f, 5.6f, 0f),
-            ("zhucheng/shuichi_zhucheng_01",         -8.9f, -12.75f, 3.35f, 0f),
+            ("zhucheng/shuichi_zhucheng_01",         -8.25f, -13.6f, 3.4f, 0f),
             ("zhucheng/huatan_zhucheng_01",        -5.8f, -12.8f, 1.8f, 0f),
             ("zhucheng/huatan_zhucheng_01",         5.8f, -12.8f, 1.8f, 0f),
             ("taohuashu_jiaowai_D01",               -15f, -6.5f, 7.5f, 0f),
@@ -414,7 +426,14 @@ namespace Aetherwing.Godot.Map
                 if (parent is MapBootstrap map)
                 {
                     float footprint = Mathf.Clamp(width * 0.82f, height * 0.25f, height * 1.35f);
-                    Data.SpriteFootprint.AddContact(parent, sprite.Position, footprint, 0.31f);
+                    if (map.MapId == "map_maincity" && height > 1.2f && model != "chengtian_gallery")
+                    {
+                        // Cast a soft common shadow towards the lower right.
+                        var offset = new Vector3(0.13f, -0.008f, 0.055f) * visibleHeight;
+                        offset.Y = -0.008f;
+                        Data.SpriteFootprint.AddContact(parent, sprite.Position + offset, footprint * 1.42f, 0.23f);
+                    }
+                    Data.SpriteFootprint.AddContact(parent, sprite.Position, footprint, 0.39f);
                     if (visibleHeight >= 1.5f) map.TrackForeground(sprite, width, visibleHeight);
                 }
                 return true;

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Godot;
 using Aetherwing.Godot.Core;
 using Aetherwing.Godot.Data;
@@ -10,7 +9,7 @@ namespace Aetherwing.Godot.UI
     {
         private static QuestPanel _active;
         private Control _root, _box;
-        private readonly List<Node> _rows = new List<Node>();
+        private VBoxContainer _rows;
 
         public static void Toggle()
         {
@@ -23,12 +22,22 @@ namespace Aetherwing.Godot.UI
         {
             _root = new Control { AnchorRight = 1, AnchorBottom = 1 };
             AddChild(_root);
-            _box = UiFactory.CreateFramedPanel(_root, "Box", new Vector2(700, 640));
-            UiFactory.CreateText(_box, "任务日志", 30, new Vector2(0, 280), new Vector2(300, 44),
-                HorizontalAlignment.Center, UiFactory.TitleColor);
-            UiFactory.CreateButton(_box, "×", new Vector2(320, 285), new Vector2(46, 46), () => Toggle(),
-                new Color(0.6f, 0.25f, 0.25f));
-
+            _box = HudStyle.Plate(_root, "Box", .5f, .5f, -370, -316, 740, 632, 26);
+            HudStyle.Picture(_box, HudStyle.Icon(3), 24, 16, 54);
+            HudStyle.Caption(_box, "任务日志", 92, 16, 360, 54, 30, HudStyle.Gold);
+            var close = new Button { Name = "Close", Text = "×", Position = new Vector2(664, 17), Size = new Vector2(52, 52) };
+            HudStyle.Dress(close);
+            close.Pressed += Toggle;
+            _box.AddChild(close);
+            var scroll = new ScrollContainer
+            {
+                Position = new Vector2(26, 90), Size = new Vector2(688, 514),
+                HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
+            };
+            _box.AddChild(scroll);
+            _rows = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+            _rows.AddThemeConstantOverride("separation", 12);
+            scroll.AddChild(_rows);
             EventBus.QuestsChanged += Refresh;
             Refresh();
         }
@@ -41,46 +50,36 @@ namespace Aetherwing.Godot.UI
 
         private void Refresh()
         {
-            foreach (var r in _rows) r.QueueFree();
-            _rows.Clear();
-
-            var session = GameManager.Instance.Session;
-            int i = 0;
-            foreach (var q in session.Quests)
+            foreach (var old in _rows.GetChildren()) old.QueueFree();
+            int shown = 0;
+            foreach (var quest in GameManager.Instance.Session.Quests)
             {
-                if (!ConfigLoader.Quests.TryGetValue(q.questId, out var def)) continue;
-
-                string stateText = q.status switch
+                if (!ConfigLoader.Quests.TryGetValue(quest.questId, out var def)) continue;
+                string state = quest.status switch
                 {
-                    1 => $"进行中 ({q.progress}/{q.required})",
-                    2 => "可提交 ✓",
+                    1 => $"进行中   {quest.progress} / {quest.required}",
+                    2 => "可提交",
                     3 => "已完成",
-                    _ => "?",
+                    _ => "未接取"
                 };
-                Color stateColor = q.status switch
-                {
-                    2 => new Color(0.5f, 1f, 0.5f),
-                    3 => new Color(1, 1, 1, 0.35f),
-                    _ => new Color(1f, 0.9f, 0.6f),
-                };
-
-                var row = UiFactory.CreatePanel(_box, "Quest_" + q.questId, new Vector2(640, 84),
-                    new Color(0.12f, 0.16f, 0.26f, q.status == 3 ? 0.5f : 1f));
-                UiFactory.Reposition(row, new Vector2(640, 84), new Vector2(0, 200 - i * 94));
-                _rows.Add(row);
-
-                UiFactory.CreateText(row, def.name, 22, new Vector2(-120, 22), new Vector2(380, 30), HorizontalAlignment.Left);
-                UiFactory.CreateText(row, def.description, 15, new Vector2(-120, -14), new Vector2(380, 42),
-                    HorizontalAlignment.Left, new Color(1, 1, 1, 0.55f));
-                UiFactory.CreateText(row, stateText, 18, new Vector2(230, 22), new Vector2(160, 30),
-                    HorizontalAlignment.Right, stateColor);
-
-                if (++i >= 6) break;
+                var row = new Panel { CustomMinimumSize = new Vector2(0, 118) };
+                row.AddThemeStyleboxOverride("panel", HudStyle.Edge(new Color("1c3a43"), new Color("496369"), 14, 1));
+                _rows.AddChild(row);
+                HudStyle.Caption(row, def.name, 18, 7, 415, 38, 24, HudStyle.Text);
+                HudStyle.Caption(row, state, 437, 7, 208, 38, 20,
+                    quest.status == 2 ? HudStyle.Gold : HudStyle.Mint, HorizontalAlignment.Right);
+                var detail = HudStyle.Caption(row, def.description, 18, 46, 628, 62, 19, HudStyle.Muted);
+                detail.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+                detail.MaxLinesVisible = 2;
+                row.TooltipText = def.description;
+                shown++;
             }
-
-            if (i == 0)
-                _rows.Add(UiFactory.CreateText(_box, "暂无任务记录", 22, Vector2.Zero,
-                    new Vector2(300, 40), HorizontalAlignment.Center, UiFactory.SubTextColor));
+            if (shown == 0)
+            {
+                var empty = new Label { Text = "暂无任务记录", HorizontalAlignment = HorizontalAlignment.Center };
+                empty.AddThemeFontSizeOverride("font_size", 22);
+                _rows.AddChild(empty);
+            }
         }
     }
 }

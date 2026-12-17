@@ -69,10 +69,13 @@ namespace Aetherwing.Godot.Tests
                 await Frames(2);
                 GameManager.Instance.Session.Character = new CharacterDetail
                 {
-                    name = "铁无锋", level = 10, classId = "char_metal_m", currentMapId = "map_maincity",
+                    name = "铁无锋", level = 10, gold = 1280, classId = "char_metal_m", currentMapId = "map_maincity",
                     appearanceId = Hero, posX = 0, posZ = -15, skillIds = new(),
-                    stats = new Stats { hp = 100, maxHp = 100, mp = 80, maxMp = 80 }
+                    stats = new Stats { hp = 100, maxHp = 100, mp = 64, maxMp = 80 }
                 };
+                var quests = GameManager.Instance.Session.Quests;
+                quests.Add(new QuestState { questId = "q_city_01", status = 1, progress = 0, required = 1 });
+                quests.Add(new QuestState { questId = "q_merchant_shenmosuo_01", status = 2, progress = 1, required = 1 });
                 var city = new MapBootstrap { MapId = "map_maincity" };
                 AddChild(city);
                 await Frames(30);
@@ -87,6 +90,19 @@ namespace Aetherwing.Godot.Tests
                 await Frames(65);
                 Check(player.Position.DistanceTo(new Vector3(-3, 0, -12)) < 0.2f, "Arrival");
                 await Capture("03_market");
+                var tracker = city.GetNode<Panel>("WorldHud/QuestTracker");
+                float expanded = tracker.Size.Y;
+                Click(tracker, "Toggle");
+                Check(tracker.Size.Y < expanded, "Tracker does not collapse");
+                Click(tracker, "Toggle");
+                Click(city, "Slot3");
+                await Frames(8);
+                var journal = GetTree().CurrentScene.GetNode<CanvasLayer>("QuestPanel");
+                await Capture("15_journal");
+                await Frames(22);
+                Click(journal, "Close");
+                await Frames(2);
+                Check(!IsInstanceValid(journal), "Quest window did not close");
                 player.MoveTo(new Vector3(0, 0, -12));
                 await Frames(8);
                 Check(!sprite.FacingLeft && sprite.Frame >= 4, "Wrong row for right-facing walk");
@@ -109,10 +125,66 @@ namespace Aetherwing.Godot.Tests
         private static ReportAction Action(string skill, params ReportEvent[] events) =>
             new() { turn = 1, actorId = "c_0", skillId = skill, events = new(events) };
 
+        private static void Click(Node root, string name)
+        {
+            var button = root.FindChild(name, true, false) as Button;
+            Check(button != null && button.IsVisibleInTree() && !button.Disabled, $"Missing action {name}");
+            button.EmitSignal(BaseButton.SignalName.Pressed);
+        }
+
+        private async Task CheckCommands(BattleHud hud)
+        {
+            var pending = new BattlePending
+            {
+                actorUnitId = "c_0", turn = 1, canFlee = true, skills = new(),
+                items = new() { new ItemOption { itemId = "potion_hp_small", name = "小回元露", heal = 200, quantity = 3 } }
+            };
+            foreach (string id in new[] { "tie_duanjin", "tie_lianpo", "tie_wanfeng", "tie_lieyue", "tie_tianbeng" })
+            {
+                var skill = ConfigLoader.Skills[id];
+                bool cooling = id == "tie_lianpo";
+                pending.skills.Add(new SkillOption
+                {
+                    skillId = id, name = skill.name, mpCost = skill.mpCost, usable = !cooling,
+                    cooldownLeft = cooling ? 2 : 0, reason = cooling ? "技能冷却中" : null
+                });
+            }
+            string chosen = null;
+            hud.ShowCommandBar(pending, "铁无锋", "铁无锋", skill => chosen = skill.skillId,
+                () => chosen = "basic", () => chosen = "auto", item => chosen = item.itemId, () => chosen = "flee");
+            hud.UpdateEnemyTarget("翼滑螟");
+            await Frames(3);
+            Check(((Button)hud.FindChild("Skill1", true, false)).Disabled, "Cooldown ignored");
+            await Capture("16_commands");
+            await Frames(10);
+            Click(hud, "Next");
+            Click(hud, "Skill4");
+            Check(chosen == "tie_tianbeng", "Wrong skill callback");
+            Click(hud, "Previous");
+            Click(hud, "Items");
+            await Frames(3);
+            await Capture("17_items");
+            await Frames(5);
+            Click(hud, "Back");
+            Click(hud, "Basic");
+            Check(chosen == "basic", "Basic attack callback");
+            Click(hud, "Auto");
+            Check(chosen == "auto", "Auto callback");
+            hud.ShowAutoIndicator(() => chosen = "manual");
+            Click(hud, "Manual");
+            Check(chosen == "manual", "Manual callback");
+            hud.HideCommandBar();
+        }
+
         private async Task Replay()
         {
+            BattleContext.PendingReward = new BattleReward
+            {
+                exp = 120, gold = 68, petExp = 45, items = new() { new RewardItem { itemId = "potion_hp_small", quantity = 1 } }
+            };
             BattleContext.PendingReportJson = JsonConvert.SerializeObject(new Report
             {
+                result = 1,
                 initialUnits = new()
                 {
                     new ReportUnit { unitId = "c_0", name = "铁无锋", appearanceId = Hero, hp = 100, maxHp = 100 },
@@ -151,6 +223,8 @@ namespace Aetherwing.Godot.Tests
             GD.Print($"[SceneCombat] screen gap={separation:F1} hp span={hudSpan:F1}");
             await Frames(3);
             await Capture("14_formation");
+            var hud = (BattleHud)stage.FindChild("BattleHud", true, false);
+            await CheckCommands(hud);
             int chainMask = 0;
             bool chainContact = false;
             var home = actor.Position;
@@ -236,6 +310,10 @@ namespace Aetherwing.Godot.Tests
                     GD.Print($"[SceneCombat] blade={swingMask:X2} recoil={recoilMask:X2} chain={chainMask:X2}");
                     Check(swingMask == 0xff && recoilMask == 0xff && chainMask == 0xff, "Missing action cells");
                     await Capture("08_home");
+                    await Frames(54);
+                    Check(hud.FindChild("ResultPanel", true, false) != null, "No result panel");
+                    await Capture("18_result");
+                    await Frames(32);
                     return;
                 }
             }
