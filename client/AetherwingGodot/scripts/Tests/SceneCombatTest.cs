@@ -82,6 +82,10 @@ namespace Aetherwing.Godot.Tests
                 var player = city.GetNode<PlayerController>("Player");
                 var sprite = (SpriteAnimator)player.GetNode("Body").GetChild(0);
                 Check(sprite.GlobalPosition.Y is > -0.01f and < 0.01f, "Foot pivot left the ground");
+                var worldHud = city.GetNode<CanvasLayer>("WorldHud");
+                for (int i = 0; i < 8; ++i)
+                    CheckIcon(worldHud.GetNode<Button>("Menu/Slot" + i), 63);
+                CheckIcon(worldHud.GetNode<Button>("QuestTracker/Toggle"), 40);
                 await Capture("01_city");
                 player.MoveTo(new Vector3(-3, 0, -12));
                 await Frames(18);
@@ -98,8 +102,9 @@ namespace Aetherwing.Godot.Tests
                 Click(city, "Slot3");
                 await Frames(8);
                 var journal = GetTree().CurrentScene.GetNode<CanvasLayer>("QuestPanel");
+                CheckIcon((Panel)journal.FindChild("Box", true, false), 54);
                 await Capture("15_journal");
-                await Frames(22);
+                await Frames(46);
                 Click(journal, "Close");
                 await Frames(2);
                 Check(!IsInstanceValid(journal), "Quest window did not close");
@@ -124,6 +129,14 @@ namespace Aetherwing.Godot.Tests
 
         private static ReportAction Action(string skill, params ReportEvent[] events) =>
             new() { turn = 1, actorId = "c_0", skillId = skill, events = new(events) };
+
+        private static void CheckIcon(Control parent, int edge)
+        {
+            var icon = parent.GetChild<TextureRect>(0);
+            Check(icon?.Texture != null && icon.Size == new Vector2(edge, edge) &&
+                new Rect2(Vector2.Zero, parent.Size).Encloses(icon.GetRect()),
+                $"Missing or overflowing icon in {parent.Name}");
+        }
 
         private static void Click(Node root, string name)
         {
@@ -156,7 +169,7 @@ namespace Aetherwing.Godot.Tests
             await Frames(3);
             Check(((Button)hud.FindChild("Skill1", true, false)).Disabled, "Cooldown ignored");
             await Capture("16_commands");
-            await Frames(10);
+            await Frames(66);
             Click(hud, "Next");
             Click(hud, "Skill4");
             Check(chosen == "tie_tianbeng", "Wrong skill callback");
@@ -164,8 +177,14 @@ namespace Aetherwing.Godot.Tests
             Click(hud, "Items");
             await Frames(3);
             await Capture("17_items");
-            await Frames(5);
+            await Frames(40);
             Click(hud, "Back");
+            await Frames(2);
+            Click(hud, "Items");
+            Click(hud, "UseItem0");
+            Check(chosen == "potion_hp_small", "Wrong item callback");
+            Click(hud, "Flee");
+            Check(chosen == "flee", "Flee callback");
             Click(hud, "Basic");
             Check(chosen == "basic", "Basic attack callback");
             Click(hud, "Auto");
@@ -224,7 +243,14 @@ namespace Aetherwing.Godot.Tests
             await Frames(3);
             await Capture("14_formation");
             var hud = (BattleHud)stage.FindChild("BattleHud", true, false);
-            await CheckCommands(hud);
+            // Leave time to inspect each menu before the synthetic report starts.
+            double normalSpeed = Engine.TimeScale;
+            try
+            {
+                Engine.TimeScale = 0.1;
+                await CheckCommands(hud);
+            }
+            finally { Engine.TimeScale = normalSpeed; }
             int chainMask = 0;
             bool chainContact = false;
             var home = actor.Position;

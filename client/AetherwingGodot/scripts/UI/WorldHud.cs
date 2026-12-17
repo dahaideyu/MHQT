@@ -150,7 +150,8 @@ namespace Aetherwing.Godot.UI
         {
             _mounted = !_mounted;
             _player?.SetMounted(_mounted);
-            _mountLabel.Text = _mounted ? "下骑" : "骑乘";
+            _mountLabel.Text = _mounted ? "下坐骑" : "骑乘";
+            _mountLabel.GetParent<Button>().TooltipText = _mountLabel.Text;
             ToastPanel.Show(_mounted ? "骑上飞宠，移速提升！" : "已下坐骑");
         }
 
@@ -162,6 +163,7 @@ namespace Aetherwing.Godot.UI
             _name.Text = ch.name;
             _level.Text = $"Lv.{ch.level}";
             _gold.Text = ch.gold.ToString("N0");
+            _gold.MouseFilter = Control.MouseFilterEnum.Pass;
             _gold.TooltipText = _gold.Text;
             var fallback = ConfigLoader.Classes.TryGetValue(ch.classId, out var cls) ? cls.appearanceId : null;
             _portrait.Texture = SpriteLoader.LoadFirstAppearance(ch.appearanceId, fallback);

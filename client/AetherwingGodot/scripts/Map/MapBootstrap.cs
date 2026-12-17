@@ -124,7 +124,7 @@ namespace Aetherwing.Godot.Map
             {
                 env.AdjustmentSaturation = 1.05f;
                 env.AdjustmentContrast = 1.03f;
-            } // 3D 场景卡通化：按生态调色 + Glow + Filmic
+            }
             AddChild(new WorldEnvironment { Environment = env });
 
             // 平行光：给 3D 角色（受光材质）打亮；装饰/地面是 Unshaded 不受影响
@@ -384,7 +384,7 @@ namespace Aetherwing.Godot.Map
                 Text = text,
                 Modulate = color,
                 FontSize = 64,
-                PixelSize = 0.0075f,
+                PixelSize = parent is NpcInteractable ? 0.0062f : 0.0075f,
                 Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
                 NoDepthTest = true,
                 Shaded = false,

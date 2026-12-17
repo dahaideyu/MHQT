@@ -134,8 +134,8 @@ namespace Aetherwing.Godot.Map
             ("zhucheng/denglong_zhucheng_01",        3.6f, -11.1f, 2.5f, 0f),
             ("zhucheng/qizi_zhucheng_01",           -6.25f, -16.1f, 3.75f, 0f),
             ("zhucheng/qizi_zhucheng_01",            6.25f, -16.1f, 3.75f, 0f),
-            ("zhucheng/wuqitan_zhucheng_01",         6f,  -9f, 3f, 200f),  // 队长旁的兵器摊
-            ("zhucheng/zahuotansan_zhucheng_01",    -8.0f, -4.3f, 3.1f, 30f),
+            ("zhucheng/wuqitan_zhucheng_01",         6.8f, -8.6f, 4.35f, 200f),  // 队长旁的兵器摊
+            ("zhucheng/zahuotansan_zhucheng_01",    -8.6f, -4.3f, 4.15f, 30f),
             ("zhucheng/xianglu_zhucheng_01",         0f,   8f, 2.5f, 0f),  // 主殿前香炉
             ("zhucheng/yuanxinghuatan_zhucheng_01", -6f,   3f, 3f, 0f),
             ("zhucheng/huatan_zhucheng_01",          7f,  -2f, 3f, 0f),
@@ -429,8 +429,7 @@ namespace Aetherwing.Godot.Map
                     if (map.MapId == "map_maincity" && height > 1.2f && model != "chengtian_gallery")
                     {
                         // Cast a soft common shadow towards the lower right.
-                        var offset = new Vector3(0.13f, -0.008f, 0.055f) * visibleHeight;
-                        offset.Y = -0.008f;
+                        var offset = new Vector3(0.13f * visibleHeight, -0.008f, 0.055f * visibleHeight);
                         Data.SpriteFootprint.AddContact(parent, sprite.Position + offset, footprint * 1.42f, 0.23f);
                     }
                     Data.SpriteFootprint.AddContact(parent, sprite.Position, footprint, 0.39f);

@@ -241,6 +241,7 @@ namespace Aetherwing.Godot.Battle
                         CloseItemPicker();
                         onItem?.Invoke(opt);
                     });
+                    choice.Name = "UseItem" + list.GetChildCount();
                     choice.Icon = SpriteLoader.LoadItemIcon(opt.itemId);
                     choice.AddThemeConstantOverride("icon_max_width", 41);
                     list.AddChild(choice);

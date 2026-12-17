@@ -77,9 +77,10 @@ namespace Aetherwing.Godot.UI
         {
             var picture = new TextureRect
             {
+                // Set the minimum-size policy before assigning a large atlas cell.
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 Texture = tex, MouseFilter = Control.MouseFilterEnum.Ignore,
                 Position = new Vector2(x, y), Size = Vector2.One * size,
-                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
                 TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps
             };
