@@ -116,6 +116,8 @@ namespace Aetherwing.Godot.Tests
                 initialUnits = new()
                 {
                     new ReportUnit { unitId = "c_0", name = "铁无锋", appearanceId = Hero, hp = 100, maxHp = 100 },
+                    new ReportUnit { unitId = "c_1", name = "钥青锁", appearanceId = "app_class_yaoqingsuo",
+                        hp = 100, maxHp = 100 },
                     new ReportUnit { unitId = "mob", name = "翼滑螟", appearanceId = "app_mob_slimewing",
                         kind = 2, team = 1, hp = 100, maxHp = 100 }
                 },
@@ -124,8 +126,10 @@ namespace Aetherwing.Godot.Tests
                     Action(null, Event(BattleEventTypes.BuffTick, 5, "c_0"), Event(BattleEventTypes.Damage, 10)),
                     Action("tie_lianpo", Event(BattleEventTypes.Combo, 1), Event(BattleEventTypes.Damage, 10),
                         Event(BattleEventTypes.Combo, 2), Event(BattleEventTypes.Damage, 10)),
+                    new ReportAction { turn = 1, actorId = "c_1", skillId = "yao_jici",
+                        events = new() { Event(BattleEventTypes.Damage, 5) } },
                     Action("hai_chaoyong", Event(BattleEventTypes.Damage, 10)),
-                    Action(null, Event(BattleEventTypes.ItemUse, 1, "c_0"), Event(BattleEventTypes.Heal, 5, "c_0"))
+                    Action(null, new ReportEvent { type = BattleEventTypes.ItemUse, targetId = "c_0", param = "potion_hp_small" }, Event(BattleEventTypes.Heal, 5, "c_0"))
                 }
             });
             var stage = new BattleSceneBootstrap();
@@ -135,6 +139,11 @@ namespace Aetherwing.Godot.Tests
             var blade = actor.GetNode<SpriteAnimator>("Body");
             var slime = mob.GetNode<SpriteAnimator>("Body");
             int swingMask = 0, recoilMask = 0;
+            var second = (BattleUnitView)stage.FindChild("Unit_c_1", true, false);
+            var chain = second.GetNode<SpriteAnimator>("Body");
+            var secondHome = second.Position;
+            int chainMask = 0;
+            bool chainContact = false;
             var home = actor.Position;
             float span = home.DistanceTo(mob.Position);
             bool passedMidpoint = false, contact = false, combo = false, ranged = false;
@@ -142,12 +151,12 @@ namespace Aetherwing.Godot.Tests
             {
                 await Frames(1);
                 float travel = actor.Position.DistanceTo(home);
-                if (blade.SwordSwing && !contact)
+                if (blade.WeaponStrike && !contact)
                 {
                     Check(blade.PoseIndex < 4 || mob.CurrentHp < 100, "Contact passed without damage");
                     if (blade.PoseIndex < 4) Check(mob.CurrentHp == 100, "Damage during anticipation");
                 }
-                if (blade.SwordSwing && mob.CurrentHp >= 90)
+                if (blade.WeaponStrike && mob.CurrentHp >= 90)
                 {
                     int bit = 1 << blade.PoseIndex;
                     bool first = (swingMask & bit) == 0;
@@ -167,7 +176,7 @@ namespace Aetherwing.Godot.Tests
                 if (mob.CurrentHp == 90 && !contact)
                 {
                     Check(passedMidpoint && actor.Position.DistanceTo(mob.Position) is > 1.95f and < 2.3f, "Premature impact");
-                    Check(blade.SwordSwing && blade.PoseIndex == 4, "Wrong strike frame");
+                    Check(blade.WeaponStrike && blade.PoseIndex == 4, "Wrong strike frame");
                     Check(slime.SlimeRecoil && slime.PoseIndex == 0, "Late reaction");
                     var camera = GetViewport().GetCamera3D();
                     var tip = camera.UnprojectPosition(actor.ContactPoint(mob));
@@ -180,21 +189,43 @@ namespace Aetherwing.Godot.Tests
                 if (mob.CurrentHp == 70 && !combo)
                 {
                     Check(travel > span * 0.70f, "Combo returned early");
-                    Check(blade.SwordSwing && blade.PoseIndex == 4 && slime.SlimeRecoil, "Combo out of sync");
+                    Check(blade.WeaponStrike && blade.PoseIndex == 4 && slime.SlimeRecoil, "Combo out of sync");
                     combo = true;
                     await Capture("06_combo");
                 }
-                if (mob.CurrentHp == 60 && !ranged)
+                if (chain.WeaponStrike)
                 {
-                    Check(travel < 0.02f, "Ranged attack used melee travel");
+                    int bit = 1 << chain.PoseIndex;
+                    bool first = (chainMask & bit) == 0;
+                    chainMask |= bit;
+                    if (first && chain.PoseIndex == 2) await Capture("12_chain_raise");
+                }
+                if (mob.CurrentHp == 65 && !chainContact)
+                {
+                    Check(second.ChainStrike && chain.PoseIndex == 4 && slime.SlimeRecoil && slime.PoseIndex == 0,
+                        "Chain contact out of sync");
+                    Check(travel < 0.01f && second.Position.DistanceTo(mob.Position) is > 2.25f and < 2.45f,
+                        "Wrong chain range or previous actor still away");
+                    var camera = GetViewport().GetCamera3D();
+                    var point = camera.UnprojectPosition(second.ContactPoint(mob));
+                    var body = camera.UnprojectPosition(mob.GlobalPosition + camera.GlobalBasis.Y * mob.CenterY);
+                    Check(point.DistanceTo(body) < body.DistanceTo(camera.UnprojectPosition(mob.GlobalPosition)),
+                        "Dart misses the body");
+                    chainContact = true;
+                    await Capture("13_chain_contact");
+                }
+                if (mob.CurrentHp == 55 && !ranged)
+                {
+                    Check(travel < 0.02f && chainContact && secondHome.DistanceTo(second.Position) < 0.02f,
+                        "Ranged travel or chain recovery");
                     ranged = true;
                     await Capture("07_cast");
                 }
                 if (ranged && actor.CurrentHp == 100)
                 {
                     Check(contact && combo && travel < 0.01f, "Recovery or item use");
-                    GD.Print($"[SceneCombat] blade={swingMask:X2} recoil={recoilMask:X2}");
-                    Check(swingMask == 0xff && recoilMask == 0xff, "Missing action cells");
+                    GD.Print($"[SceneCombat] blade={swingMask:X2} recoil={recoilMask:X2} chain={chainMask:X2}");
+                    Check(swingMask == 0xff && recoilMask == 0xff && chainMask == 0xff, "Missing action cells");
                     await Capture("08_home");
                     return;
                 }

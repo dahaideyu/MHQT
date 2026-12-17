@@ -19,13 +19,14 @@ namespace Aetherwing.Godot.Battle
 
         private int _hp, _maxHp;
         internal int CurrentHp => _hp;
-        internal bool SwordSwing => _sprite?.SwordSwing == true;
+        internal bool WeaponStrike => _sprite?.WeaponStrike == true;
+        internal bool ChainStrike => WeaponStrike && _sprite.UsesChain;
         internal Vector3 BladePoint(Camera3D camera, int pose) => _sprite.BladePoint(camera, pose);
 
         internal Vector3 ContactPoint(BattleUnitView target)
         {
             var camera = GetViewport().GetCamera3D();
-            if (!SwordSwing || camera == null)
+            if (!WeaponStrike || camera == null)
                 return target.GlobalPosition + Vector3.Up * target.CenterY;
             return BladePoint(camera, 4);
         }
@@ -215,7 +216,7 @@ namespace Aetherwing.Godot.Battle
                         tex = SpriteLoader.LoadAppearance(visualId);
                     }
                 }
-                _sprite = new SpriteAnimator { Name = "Body" };
+                _sprite = new SpriteAnimator { Name = "Body", UseBattleStance = true };
                 AddChild(_sprite);
                 _sprite.Setup(visualId, tex, BodyHeight * 0.87f);
                 _sprite.Face(data.team == 1); // 敌方朝向我方
@@ -346,7 +347,8 @@ namespace Aetherwing.Godot.Battle
                 var delta = target._basePos - _basePos;
                 direction = delta.Normalized();
                 foreach (var overlay in _overlays) overlay.Visible = false;
-                float reach = Mathf.Min(delta.Length(), (BodyHeight + target.BodyHeight) * 0.435f);
+                float extension = _sprite?.UsesChain == true ? 0.47f : 0.435f;
+                float reach = Mathf.Min(delta.Length(), (BodyHeight + target.BodyHeight) * extension);
                 var contact = target._basePos - direction * reach;
                 var ready = contact - direction * 0.38f;
                 if (!repeat)
@@ -360,8 +362,8 @@ namespace Aetherwing.Godot.Battle
             bool plantOnContact = close && _sprite != null && _sprite.PrepareStrike();
             if (!close) _sprite?.Play("cast");
             PlayClip(_attackClip);
-            double prepareTime = SwordSwing ? (repeat ? 0.105 : 0.16) : (repeat ? 0.045 : 0.12);
-            double swingTime = SwordSwing ? (repeat ? 0.10 : 0.125) : (repeat ? 0.065 : 0.11);
+            double prepareTime = ChainStrike ? (repeat ? 0.10 : 0.13) : WeaponStrike ? (repeat ? 0.105 : 0.16) : (repeat ? 0.045 : 0.12);
+            double swingTime = ChainStrike ? 0.10 : WeaponStrike ? (repeat ? 0.10 : 0.125) : (repeat ? 0.065 : 0.11);
             var tween = CreateTween();
             tween.TweenMethod(Callable.From<float>(t =>
             {
@@ -394,7 +396,7 @@ namespace Aetherwing.Godot.Battle
         public async Task Recover()
         {
             if (IsDead) return;
-            if (_sprite != null && !SwordSwing)
+            if (_sprite != null && !WeaponStrike)
             {
                 var finish = CreateTween();
                 finish.TweenMethod(Callable.From<float>(_sprite.SeekPose), 0.5f, 1f, 0.10);

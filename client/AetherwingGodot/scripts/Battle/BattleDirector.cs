@@ -490,7 +490,7 @@ namespace Aetherwing.Godot.Battle
                             if (ev.param == "elem:strong") target.ShowStatusText("克制!");
                             else if (ev.param == "elem:weak") target.ShowStatusText("抵抗…");
                         }
-                        if (actor.SwordSwing) await actor.FollowThrough(HitInterval);
+                        if (actor.WeaponStrike) await actor.FollowThrough(HitInterval);
                         else await Wait(HitInterval);
                         break;
 

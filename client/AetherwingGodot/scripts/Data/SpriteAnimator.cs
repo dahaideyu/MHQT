@@ -15,7 +15,11 @@ namespace Aetherwing.Godot.Data
         private bool _sheet;
         private Vector2 _anchor;
         public bool FacingLeft { get; private set; }
-        internal bool SwordSwing => _sheet && _state == "attack" && _appearance == "app_class_tiewufeng";
+        internal bool UseBattleStance { get; init; }
+        private bool _guard;
+        internal bool UsesChain => _appearance == "app_class_yaoqingsuo";
+        internal bool WeaponStrike => _sheet && _state == "attack" &&
+            (_appearance == "app_class_tiewufeng" || UsesChain);
         internal bool SlimeRecoil => _sheet && _state == "hit" && _appearance == "app_mob_slimewing";
         internal int PoseIndex { get; private set; } = -1;
 
@@ -24,34 +28,45 @@ namespace Aetherwing.Godot.Data
         private static readonly float[] SwordPivot = { .526f, .506f, .463f, .424f, .325f, .35f, .414f, .484f };
         private static readonly float[] SwordFloor = { .955f, .954f, .955f, .953f, .95f, .95f, .948f, .949f };
 
+        private static readonly float[] ChainPivot = { .536f, .511f, .467f, .404f, .30f, .35f, .41f, .537f };
+        private static readonly float[] ChainFloor = { .951f, .958f, .957f, .941f, .939f, .95f, .946f, .95f };
+        private float Pivot(int frame) => (UsesChain ? ChainPivot : SwordPivot)[frame];
+        private float Floor(int frame) => (UsesChain ? ChainFloor : SwordFloor)[frame];
+
         private void SampleTile(int index)
         {
             PoseIndex = index;
             float w = (float)Texture.GetWidth() / Columns;
             float h = (float)Texture.GetHeight() / Rows;
-            float inset = SwordSwing ? 1.5f : 7f;
+            bool blade = WeaponStrike || _guard;
+            float inset = blade ? 1.5f : 7f;
             // The source is 1774 x 887. Compute fractional tile boundaries and
             // isolate the cell interior so filtering cannot sample a neighbour.
             RegionRect = new Rect2((index % Columns) * w + inset, (index / Columns) * h + inset,
                 w - inset * 2, h - inset * 2);
-            float floor = SwordSwing ? SwordFloor[index] : (index < 4 ? .902f : .890f);
-            float x = SwordSwing ? (0.5f - SwordPivot[index]) * w : 0;
+            float floor = blade ? Floor(index) : (index < 4 ? .902f : .890f);
+            float x = blade ? (0.5f - Pivot(index)) * w : 0;
             Offset = new Vector2(FlipH ? -x : x, (floor - 0.5f) * h);
-            PixelSize = _height / (h * (SwordSwing ? .89f : .75f));
+            PixelSize = _height / (h * (blade ? .89f : .75f));
         }
 
         // Project artwork coordinates onto the billboard instead of aiming at
         // the centre of the victim. The same pivot is used by the animation.
         internal Vector3 BladePoint(Camera3D cam, int pose)
         {
-            var tip = pose switch
+            var tip = UsesChain ? pose switch
+            {
+                2 => new Vector2(.92f, .185f),
+                3 => new Vector2(.98f, .165f),
+                _ => new Vector2(.99f, .56f)
+            } : pose switch
             {
                 2 => new Vector2(.12f, .035f),
                 3 => new Vector2(.941f, .041f),
                 _ => new Vector2(.981f, .60f)
             };
-            float x = (tip.X - SwordPivot[pose]) * Texture.GetWidth() / Columns * PixelSize;
-            float y = (SwordFloor[pose] - tip.Y) * Texture.GetHeight() / Rows * PixelSize;
+            float x = (tip.X - Pivot(pose)) * Texture.GetWidth() / Columns * PixelSize;
+            float y = (Floor(pose) - tip.Y) * Texture.GetHeight() / Rows * PixelSize;
             return GlobalPosition + cam.GlobalBasis.X * (FlipH ? -x : x) + cam.GlobalBasis.Y * y;
         }
 
@@ -119,14 +134,23 @@ namespace Aetherwing.Godot.Data
                 "attack" or "cast" or "hit" => SpriteLoader.LoadAnimSheet(_appearance, state),
                 _ => _idle
             };
+            // Keep the same costume, head size and weapon in guard and attack.
+            // Exploration still uses the portrait. Never borrow another skin's blade.
+            _guard = false;
+            if (UseBattleStance && sheet == null && state is ("idle" or "hit" or "cast") &&
+                (UsesChain || _appearance == "app_class_tiewufeng"))
+            {
+                sheet = SpriteLoader.LoadAnimSheet(_appearance, "attack");
+                _guard = sheet != null;
+            }
             _sheet = sheet != null;
             Frame = 0;
             PoseIndex = -1;
-            RegionEnabled = SwordSwing || SlimeRecoil;
+            RegionEnabled = WeaponStrike || SlimeRecoil || _guard;
             Hframes = _sheet && !RegionEnabled ? Columns : 1;
             Vframes = _sheet && !RegionEnabled ? Rows : 1;
             Texture = sheet ?? _portrait;
-            if (RegionEnabled) SampleTile(0);
+            if (RegionEnabled) SampleTile(_guard ? 7 : 0);
             else SpriteFootprint.Anchor(this, _height);
             _anchor = Offset;
             Face(FacingLeft);
@@ -161,7 +185,7 @@ namespace Aetherwing.Godot.Data
 
         public void SeekPose(float progress)
         {
-            if (!_sheet || _state is not ("attack" or "cast" or "hit")) return;
+            if (_guard || !_sheet || _state is not ("attack" or "cast" or "hit")) return;
             int index = Mathf.Clamp((int)(progress * Count), 0, Count - 1);
             if (RegionEnabled)
             {
@@ -173,8 +197,9 @@ namespace Aetherwing.Godot.Data
         public override void _Process(double delta)
         {
             if (_state != "idle") return;
-            _phase = (_phase + delta * (_sheet ? 10.0 / Count : 0.34)) % 1.0;
-            if (_sheet) Frame = (int)(_phase * Count);
+            bool loop = _sheet && !_guard;
+            _phase = (_phase + delta * (loop ? 10.0 / Count : 0.34)) % 1.0;
+            if (loop) Frame = (int)(_phase * Count);
             else Offset = _anchor + Vector2.Down * (0.006f * _height * Mathf.Sin((float)_phase * Mathf.Tau) / PixelSize);
         }
     }

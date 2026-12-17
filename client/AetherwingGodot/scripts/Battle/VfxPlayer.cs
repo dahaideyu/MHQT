@@ -25,8 +25,8 @@ namespace Aetherwing.Godot.Battle
             if (camera == null || target == null || target == actor) return null;
             var start = camera.UnprojectPosition(actor.GlobalPosition + Vector3.Up * actor.CenterY);
             var end = camera.UnprojectPosition(target.GlobalPosition + Vector3.Up * target.CenterY);
-            bool trackSword = close && actor.SwordSwing;
-            if (trackSword)
+            bool trackWeapon = close && actor.WeaponStrike;
+            if (trackWeapon)
             {
                 start = camera.UnprojectPosition(actor.BladePoint(camera, 2));
                 end = camera.UnprojectPosition(actor.BladePoint(camera, 4));
@@ -37,7 +37,7 @@ namespace Aetherwing.Godot.Battle
             var normal = new Vector2(delta.Y, -delta.X).Normalized();
             if (normal.Y > 0) normal = -normal;
             var bend = normal * Mathf.Min(length * (close ? 0.65f : 0.12f), 110f);
-            var color = close ? new Color(1, 0.82f, 0.47f) :
+            var color = actor.ChainStrike ? new Color(0.36f, 1f, 0.93f) : close ? new Color(1, 0.82f, 0.47f) :
                 actor.Team == target.Team ? new Color(0.49f, 1, 0.76f) : new Color(0.46f, 0.86f, 1);
             var ramp = new Gradient();
             ramp.SetColor(0, new Color(color.R, color.G, color.B, 0));
@@ -56,7 +56,7 @@ namespace Aetherwing.Godot.Battle
             for (int i = 0; i <= 12; ++i) line.AddPoint(start);
             return progress =>
             {
-                if (trackSword)
+                if (trackWeapon)
                 {
                     // Include the actor's lunge when fitting the sweep to the three tip positions.
                     delta = camera.UnprojectPosition(actor.BladePoint(camera, 4)) - start;
