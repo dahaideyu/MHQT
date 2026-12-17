@@ -142,6 +142,15 @@ namespace Aetherwing.Godot.Tests
             var second = (BattleUnitView)stage.FindChild("Unit_c_1", true, false);
             var chain = second.GetNode<SpriteAnimator>("Body");
             var secondHome = second.Position;
+            var lens = GetViewport().GetCamera3D();
+            float separation = Mathf.Abs(lens.UnprojectPosition(actor.GlobalPosition).X -
+                lens.UnprojectPosition(second.GlobalPosition).X);
+            float hudSpan = lens.UnprojectPosition(second.GlobalPosition + Vector3.Up * second.HeadY)
+                .DistanceTo(lens.UnprojectPosition(second.GlobalPosition + Vector3.Up * second.HeadY + Vector3.Right * 1.6f));
+            Check(separation > hudSpan, "Party members overlap in screen space");
+            GD.Print($"[SceneCombat] screen gap={separation:F1} hp span={hudSpan:F1}");
+            await Frames(3);
+            await Capture("14_formation");
             int chainMask = 0;
             bool chainContact = false;
             var home = actor.Position;

@@ -80,9 +80,9 @@ namespace Aetherwing.Godot.Battle
         /// </summary>
         private static Vector2 Formation(int slot) => slot switch
         {
-            0 => new Vector2(1.9f, -2.0f),   // 后排（本体 / 首只怪）
-            1 => new Vector2(0.2f, -0.1f),   // 中排
-            2 => new Vector2(-0.6f, 1.2f),   // 前排（离相机最近，脚底贴指令栏上沿）
+            0 => new Vector2(2.16f, -2.0f),  // Rear: leave the HUD clear of the middle rank.
+            1 => new Vector2(-0.76f, -0.45f),
+            2 => new Vector2(-2.10f, 1.2f),  // Front: keep feet above the command panel.
             3 => new Vector2(3.4f, -1.2f),   // 召唤物等追加单位：塞进外侧空位
             _ => new Vector2(1.2f, 1.8f),
         };
