@@ -15,6 +15,45 @@ namespace Aetherwing.Godot.Data
         private bool _sheet;
         private Vector2 _anchor;
         public bool FacingLeft { get; private set; }
+        internal bool SwordSwing => _sheet && _state == "attack" && _appearance == "app_class_tiewufeng";
+        internal bool SlimeRecoil => _sheet && _state == "hit" && _appearance == "app_mob_slimewing";
+        internal int PoseIndex { get; private set; } = -1;
+
+        // Horizontal body pivot and planted foot line, measured in tile fractions.
+        // The arms and blade can leave the body silhouette without moving its root.
+        private static readonly float[] SwordPivot = { .526f, .506f, .463f, .424f, .325f, .35f, .414f, .484f };
+        private static readonly float[] SwordFloor = { .955f, .954f, .955f, .953f, .95f, .95f, .948f, .949f };
+
+        private void SampleTile(int index)
+        {
+            PoseIndex = index;
+            float w = (float)Texture.GetWidth() / Columns;
+            float h = (float)Texture.GetHeight() / Rows;
+            float inset = SwordSwing ? 1.5f : 7f;
+            // The source is 1774 x 887. Compute fractional tile boundaries and
+            // isolate the cell interior so filtering cannot sample a neighbour.
+            RegionRect = new Rect2((index % Columns) * w + inset, (index / Columns) * h + inset,
+                w - inset * 2, h - inset * 2);
+            float floor = SwordSwing ? SwordFloor[index] : (index < 4 ? .902f : .890f);
+            float x = SwordSwing ? (0.5f - SwordPivot[index]) * w : 0;
+            Offset = new Vector2(FlipH ? -x : x, (floor - 0.5f) * h);
+            PixelSize = _height / (h * (SwordSwing ? .89f : .75f));
+        }
+
+        // Project artwork coordinates onto the billboard instead of aiming at
+        // the centre of the victim. The same pivot is used by the animation.
+        internal Vector3 BladePoint(Camera3D cam, int pose)
+        {
+            var tip = pose switch
+            {
+                2 => new Vector2(.12f, .035f),
+                3 => new Vector2(.941f, .041f),
+                _ => new Vector2(.981f, .60f)
+            };
+            float x = (tip.X - SwordPivot[pose]) * Texture.GetWidth() / Columns * PixelSize;
+            float y = (SwordFloor[pose] - tip.Y) * Texture.GetHeight() / Rows * PixelSize;
+            return GlobalPosition + cam.GlobalBasis.X * (FlipH ? -x : x) + cam.GlobalBasis.Y * y;
+        }
 
         // Three authored sheets have one four-frame cycle per facing. The
         // others are frontal eight-frame cycles; never flip equipment mid-loop.
@@ -33,7 +72,8 @@ namespace Aetherwing.Godot.Data
             bool drawnLeft = !_sheet && _appearance is ("app_class_tiewufeng" or
                 "app_class_panlingyu" or "app_class_haiguanlan" or "app_class_fentianjin" or
                 "app_class_yanbudong" or "app_class_tianxuanji" or "app_class_luochaoyin");
-            FlipH = left != drawnLeft;
+            FlipH = left != (drawnLeft || _appearance == "app_mob_slimewing");
+            if (PoseIndex >= 0) SampleTile(PoseIndex);
         }
 
         private void SetStep()
@@ -66,7 +106,11 @@ namespace Aetherwing.Godot.Data
 
         public void Play(string state)
         {
-            if (state == _state) return;
+            if (state == _state)
+            {
+                if (state is "attack" or "cast" or "hit") SeekPose(0);
+                return;
+            }
             _state = state;
             _phase = 0;
             var sheet = state switch
@@ -77,10 +121,13 @@ namespace Aetherwing.Godot.Data
             };
             _sheet = sheet != null;
             Frame = 0;
-            Hframes = _sheet ? Columns : 1;
-            Vframes = _sheet ? Rows : 1;
+            PoseIndex = -1;
+            RegionEnabled = SwordSwing || SlimeRecoil;
+            Hframes = _sheet && !RegionEnabled ? Columns : 1;
+            Vframes = _sheet && !RegionEnabled ? Rows : 1;
             Texture = sheet ?? _portrait;
-            SpriteFootprint.Anchor(this, _height);
+            if (RegionEnabled) SampleTile(0);
+            else SpriteFootprint.Anchor(this, _height);
             _anchor = Offset;
             Face(FacingLeft);
         }
@@ -92,6 +139,11 @@ namespace Aetherwing.Godot.Data
             _phase = (_phase + metres / ((Directional ? 1.2f : 1.95f) * _height)) % 1.0;
             if (_sheet) SetStep();
             else Offset = _anchor + Vector2.Down * (0.024f * _height * Mathf.Abs(Mathf.Sin((float)_phase * Mathf.Tau)) / PixelSize);
+        }
+
+        internal void EndReaction()
+        {
+            if (_state == "hit") Play("idle");
         }
 
         internal bool PrepareStrike()
@@ -109,8 +161,13 @@ namespace Aetherwing.Godot.Data
 
         public void SeekPose(float progress)
         {
-            if (_sheet && _state is ("attack" or "cast" or "hit"))
-                Frame = Mathf.Clamp((int)(progress * Count), 0, Count - 1);
+            if (!_sheet || _state is not ("attack" or "cast" or "hit")) return;
+            int index = Mathf.Clamp((int)(progress * Count), 0, Count - 1);
+            if (RegionEnabled)
+            {
+                if (index != PoseIndex) SampleTile(index);
+            }
+            else Frame = index;
         }
 
         public override void _Process(double delta)

@@ -132,6 +132,9 @@ namespace Aetherwing.Godot.Tests
             AddChild(stage);
             var actor = (BattleUnitView)stage.FindChild("Unit_c_0", true, false);
             var mob = (BattleUnitView)stage.FindChild("Unit_mob", true, false);
+            var blade = actor.GetNode<SpriteAnimator>("Body");
+            var slime = mob.GetNode<SpriteAnimator>("Body");
+            int swingMask = 0, recoilMask = 0;
             var home = actor.Position;
             float span = home.DistanceTo(mob.Position);
             bool passedMidpoint = false, contact = false, combo = false, ranged = false;
@@ -139,6 +142,22 @@ namespace Aetherwing.Godot.Tests
             {
                 await Frames(1);
                 float travel = actor.Position.DistanceTo(home);
+                if (blade.SwordSwing && !contact)
+                {
+                    Check(blade.PoseIndex < 4 || mob.CurrentHp < 100, "Contact passed without damage");
+                    if (blade.PoseIndex < 4) Check(mob.CurrentHp == 100, "Damage during anticipation");
+                }
+                if (blade.SwordSwing && mob.CurrentHp >= 90)
+                {
+                    int bit = 1 << blade.PoseIndex;
+                    bool first = (swingMask & bit) == 0;
+                    swingMask |= bit;
+                    if (first && blade.PoseIndex == 2) await Capture("09_raise");
+                    if (first && blade.PoseIndex == 3) await Capture("10_swing");
+                    if (first && blade.PoseIndex == 5) await Capture("11_follow");
+                }
+                if (slime.SlimeRecoil && mob.CurrentHp == 90)
+                    recoilMask |= 1 << slime.PoseIndex;
                 if (mob.CurrentHp == 100 && travel > span * 0.33f && travel < span * 0.68f && !passedMidpoint)
                 {
                     Check(actor.CurrentHp == 95, "DOT must precede the strike");
@@ -148,12 +167,20 @@ namespace Aetherwing.Godot.Tests
                 if (mob.CurrentHp == 90 && !contact)
                 {
                     Check(passedMidpoint && actor.Position.DistanceTo(mob.Position) is > 1.95f and < 2.3f, "Premature impact");
+                    Check(blade.SwordSwing && blade.PoseIndex == 4, "Wrong strike frame");
+                    Check(slime.SlimeRecoil && slime.PoseIndex == 0, "Late reaction");
+                    var camera = GetViewport().GetCamera3D();
+                    var tip = camera.UnprojectPosition(actor.ContactPoint(mob));
+                    var body = camera.UnprojectPosition(mob.GlobalPosition + camera.GlobalBasis.Y * mob.CenterY);
+                    float size = body.DistanceTo(camera.UnprojectPosition(mob.GlobalPosition));
+                    Check(tip.DistanceTo(body) < size, "Sword misses the body");
                     contact = true;
                     await Capture("05_contact");
                 }
                 if (mob.CurrentHp == 70 && !combo)
                 {
                     Check(travel > span * 0.70f, "Combo returned early");
+                    Check(blade.SwordSwing && blade.PoseIndex == 4 && slime.SlimeRecoil, "Combo out of sync");
                     combo = true;
                     await Capture("06_combo");
                 }
@@ -166,6 +193,8 @@ namespace Aetherwing.Godot.Tests
                 if (ranged && actor.CurrentHp == 100)
                 {
                     Check(contact && combo && travel < 0.01f, "Recovery or item use");
+                    GD.Print($"[SceneCombat] blade={swingMask:X2} recoil={recoilMask:X2}");
+                    Check(swingMask == 0xff && recoilMask == 0xff, "Missing action cells");
                     await Capture("08_home");
                     return;
                 }

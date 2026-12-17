@@ -19,6 +19,16 @@ namespace Aetherwing.Godot.Battle
 
         private int _hp, _maxHp;
         internal int CurrentHp => _hp;
+        internal bool SwordSwing => _sprite?.SwordSwing == true;
+        internal Vector3 BladePoint(Camera3D camera, int pose) => _sprite.BladePoint(camera, pose);
+
+        internal Vector3 ContactPoint(BattleUnitView target)
+        {
+            var camera = GetViewport().GetCamera3D();
+            if (!SwordSwing || camera == null)
+                return target.GlobalPosition + Vector3.Up * target.CenterY;
+            return BladePoint(camera, 4);
+        }
         private int _popupSide = 1;
 
         private Vector3 PopupAnchor()
@@ -350,28 +360,41 @@ namespace Aetherwing.Godot.Battle
             bool plantOnContact = close && _sprite != null && _sprite.PrepareStrike();
             if (!close) _sprite?.Play("cast");
             PlayClip(_attackClip);
+            double prepareTime = SwordSwing ? (repeat ? 0.105 : 0.16) : (repeat ? 0.045 : 0.12);
+            double swingTime = SwordSwing ? (repeat ? 0.10 : 0.125) : (repeat ? 0.065 : 0.11);
             var tween = CreateTween();
             tween.TweenMethod(Callable.From<float>(t =>
             {
                 Position = from.Lerp(windup, t);
                 _sprite?.SeekPose(t * 0.25f);
-            }), 0f, 1f, repeat ? 0.045 : 0.12).SetTrans(Tween.TransitionType.Sine);
+            }), 0f, 1f, prepareTime).SetTrans(Tween.TransitionType.Sine);
             System.Action<float> sweep = null;
             tween.TweenCallback(Callable.From(() => { sweep = VfxPlayer.MakeTrail(this, target, close); }));
             tween.TweenMethod(Callable.From<float>(t =>
             {
                 Position = windup.Lerp(end, t);
                 if (plantOnContact && t >= 0.72f) _sprite.Play("attack");
-                sweep?.Invoke(t);
                 _sprite?.SeekPose(0.25f + t * 0.25f);
-            }), 0f, 1f, repeat ? 0.065 : 0.11).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+                sweep?.Invoke(t);
+            }), 0f, 1f, swingTime).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
             await ToSignal(tween, Tween.SignalName.Finished);
+        }
+
+        public async Task FollowThrough(double seconds)
+        {
+            // Cell five holds for contact, then the blade carries through the
+            // target. Finish before the next combo windup can seek cell one.
+            var follow = CreateTween();
+            follow.TweenInterval(0.055);
+            follow.TweenMethod(Callable.From<float>(_sprite.SeekPose), 0.625f, 1f,
+                System.Math.Max(0.13, seconds - 0.055));
+            await ToSignal(follow, Tween.SignalName.Finished);
         }
 
         public async Task Recover()
         {
             if (IsDead) return;
-            if (_sprite != null)
+            if (_sprite != null && !SwordSwing)
             {
                 var finish = CreateTween();
                 finish.TweenMethod(Callable.From<float>(_sprite.SeekPose), 0.5f, 1f, 0.10);
@@ -460,8 +483,8 @@ namespace Aetherwing.Godot.Battle
             {
                 _sprite.Play("hit");
                 var reaction = CreateTween();
-                reaction.TweenMethod(Callable.From<float>(_sprite.SeekPose), 0f, 1f, 0.14);
-                reaction.TweenCallback(Callable.From(() => { if (!IsDead) _sprite.Play("idle"); }));
+                reaction.TweenMethod(Callable.From<float>(_sprite.SeekPose), 0f, 1f, _sprite.SlimeRecoil ? 0.24 : 0.14);
+                reaction.TweenCallback(Callable.From(() => { if (!IsDead) _sprite.EndReaction(); }));
             }
             var tint = _sprite.Modulate;
             _sprite.Modulate = tint * (dot ? new Color(0.8f, 1.15f, 0.7f) : new Color(1.5f, 0.8f, 0.65f));

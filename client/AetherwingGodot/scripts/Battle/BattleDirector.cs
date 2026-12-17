@@ -484,13 +484,14 @@ namespace Aetherwing.Godot.Battle
                         {
                             bool isCrit = HasFollowingCrit(action.events, ev);
                             target.ApplyDamage(ev.value, isCrit);
-                            VfxPlayer.SpawnForSkill(this, target.GlobalPosition + Vector3.Up * target.CenterY, skill);
+                            VfxPlayer.SpawnForSkill(this, actor.ContactPoint(target), skill);
                             if (isCrit) _hud.FlashCrit();
                             // 五行克制标记（服务端写在 Damage 事件 Param）
                             if (ev.param == "elem:strong") target.ShowStatusText("克制!");
                             else if (ev.param == "elem:weak") target.ShowStatusText("抵抗…");
                         }
-                        await Wait(HitInterval);
+                        if (actor.SwordSwing) await actor.FollowThrough(HitInterval);
+                        else await Wait(HitInterval);
                         break;
 
                     case BattleEventTypes.Heal:
